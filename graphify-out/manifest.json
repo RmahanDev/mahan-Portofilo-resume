@@ -1792,5 +1792,53 @@
     "seen": 1795817881.456242,
     "ast_hash": "3dab219001b16dc26c8683e297de2e3b",
     "semantic_hash": ""
+  },
+  "app/migrations/2026_11_28_001_senior_developer_article.php": {
+    "mtime": 1795896659.9059267,
+    "seen": 1795897225.2197351,
+    "ast_hash": "8a0648047de0a241674481b718198fcb",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/senior-developer-roadmap.body.html": {
+    "mtime": 1795896658.6386433,
+    "seen": 1795897225.22393,
+    "ast_hash": "2230bb13cdf7f8aaa388779ee00acbf0",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/senior-developer-roadmap.intro.html": {
+    "mtime": 1795896628.7232788,
+    "seen": 1795897225.223931,
+    "ast_hash": "e32f03260a2c6da1f4f558d43b5ee4e2",
+    "semantic_hash": ""
+  },
+  "assets/images/news/senior-developer-roadmap-cover.jpg": {
+    "mtime": 1795896690.9177277,
+    "seen": 1795897225.233008,
+    "ast_hash": "bea77e3fb11df1d4db96361d647ef66c",
+    "semantic_hash": ""
+  },
+  "assets/images/news/senior-developer-roadmap-design.jpg": {
+    "mtime": 1795896690.9192364,
+    "seen": 1795897225.233009,
+    "ast_hash": "582c856d0d526ec7e8f83dbd75bfc8f1",
+    "semantic_hash": ""
+  },
+  "assets/images/news/senior-developer-roadmap-header.jpg": {
+    "mtime": 1795896690.9206734,
+    "seen": 1795897225.2330103,
+    "ast_hash": "8889bae0ac88859416f8325570c6730b",
+    "semantic_hash": ""
+  },
+  "assets/images/news/senior-developer-roadmap-path.jpg": {
+    "mtime": 1795896690.9221778,
+    "seen": 1795897225.2330112,
+    "ast_hash": "8477ca75ce9c313453a38701fafeeaad",
+    "semantic_hash": ""
+  },
+  "assets/images/news/senior-developer-roadmap-team.jpg": {
+    "mtime": 1795896690.923434,
+    "seen": 1795897225.2330122,
+    "ast_hash": "7c3d4fbf554bd6dd61073612261358b4",
+    "semantic_hash": ""
   }
 }
