@@ -1840,5 +1840,107 @@
     "seen": 1795897225.2330122,
     "ast_hash": "7c3d4fbf554bd6dd61073612261358b4",
     "semantic_hash": ""
+  },
+  "app/migrations/2026_11_29_001_wordpress_security_article.php": {
+    "mtime": 1795954692.6181202,
+    "seen": 1795955097.3108633,
+    "ast_hash": "2bb27f8aa014bf4af476902e2098c656",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/wordpress-security-guide.body.html": {
+    "mtime": 1795955063.8972783,
+    "seen": 1795955097.3158293,
+    "ast_hash": "9861f9436aee25b1e677752ea1143042",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/wordpress-security-guide.intro.html": {
+    "mtime": 1795954677.9207802,
+    "seen": 1795955097.3158305,
+    "ast_hash": "3a123de89f319e8f5233599add862731",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-attacks.jpg": {
+    "mtime": 1795953655.9500418,
+    "seen": 1795955097.3250773,
+    "ast_hash": "d7fd5af0e3a057c7d06abbad9f116d20",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-cover.jpg": {
+    "mtime": 1795953653.2652276,
+    "seen": 1795955097.3250785,
+    "ast_hash": "7820244c187bc7421ebe2057e9520184",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-header.jpg": {
+    "mtime": 1795953654.3452554,
+    "seen": 1795955097.3250792,
+    "ast_hash": "5af79ebe5e271e1ed196b7ec66e52281",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-login-url.jpg": {
+    "mtime": 1795953655.1880953,
+    "seen": 1795955097.3250804,
+    "ast_hash": "392e2889a055d00a3cf0d037516b1365",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-plugins.jpg": {
+    "mtime": 1795953654.68146,
+    "seen": 1795955097.3250813,
+    "ast_hash": "397c8f79fc2259319363b500524d1884",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-pro.jpg": {
+    "mtime": 1795953654.9934309,
+    "seen": 1795955097.325082,
+    "ast_hash": "4eab6bd2fa324b059b8e982a16ccd079",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-source.jpg": {
+    "mtime": 1795953656.299116,
+    "seen": 1795955097.3250842,
+    "ast_hash": "ecb5b4c8674304d038368a39cc2a12fa",
+    "semantic_hash": ""
+  },
+  "assets/images/news/wordpress-security-steps.jpg": {
+    "mtime": 1795953655.7055755,
+    "seen": 1795955097.3250852,
+    "ast_hash": "d362d95ba9dc47e42fd702c521f6add7",
+    "semantic_hash": ""
+  },
+  "assets/images/plugins/limit-login-attempts.png": {
+    "mtime": 1795954050.043814,
+    "seen": 1795955097.326012,
+    "ast_hash": "e824fa3474896570111537acad4a506d",
+    "semantic_hash": ""
+  },
+  "assets/images/plugins/really-simple-security.png": {
+    "mtime": 1795954050.060364,
+    "seen": 1795955097.326013,
+    "ast_hash": "c35c2bf551af21803a2d57d23a164d79",
+    "semantic_hash": ""
+  },
+  "assets/images/plugins/two-factor.png": {
+    "mtime": 1795954049.9912388,
+    "seen": 1795955097.3260145,
+    "ast_hash": "ac5f3ebcf85436a2f68e7068a11c2539",
+    "semantic_hash": ""
+  },
+  "assets/images/plugins/updraftplus.png": {
+    "mtime": 1795954050.2127392,
+    "seen": 1795955097.3260155,
+    "ast_hash": "8cdb432960194789e9c7578158c5f78e",
+    "semantic_hash": ""
+  },
+  "assets/images/plugins/wordfence.png": {
+    "mtime": 1795954049.9830098,
+    "seen": 1795955097.3260162,
+    "ast_hash": "298b7631b6fee15aabe31f496e172e15",
+    "semantic_hash": ""
+  },
+  "assets/images/plugins/wps-hide-login.png": {
+    "mtime": 1795954050.0240207,
+    "seen": 1795955097.3260174,
+    "ast_hash": "4aed1cf1aec43d5d62fd77fbe8dec02a",
+    "semantic_hash": ""
   }
 }
