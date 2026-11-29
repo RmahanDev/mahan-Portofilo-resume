@@ -1,17 +1,17 @@
 # Graph Report - mahan-Portofilo-resume  (2026-11-29)
 
 ## Corpus Check
-- 86 files · ~334,612 words
+- 88 files · ~335,043 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 43 file(s) not represented in the graph (top: .css 14, .woff 9, .woff2 9)
 
 ## Summary
-- 918 nodes · 1987 edges · 95 communities (28 shown, 67 thin omitted)
-- Extraction: 84% EXTRACTED · 16% INFERRED · 0% AMBIGUOUS · INFERRED: 324 edges (avg confidence: 0.85)
+- 922 nodes · 1991 edges · 95 communities (25 shown, 70 thin omitted)
+- Extraction: 84% EXTRACTED · 16% INFERRED · 0% AMBIGUOUS · INFERRED: 325 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f6c16c32`
+- Built from commit: `03cd3b2d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,8 +37,8 @@
 - Vt
 - common.js
 - publish.js
-- no
-- ._queueCallback
+- Gt
+- st
 - Xt
 - enhance.js
 - Ue
@@ -65,8 +65,7 @@
 - {closure#1}
 - {closure#1}
 - {closure#1}
-- _o
-- db
+- U
 - CLAUDE.md
 - .claude/CLAUDE.md
 - track_visit
@@ -88,21 +87,21 @@
 10. `n()` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `theme_font_info()` --calls--> `theme_font_path()`  [INFERRED]
-  admin/theme.php → app/theme.php
 - `{closure#1}()` --calls--> `row()`  [INFERRED]
   sitemap.php → app/helpers.php
-- `{closure#1}()` --calls--> `row()`  [INFERRED]
-  admin/stats.php → app/helpers.php
+- `theme_font_info()` --calls--> `theme_font_path()`  [INFERRED]
+  admin/theme.php → app/theme.php
 - `{closure#2}()` --calls--> `rows()`  [INFERRED]
   admin/stats.php → app/helpers.php
-- `theme_field_html()` --calls--> `e()`  [INFERRED]
-  admin/theme.php → app/helpers.php
+- `{closure#1}()` --calls--> `row()`  [INFERRED]
+  admin/index.php → app/helpers.php
+- `{closure#1}()` --calls--> `row()`  [INFERRED]
+  admin/stats.php → app/helpers.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (95 total, 67 thin omitted)
+## Communities (95 total, 70 thin omitted)
 
 ### Community 0 - "plugins.min.js"
 Cohesion: 0.08
@@ -110,55 +109,55 @@ Nodes (51): M(), a(), b(), t(), c(), d(), E(), en() (+43 more)
 
 ### Community 1 - "mapbox-gl.js"
 Cohesion: 0.03
-Nodes (30): an(), As(), bu(), Cn(), Ct(), Do(), ei(), en() (+22 more)
+Nodes (34): an(), Ar(), As(), bu(), Cn(), Ct(), Do(), _e() (+26 more)
 
 ### Community 2 - "jquery-3.4.1.min.js"
 Cohesion: 0.07
-Nodes (41): A(), Ae(), b(), be(), bt(), ce(), ct(), d() (+33 more)
+Nodes (42): A(), Ae(), b(), be(), bt(), ce(), ct(), d() (+34 more)
 
 ### Community 3 - "Bt"
 Cohesion: 0.09
 Nodes (3): xt(), Bt, Ft
 
 ### Community 5 - "i"
-Cohesion: 0.15
-Nodes (31): a(), b(), ce(), d(), De(), ee(), f(), g() (+23 more)
+Cohesion: 0.14
+Nodes (39): b(), c(), ce(), d(), De(), e(), ee(), f() (+31 more)
 
 ### Community 6 - "r"
-Cohesion: 0.13
-Nodes (26): _a(), ba(), bo(), co(), da(), eo(), fa(), fo() (+18 more)
+Cohesion: 0.09
+Nodes (35): a(), _a(), ao(), ba(), bo(), co(), da(), eo() (+27 more)
 
 ### Community 7 - "J"
 Cohesion: 0.16
 Nodes (3): X(), Y(), J
 
 ### Community 8 - "gr"
-Cohesion: 0.15
-Nodes (30): Ar(), Bt(), dr(), _e(), Et(), fr(), gr(), hr() (+22 more)
+Cohesion: 0.23
+Nodes (22): Bt(), dr(), Et(), gr(), hr(), Ir(), jr(), Mt() (+14 more)
 
 ### Community 11 - "schedule.php"
-Cohesion: 0.19
-Nodes (20): field_default(), render_schedule(), views_text(), fa_digits(), gregorian_to_jalali(), jalali_date(), jalali_month_names(), schedule_check_allowed() (+12 more)
+Cohesion: 0.20
+Nodes (19): render_schedule(), views_text(), fa_digits(), gregorian_to_jalali(), jalali_date(), jalali_month_names(), schedule_check_allowed(), schedule_date_text() (+11 more)
 
 ### Community 12 - "core.php"
 Cohesion: 0.13
-Nodes (15): {closure#1}(), csrf_field(), csrf_token(), current_admin(), login_failed(), login_locked(), login_succeeded(), redirect() (+7 more)
+Nodes (16): {closure#1}(), {closure#1}(), csrf_field(), csrf_token(), current_admin(), login_failed(), login_locked(), login_succeeded() (+8 more)
 
 ### Community 13 - "app/theme.php"
 Cohesion: 0.10
 Nodes (39): save_setting(), setting(), settings(), auto_migrate(), migration_names(), migrations_pending(), run_migrations(), {closure#3}() (+31 more)
 
 ### Community 14 - "helpers.php"
-Cohesion: 0.19
-Nodes (5): {closure#2}(), latest_posts(), project_category_names(), related_projects(), rows()
+Cohesion: 0.12
+Nodes (10): db(), db_connect(), latest_posts(), project_category_names(), related_projects(), rows(), str_contains(), {closure#1}() (+2 more)
 
 ### Community 15 - "seo.php"
 Cohesion: 0.18
 Nodes (10): absolute_url(), phone_international(), redirect_to_canonical_host(), schema_breadcrumb(), schema_page(), schema_site_nodes(), site_url(), url_for() (+2 more)
 
 ### Community 16 - "Ae"
-Cohesion: 0.17
-Nodes (14): Ae(), al(), cl(), el(), Es(), hl(), il(), i (+6 more)
+Cohesion: 0.15
+Nodes (15): Ae(), al(), cl(), el(), Es(), hl(), il(), i (+7 more)
 
 ### Community 17 - "راهنمای نصب روی هاست cPanel"
 Cohesion: 0.14
@@ -172,17 +171,9 @@ Nodes (4): formError(), formSuccess(), submitForm(), submitMSG()
 Cohesion: 0.41
 Nodes (12): choose(), makeWheel(), monthDays(), paint(), refresh(), scrollWheel(), selectedText(), setDayCount() (+4 more)
 
-### Community 21 - "no"
-Cohesion: 0.20
-Nodes (16): ao(), c(), e(), l(), la(), no(), ot(), Qa() (+8 more)
-
-### Community 22 - "._queueCallback"
-Cohesion: 0.09
-Nodes (4): et(), Gt, st, U
-
 ### Community 23 - "Xt"
-Cohesion: 0.21
-Nodes (12): be(), cr(), Dt(), Gt(), Kt(), Nt(), Qe(), qt() (+4 more)
+Cohesion: 0.13
+Nodes (18): be(), cr(), Dt(), fr(), ge(), Gt(), Jt(), Kt() (+10 more)
 
 ### Community 24 - "enhance.js"
 Cohesion: 0.57
@@ -197,42 +188,38 @@ Cohesion: 0.33
 Nodes (6): Di(), Ji(), ne(), Qi(), _t(), Yi()
 
 ### Community 30 - "e"
-Cohesion: 0.21
-Nodes (10): theme_field_html(), theme_font_info(), {closure#1}(), field_options(), read_field(), render_field(), asset(), e() (+2 more)
+Cohesion: 0.19
+Nodes (11): theme_field_html(), theme_font_info(), {closure#1}(), field_default(), field_options(), read_field(), render_field(), asset() (+3 more)
 
 ### Community 34 - "admin.js"
 Cohesion: 0.42
 Nodes (6): changed(), counts(), globalValue(), normalize(), paint(), refresh()
 
-### Community 51 - "_o"
-Cohesion: 0.40
-Nodes (4): k(), ko(), _o(), wo()
-
-### Community 54 - "db"
-Cohesion: 0.33
-Nodes (4): db(), db_connect(), {closure#1}(), {closure#1}()
+### Community 59 - "CLAUDE.md"
+Cohesion: 0.50
+Nodes (3): Article code blocks, Article images, graphify
 
 ### Community 93 - "track_visit"
 Cohesion: 0.43
 Nodes (7): analytics_browser(), analytics_device(), analytics_is_bot(), analytics_os(), analytics_referrer(), track_visit(), client_ip()
 
 ## Knowledge Gaps
-- **67 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **70 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `E()` connect `plugins.min.js` to `no`, `Ct`, `i`, `._queueCallback`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+- **Why does `E()` connect `plugins.min.js` to `Ct`, `i`, `r`?**
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._
 - **Are the 19 inferred relationships involving `i()` (e.g. with `A()` and `M()`) actually correct?**
   _`i()` has 19 INFERRED edges - model-reasoned connections that need verification._
 - **Should `plugins.min.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.08045977011494253 - nodes in this community are weakly interconnected._
-- **Why does `i()` connect `i` to `plugins.min.js`, `mapbox-gl.js`, `jquery-3.4.1.min.js`, `r`, `J`, `Ae`, `_o`, `no`, `Xt`, `ne`?**
+  _Cohesion score 0.07765293383270912 - nodes in this community are weakly interconnected._
+- **Why does `i()` connect `i` to `plugins.min.js`, `mapbox-gl.js`, `jquery-3.4.1.min.js`, `r`, `J`, `Ae`, `Xt`, `ne`?**
   _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Are the 24 inferred relationships involving `o()` (e.g. with `ce()` and `De()`) actually correct?**
   _`o()` has 24 INFERRED edges - model-reasoned connections that need verification._
 - **Should `mapbox-gl.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.02608098833218943 - nodes in this community are weakly interconnected._
-- **Why does `Z()` connect `plugins.min.js` to `jquery-3.4.1.min.js`, `no`, `i`, `J`?**
+  _Cohesion score 0.025457605722701452 - nodes in this community are weakly interconnected._
+- **Why does `Z()` connect `plugins.min.js` to `jquery-3.4.1.min.js`, `i`, `J`?**
   _High betweenness centrality (0.045) - this node is a cross-community bridge._

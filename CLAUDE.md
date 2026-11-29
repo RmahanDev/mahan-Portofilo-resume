@@ -26,3 +26,5 @@ Every image in `assets/images/news/` must follow one style: the site theme and t
 - Code in article bodies must be readable on the dark article background. Use light text (`#f5f5f5`) and a dark box (`#1e1d22`) on every `<pre><code>` block, for example `<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;">`.
 - Never leave a code block with the default dark text colour. Check the rendered page, not only the HTML.
 - Changing an article already in the database needs a new dated migration (the article migration runs only once per slug).
+- Colour code like VS Code, not in one colour: keywords and functions in gold `#ffdb6e`, constants and booleans (`true`, `false`) in coral `#ff8064`, strings in cream `#f2e3c6`, punctuation and comments in grey `#a7a7ad`. Wrap each token in `<span style="color:...;">`, and keep the light base colour on the `<code>` element.
+- When an article already stored in the database needs a changed code block, add a new dated migration that replaces the exact old block (see `2026_11_29_003_wordpress_security_code_colours.php`).

@@ -390,9 +390,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795772724.6019144,
-    "seen": 1795772998.6583536,
-    "ast_hash": "74b6fa1c91347431ba1860254872b9b7",
+    "mtime": 1795957663.9468362,
+    "seen": 1795957665.0678523,
+    "ast_hash": "12f89b6c835fc57cb1e2709ca6c7a57e",
     "semantic_hash": ""
   },
   "INSTALL.md": {
@@ -1848,9 +1848,9 @@
     "semantic_hash": ""
   },
   "app/migrations/content/wordpress-security-guide.body.html": {
-    "mtime": 1795955063.8972783,
-    "seen": 1795955097.3158293,
-    "ast_hash": "9861f9436aee25b1e677752ea1143042",
+    "mtime": 1795957623.8729267,
+    "seen": 1795957665.0702467,
+    "ast_hash": "e7211e889b71917216c60a38eaf4a8a5",
     "semantic_hash": ""
   },
   "app/migrations/content/wordpress-security-guide.intro.html": {
@@ -1941,6 +1941,18 @@
     "mtime": 1795954050.0240207,
     "seen": 1795955097.3260174,
     "ast_hash": "4aed1cf1aec43d5d62fd77fbe8dec02a",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_11_29_002_wordpress_security_code_style.php": {
+    "mtime": 1795956677.9489667,
+    "seen": 1795957665.065395,
+    "ast_hash": "2f398075f96ec50918662467a2648672",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_11_29_003_wordpress_security_code_colours.php": {
+    "mtime": 1795957623.8737793,
+    "seen": 1795957665.0653965,
+    "ast_hash": "1cf094de7c3c41e0a3dac064a8d29c4f",
     "semantic_hash": ""
   }
 }

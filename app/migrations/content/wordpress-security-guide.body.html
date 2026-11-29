@@ -145,13 +145,13 @@
 
 <h3 class="title title--h3">۶. ویرایشگر فایل پیشخوان را خاموش کنید و wp-config.php را محافظت کنید</h3>
 <p>وردپرس به‌طور پیش‌فرض اجازه می‌دهد کد افزونه‌ها و قالب‌ها از داخل پیشخوان ویرایش شود. اگر مهاجمی به حساب مدیر برسد، از همین راه درِ پشتی می‌سازد. با یک خط در فایل wp-config.php این امکان بسته می‌شود. این فایل را در ریشهٔ سایت (کنار پوشه‌های wp-content و wp-includes) پیدا کنید و خط زیر را درست قبل از خط <em>/* That's all, stop editing! Happy publishing. */</em> اضافه کنید:</p>
-<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;">define( 'DISALLOW_FILE_EDIT', true );</code></pre>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">define</span><span style="color:#a7a7ad;">( </span><span style="color:#f2e3c6;">'DISALLOW_FILE_EDIT'</span><span style="color:#a7a7ad;">, </span><span style="color:#ff8064;">true</span><span style="color:#a7a7ad;"> );</span></code></pre>
 <p>توجه کنید که گزینهٔ DISALLOW_FILE_MODS هم نصب و به‌روزرسانی افزونه‌ها را می‌بندد، پس فقط وقتی از آن استفاده کنید که به‌روزرسانی را به روش دیگری انجام می‌دهید.</p>
 <p>همچنین دسترسی این فایل را محدود کنید. راهنمای رسمی وردپرس دسترسی 400 یا 440 را پیشنهاد می‌کند، یعنی فقط خود سرور و شما بتوانید آن را بخوانید. اگر بعد از این تغییر سایت خطا داد، مقدار قبلی را برگردانید. در سایت زنده هم نمایش خطاها (WP_DEBUG) را خاموش نگه دارید؛ پیام خطای فنی که جلوی بازدیدکننده نمایش داده می‌شود، برای مهاجم نقشهٔ راه است.</p>
 
 <h3 class="title title--h3">۷. XML-RPC را خاموش کنید اگر استفاده نمی‌کنید</h3>
 <p>xmlrpc.php یک رابط قدیمی برای ارتباط از راه دور است که بعضی برنامه‌ها و سرویس‌ها، مثل برخی ابزارهای موبایل یا Jetpack، از آن استفاده می‌کنند. اگر از آن‌ها استفاده نمی‌کنید، بستن آن امن‌تر است و یک مسیر پرکاربرد برای حدس زدن رمز را می‌بندد. در Wordfence بخش XML-RPC گزینهٔ غیرفعال کردن دارد. اگر بخواهید با کد انجام دهید، این خط را در فایل functions.php قالب فرزند یا در یک فایل داخل پوشهٔ mu-plugins قرار دهید:</p>
-<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;">add_filter( 'xmlrpc_enabled', '__return_false' );</code></pre>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">add_filter</span><span style="color:#a7a7ad;">( </span><span style="color:#f2e3c6;">'xmlrpc_enabled'</span><span style="color:#a7a7ad;">, </span><span style="color:#f2e3c6;">'__return_false'</span><span style="color:#a7a7ad;"> );</span></code></pre>
 <p>پیش از این کار مطمئن شوید هیچ سرویسی به آن نیاز ندارد؛ مثلاً اگر از Jetpack یا اپلیکیشن موبایل وردپرس استفاده می‌کنید، XML-RPC را نبندید.</p>
 
 <h3 class="title title--h3">۸. سایت را روی HTTPS اجباری کنید</h3>
