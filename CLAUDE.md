@@ -20,3 +20,9 @@ Every image in `assets/images/news/` must follow one style: the site theme and t
 - No text, letters or digits in any image. The one exception is the WordPress mark, which is a logo and not typed text. The caption and the alt text carry the explanation.
 - Logos keep their shape. The WordPress mark is a gold disc with the W cut out.
 - When an image is replaced, keep its file name so the article references still work.
+
+## Article code blocks
+
+- Code in article bodies must be readable on the dark article background. Use light text (`#f5f5f5`) and a dark box (`#1e1d22`) on every `<pre><code>` block, for example `<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;">`.
+- Never leave a code block with the default dark text colour. Check the rendered page, not only the HTML.
+- Changing an article already in the database needs a new dated migration (the article migration runs only once per slug).
