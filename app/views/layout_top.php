@@ -25,12 +25,12 @@ $nav = [
     'resume'    => ['resume', setting('nav_resume')],
     'portfolio' => ['portfolio', setting('nav_portfolio')],
     'blog'      => ['blog', setting('nav_blog')],
-    'contact'   => ['contact', setting('nav_contact')],
 ];
-// The downloads section only appears in the menu once something is published in it.
+// The downloads section sits right after the blog, and only appears once something is published in it.
 if (tools_exist()) {
     $nav['tools'] = ['Free-Tools', setting('nav_tools', 'دانلودها')];
 }
+$nav['contact'] = ['contact', setting('nav_contact')];
 $ogType = $ogType ?? 'website';
 $socials = rows('SELECT icon, url FROM socials ORDER BY sort, id');
 

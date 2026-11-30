@@ -29,7 +29,7 @@ $titleSuffix = true;
 if (!$tools) {
     $robots = 'noindex, follow';
 }
-$boxOuterClass = 'pb-0';
+$boxOuterClass = 'pb-0 tools-box';
 
 $faq = tools_general_faq();
 $items = [];
@@ -47,6 +47,7 @@ if ($tools) {
 }
 
 $extraHead = '    <link rel="stylesheet" type="text/css" href="' . $prefix . 'assets/styles/tools.css?v=' . ASSET_VERSION . '" />' . "\n";
+$extraScripts = '    <script src="' . $prefix . 'assets/js/tools.js?v=' . ASSET_VERSION . '"></script>' . "\n";
 
 require __DIR__ . '/app/views/layout_top.php';
 ?>
@@ -69,6 +70,7 @@ require __DIR__ . '/app/views/layout_top.php';
 <?php foreach ($categories as $c): ?>
                             <li><a href="<?= $prefix ?>Free-Tools/category/<?= e(rawurlencode($c['slug'])) ?>"<?= $category && (int) $category['id'] === (int) $c['id'] ? ' class="is-active"' : '' ?>><?= e($c['name']) ?> (<?= fa_digits((string) $c['total']) ?>)</a></li>
 <?php endforeach; ?>
+                            <li><a class="tool-chips__faq" href="#faq">سؤال‌های متداول</a></li>
                         </ul>
 <?php endif; ?>
 
@@ -97,14 +99,6 @@ require __DIR__ . '/app/views/layout_top.php';
                         </div>
 
 <?php if ($tools): ?>
-                        <section class="tool-faq caption-post" style="margin-top:2.5rem">
-                            <h2 class="title title--h2">سؤالات متداول دانلود رایگان سورس کد</h2>
-<?php foreach ($faq as [$question, $answer]): ?>
-                            <details>
-                                <summary><?= e($question) ?></summary>
-                                <p><?= e($answer) ?></p>
-                            </details>
-<?php endforeach; ?>
-                        </section>
+<?php $faqTitle = 'سؤال‌های متداول دانلود رایگان سورس کد'; require __DIR__ . '/app/views/faq.php'; ?>
 <?php endif; ?>
 <?php require __DIR__ . '/app/views/layout_bottom.php';

@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "app/bootstrap.php": {
-    "mtime": 1796036482.1250136,
-    "seen": 1796036516.0279279,
-    "ast_hash": "8a351c013f41d526c52739902a0d422a",
+    "mtime": 1796061868.4724922,
+    "seen": 1796064290.633558,
+    "ast_hash": "50f7fdef2aeaae47d814eb7d172a46ba",
     "semantic_hash": ""
   },
   "app/helpers.php": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "app/views/layout_top.php": {
-    "mtime": 1796035249.0581808,
-    "seen": 1796036516.0303419,
-    "ast_hash": "1bf5237c0e1e77e94186f6b56a7f1593",
+    "mtime": 1796061868.4375992,
+    "seen": 1796064290.6746237,
+    "ast_hash": "648574e8fe9f526a32d656090337c0db",
     "semantic_hash": ""
   },
   "app/views/link_cards.php": {
@@ -2028,9 +2028,9 @@
     "semantic_hash": ""
   },
   "assets/js/tools.js": {
-    "mtime": 1796035165.5130274,
-    "seen": 1796036516.031126,
-    "ast_hash": "3957577073d7910515fd7700dce34a45",
+    "mtime": 1796062462.186749,
+    "seen": 1796064290.693418,
+    "ast_hash": "775b16e92fd995b9679c987bd8f05935",
     "semantic_hash": ""
   },
   "captcha.php": {
@@ -2046,15 +2046,21 @@
     "semantic_hash": ""
   },
   "tool.php": {
-    "mtime": 1796035246.7095826,
-    "seen": 1796036516.0323184,
-    "ast_hash": "6f9084e15f142435d19a999b90c145f0",
+    "mtime": 1796062281.1403224,
+    "seen": 1796064290.7583623,
+    "ast_hash": "2b0692054f7dc942fb3a2fe23a412c69",
     "semantic_hash": ""
   },
   "tools.php": {
-    "mtime": 1796035215.8996325,
-    "seen": 1796036516.0323212,
-    "ast_hash": "327a904003539ded1f45489f23733eb1",
+    "mtime": 1796062323.342786,
+    "seen": 1796064290.7583683,
+    "ast_hash": "1345d590b92cc9507103fc01701e1f6d",
+    "semantic_hash": ""
+  },
+  "app/views/faq.php": {
+    "mtime": 1796063765.048065,
+    "seen": 1796064290.6718268,
+    "ast_hash": "883fa0c78fb2aaf0c54179fae70609e6",
     "semantic_hash": ""
   }
 }

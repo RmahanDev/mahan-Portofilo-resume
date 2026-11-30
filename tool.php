@@ -43,6 +43,7 @@ $scrollLine = true;
 $htmlDir = true;
 $ogType = 'article';
 $titleSuffix = true;
+$boxOuterClass = 'tools-box';
 $canonicalPath = tool_url_path($tool);
 $toolUrl = url_for($canonicalPath);
 
@@ -130,6 +131,7 @@ $captchaUrl = $prefix . 'captcha';
 <?php endif; ?>
                                     <li><i class="feathericon-eye"></i><?= views_text($tool['views']) ?> بازدید</li>
                                     <li><i class="feathericon-download"></i><?= views_text($tool['downloads']) ?> دانلود</li>
+                                    <li class="tool-meta-faq"><i class="feathericon-help-circle"></i><a href="#faq">سؤال‌های متداول</a></li>
                                 </ul>
 <?php if (trim($tool['excerpt']) !== ''): ?>
                                 <div class="caption-post">
@@ -161,6 +163,7 @@ $captchaUrl = $prefix . 'captcha';
                                     <a class="btn" href="<?= e($gh['web']) ?>" data-download="modal" data-dialog="dl-github" data-status="main" data-captcha="<?= e($captchaUrl) ?>"><i class="feathericon-download" aria-hidden="true"></i>دانلود سورس کد</a>
 <?php endif; ?>
                                     <p class="captcha-status" data-captcha-status="main" role="status" aria-live="polite" hidden></p>
+                                    <a class="tool-offer__faq" href="#faq"><i class="feathericon-help-circle" aria-hidden="true"></i>سؤال‌های متداول</a>
 <?php if (!$gh && !$files): ?>
                                     <span class="admin-muted">لینک دانلود به‌زودی اضافه می‌شود.</span>
 <?php endif; ?>
@@ -192,15 +195,7 @@ $captchaUrl = $prefix . 'captcha';
                             </div>
 <?php endif; ?>
 
-                            <section class="tool-faq caption-post" style="margin-top:2.5rem">
-                                <h2 class="title title--h2">سؤالات متداول</h2>
-<?php foreach ($faq as [$question, $answer]): ?>
-                                <details>
-                                    <summary><?= e($question) ?></summary>
-                                    <p><?= e($answer) ?></p>
-                                </details>
-<?php endforeach; ?>
-                            </section>
+<?php $faqTitle = 'سؤال‌های متداول دربارهٔ ' . $tool['title']; require __DIR__ . '/app/views/faq.php'; ?>
 
 <?php
 $linkHeading = 'سورس کدهای رایگان دیگر';

@@ -153,4 +153,68 @@
             document.body.removeChild(ta);
         }
     });
+
+    /* FAQ: accordion, deep links (#faq-N open their question) and a short reveal as each question scrolls into view. */
+    function initFaq() {
+        var root = document.querySelector('.faq');
+        if (!root) { return; }
+        var items = Array.prototype.slice.call(root.querySelectorAll('.faq-item'));
+        var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function setOpen(item, open) {
+            item.classList.toggle('is-open', open);
+            var btn = item.querySelector('.faq-item__btn');
+            if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        }
+
+        items.forEach(function (item) {
+            var btn = item.querySelector('.faq-item__btn');
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    setOpen(item, !item.classList.contains('is-open'));
+                });
+            }
+        });
+
+        // A link such as #faq-3 (jump list, permalink under an answer) opens that question and brings it into view.
+        function openFromHash() {
+            var id = '';
+            try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (err) { return; }
+            if (!/^faq-\d+$/.test(id)) { return; }
+            var item = document.getElementById(id);
+            if (!item || !item.classList.contains('faq-item')) { return; }
+            setOpen(item, true);
+            if (item.scrollIntoView) {
+                item.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+            }
+        }
+        window.addEventListener('hashchange', openFromHash);
+        openFromHash();
+
+        if (calm || !('IntersectionObserver' in window)) { return; }
+
+        root.classList.add('faq--ready');
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) { return; }
+                var el = entry.target;
+                var delay = parseInt(el.style.getPropertyValue('--faq-delay'), 10) || 0;
+                el.classList.add('is-in');
+                // Once the reveal has finished, drop the stagger so hover feedback is not delayed.
+                window.setTimeout(function () { el.classList.add('is-shown'); }, 700 + delay);
+                observer.unobserve(el);
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+
+        items.forEach(function (item, i) {
+            item.style.setProperty('--faq-delay', Math.min(i, 5) * 80 + 'ms');
+            observer.observe(item);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFaq);
+    } else {
+        initFaq();
+    }
 })();
