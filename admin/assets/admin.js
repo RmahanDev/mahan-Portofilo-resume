@@ -44,7 +44,7 @@
     document.querySelectorAll('[data-count-label]').forEach(function (input) {
         var out = input.closest('.form-group').querySelector('[data-count-output]');
         input.addEventListener('change', function () {
-            out.textContent = input.files.length ? input.files.length + ' تصویر انتخاب شد؛ بعد از ذخیره اضافه می‌شوند.' : '';
+            out.textContent = input.files.length ? input.files.length + ' ' + (input.getAttribute('data-noun') || 'تصویر') + ' انتخاب شد؛ بعد از ذخیره اضافه می‌شوند.' : '';
         });
     });
 

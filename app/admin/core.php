@@ -178,6 +178,56 @@ function upload_list(string $key): array
     return $out;
 }
 
+/**
+ * Stores an uploaded source-code file (any type) under uploads/downloads/YYYY/MM and returns [path, original name, size].
+ * The stored name is random and ends in ".dat", and the folder denies direct requests, so an uploaded .php file
+ * can never run; visitors get the file through download.php. Returns null when no file was sent.
+ *
+ * @return array{path: string, name: string, size: int}|null
+ */
+function store_download_file(?array $file): ?array
+{
+    if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+    $label = (string) ($file['name'] ?? '');
+    if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+        throw new RuntimeException('حجم فایل «' . $label . '» از سقف هاست بیشتر است (upload_max_filesize = ' . ini_get('upload_max_filesize') . ').');
+    }
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('آپلود فایل «' . $label . '» ناموفق بود (کد خطا ' . $file['error'] . ').');
+    }
+    $base = UPLOAD_DIR . '/downloads';
+    $dir = $base . '/' . date('Y/m');
+    $abs = ROOT_PATH . '/' . $dir;
+    if (!is_dir($abs) && !mkdir($abs, 0755, true)) {
+        throw new RuntimeException('پوشه uploads قابل نوشتن نیست.');
+    }
+    $guard = ROOT_PATH . '/' . $base . '/.htaccess';
+    if (!is_file($guard)) {
+        @file_put_contents($guard, "# Files here are only served through download.php.\nOptions -Indexes\n<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Deny from all\n</IfModule>\n");
+    }
+    $name = trim((string) preg_replace('~[\x00-\x1F\x7F/\\\\]+~u', '', basename(str_replace('\\', '/', $label))));
+    $name = mb_substr($name !== '' ? $name : 'file', 0, 190);
+    $stored = bin2hex(random_bytes(12)) . '.dat';
+    if (!move_uploaded_file($file['tmp_name'], $abs . '/' . $stored)) {
+        throw new RuntimeException('ذخیره فایل «' . $label . '» روی هاست ناموفق بود.');
+    }
+    return ['path' => $dir . '/' . $stored, 'name' => $name, 'size' => (int) filesize($abs . '/' . $stored)];
+}
+
+/** Deletes a stored download file from disk (only inside uploads/downloads). */
+function delete_download_file(string $path): void
+{
+    if (strpos($path, UPLOAD_DIR . '/downloads/') !== 0 || strpos($path, '..') !== false) {
+        return;
+    }
+    $abs = ROOT_PATH . '/' . $path;
+    if (is_file($abs)) {
+        @unlink($abs);
+    }
+}
+
 function image_size(string $path): array
 {
     $info = @getimagesize(ROOT_PATH . '/' . $path);

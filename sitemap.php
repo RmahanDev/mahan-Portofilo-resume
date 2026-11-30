@@ -45,4 +45,16 @@ foreach (rows('SELECT slug, title, cover, header_image, updated_at FROM posts WH
     echo sitemap_entry('Blogs/' . rawurlencode($p['slug']), date('c', strtotime($p['updated_at'])), $p['header_image'] !== '' ? $p['header_image'] : $p['cover'], $p['title']);
 }
 
+// Free source code: landing page, one page per category that has something in it, and every published tool.
+if (tools_exist()) {
+    echo sitemap_entry('Free-Tools', $newest('tools'));
+    foreach (tool_categories_in_use() as $c) {
+        echo sitemap_entry('Free-Tools/category/' . rawurlencode($c['slug']), $newest('tools'));
+    }
+    foreach (published_tools() as $t) {
+        $img = $t['header_image'] !== '' ? $t['header_image'] : $t['cover'];
+        echo sitemap_entry(tool_url_path($t), date('c', strtotime($t['updated_at'])), $img, tool_heading($t));
+    }
+}
+
 echo "</urlset>\n";

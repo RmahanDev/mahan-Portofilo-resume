@@ -129,6 +129,8 @@ function track_visit(string $type = 'page', int $refId = 0): bool
             q('UPDATE posts SET views = views + 1, updated_at = updated_at WHERE id = ?', [$refId]);
         } elseif ($type === 'project' && $refId > 0) {
             q('UPDATE projects SET views = views + 1, updated_at = updated_at WHERE id = ?', [$refId]);
+        } elseif ($type === 'tool' && $refId > 0) {
+            q('UPDATE tools SET views = views + 1, updated_at = updated_at WHERE id = ?', [$refId]);
         }
         if (mt_rand(1, 200) === 1) {
             q('DELETE FROM visits WHERE created_at < ?', [date('Y-m-d H:i:s', $now - ANALYTICS_KEEP_DAYS * 86400)]);

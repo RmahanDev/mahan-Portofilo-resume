@@ -536,3 +536,9 @@
     .admin-publish__input[value="scheduled"]:checked ~ .admin-wheels { animation: none; }
     .admin-choice, .admin-choice::before, .admin-choice::after, .admin-wheel__item { transition: none; }
 }
+
+/* Uploaded source-code files in the tool form. */
+.admin-files { display: grid; gap: .6rem; }
+.admin-files__item { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .7rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-12); background: var(--color-surface-2); }
+.admin-files__name { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; color: var(--color-heading); }
+.admin-files__item input[type="number"] { width: 5rem; display: inline-block; }

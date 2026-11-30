@@ -19,6 +19,12 @@ if (!$item) {
 
 switch ($_POST['do'] ?? '') {
     case 'delete':
+        if ($table === 'tools') {
+            // The rows go with the tool (foreign key), the files on disk must be removed by hand.
+            foreach (rows('SELECT path FROM tool_files WHERE tool_id = ?', [$id]) as $f) {
+                delete_download_file($f['path']);
+            }
+        }
         q("DELETE FROM {$table} WHERE id = ?", [$id]);
         flash('success', $res['singular'] . ' حذف شد.');
         break;

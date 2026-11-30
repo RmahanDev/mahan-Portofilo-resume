@@ -11,5 +11,8 @@ echo "Disallow: /install/\n";
 echo "Disallow: /app/\n";
 echo "Disallow: /config/\n";
 echo "Disallow: /contact-send.php\n";
+echo "Disallow: /Download/\n";
+echo "Disallow: /download.php\n";
+echo "Disallow: /captcha.php\n";
 echo "\n";
 echo 'Sitemap: ' . url_for('sitemap.xml') . "\n";

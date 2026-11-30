@@ -27,6 +27,10 @@ $nav = [
     'blog'      => ['blog', setting('nav_blog')],
     'contact'   => ['contact', setting('nav_contact')],
 ];
+// The downloads section only appears in the menu once something is published in it.
+if (tools_exist()) {
+    $nav['tools'] = ['Free-Tools', setting('nav_tools', 'دانلودها')];
+}
 $ogType = $ogType ?? 'website';
 $socials = rows('SELECT icon, url FROM socials ORDER BY sort, id');
 
@@ -41,7 +45,7 @@ $socialImageAlt = $socialImageAlt ?? ($siteName . ' - ' . trim(setting('profile_
 
 $robots = $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 $indexable = strpos($robots, 'noindex') === false;
-$canonicalPath = $canonicalPath ?? ['about' => '', 'resume' => 'resume', 'portfolio' => 'portfolio', 'blog' => 'blog', 'contact' => 'contact'][$active] ?? null;
+$canonicalPath = $canonicalPath ?? ['about' => '', 'resume' => 'resume', 'portfolio' => 'portfolio', 'blog' => 'blog', 'contact' => 'contact', 'tools' => 'Free-Tools'][$active] ?? null;
 $canonical = ($indexable && $canonicalPath !== null) ? url_for($canonicalPath) : '';
 $schemaNodes = $indexable ? array_merge(schema_site_nodes($socials), $schema ?? []) : [];
 ?>

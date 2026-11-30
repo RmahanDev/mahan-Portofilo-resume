@@ -14,7 +14,7 @@ DirectoryIndex index.php
   RewriteCond %{THE_REQUEST} \s/+index(\.php)?[\s?] [NC]
   RewriteRule ^ / [R=301,L,NE]
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-  RewriteCond %{THE_REQUEST} \s/+(resume|portfolio|blog|contact)\.php[\s?] [NC]
+  RewriteCond %{THE_REQUEST} \s/+(resume|portfolio|blog|contact|tools)\.php[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
   # نقشه سایت قدیمی (sitemap_index.xml) که در Search Console ثبت شده بود، به نقشه فعلی منتقل شود
@@ -28,6 +28,13 @@ DirectoryIndex index.php
   # صفحه نمونه کار و پست وبلاگ: /Projects/slug و /Blogs/slug
   RewriteRule ^Projects/([^/]+)/?$ project.php?slug=$1 [L,QSA]
   RewriteRule ^Blogs/([^/]+)/?$ post.php?slug=$1 [L,QSA]
+
+  # دانلود رایگان سورس کد: /Free-Tools، /Free-Tools/category/slug، /Free-Tools/slug و فایل‌های آپلودشده /Download/id
+  RewriteRule ^Free-Tools/$ /Free-Tools [R=301,L]
+  RewriteRule ^Free-Tools$ tools.php [L,QSA]
+  RewriteRule ^Free-Tools/category/([^/]+)/?$ tools.php?cat=$1 [L,QSA]
+  RewriteRule ^Free-Tools/([^/]+)/?$ tool.php?slug=$1 [L,QSA]
+  RewriteRule ^Download/([0-9]+)/?$ download.php?id=$1 [L,QSA]
 
   # اگر فایل یا پوشه‌ای با همین اسم وجود دارد، دست نزن
   RewriteCond %{REQUEST_FILENAME} -f [OR]

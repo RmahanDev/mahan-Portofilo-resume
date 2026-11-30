@@ -8,8 +8,8 @@
 
 declare(strict_types=1);
 
-/** Tables that have a publish_at column (added by migration 2026_11_27_004_scheduled_publish). */
-const SCHEDULED_TABLES = ['posts', 'projects'];
+/** Tables that have a publish_at column (migration 2026_11_27_004_scheduled_publish; tools: 2026_11_30_002_free_tools). */
+const SCHEDULED_TABLES = ['posts', 'projects', 'tools'];
 
 /** The choices of the publish control in the admin form. */
 const PUBLISH_MODES = ['draft', 'now', 'scheduled'];

@@ -17,12 +17,19 @@ $order = $filterKey !== null ? "{$filterKey}, sort, id" : 'sort, id';
 $items = rows("SELECT * FROM {$table} {$where} ORDER BY {$order}", $params);
 
 $pageTitle = $res['title'];
-$menu = in_array($res['key'], ['projects', 'posts'], true) ? $res['key'] : 'settings-' . ($res['group'] ?? 'portfolio');
+$menu = in_array($res['key'], ['projects', 'posts', 'tools'], true) ? $res['key']
+    : ($res['key'] === 'tool_categories' ? 'tools' : 'settings-' . ($res['group'] ?? 'portfolio'));
 
 require dirname(__DIR__) . '/app/admin/layout_top.php';
 ?>
                         <div class="admin-toolbar">
                             <a class="btn btn--small" href="edit.php?r=<?= e($res['key']) ?><?= $filterVal !== '' ? '&amp;f=' . e(urlencode($filterVal)) : '' ?>"><i class="feathericon-plus"></i> <?= e($res['singular']) ?> جدید</a>
+<?php if ($res['key'] === 'tools'): ?>
+                            <a class="btn btn--small" href="import.php"><i class="feathericon-download-cloud"></i> افزودن از مقاله‌ها و نمونه‌کارها</a>
+                            <a class="admin-link" href="list.php?r=tool_categories"><i class="feathericon-layers"></i> مدیریت دسته‌بندی‌ها</a>
+<?php elseif ($res['key'] === 'tool_categories'): ?>
+                            <a class="admin-link" href="list.php?r=tools"><i class="feathericon-arrow-right"></i> بازگشت به سورس کدها</a>
+<?php endif; ?>
 <?php if (!empty($res['group'])): ?>
                             <a class="admin-link" href="settings.php?g=<?= e($res['group']) ?>"><i class="feathericon-arrow-right"></i> بازگشت به <?= e(setting_groups()[$res['group']]['title']) ?></a>
 <?php elseif ($res['key'] === 'categories'): ?>

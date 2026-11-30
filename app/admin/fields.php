@@ -19,7 +19,8 @@ function field_options(array $def): array
         foreach (rows("SELECT {$key} AS k, {$label} AS l FROM {$table} ORDER BY sort, id") as $r) {
             $opts[$r['k']] = $r['l'];
         }
-        return $opts;
+        // 'blank' adds a "nothing chosen" entry stored as 0.
+        return isset($def['blank']) ? [0 => $def['blank']] + $opts : $opts;
     }
     return $def['options'] ?? [];
 }
@@ -235,6 +236,15 @@ function read_field(string $name, array $def)
                 throw new RuntimeException('مقدار «' . $def['label'] . '» معتبر نیست.');
             }
             return $raw;
+        case 'github':
+            if ($raw === '') {
+                return '';
+            }
+            $gh = github_parse($raw);
+            if ($gh === null) {
+                throw new RuntimeException('آدرس گیتهاب باید شبیه https://github.com/نام-کاربری/نام-مخزن باشد.');
+            }
+            return $gh['web'];
         case 'schedule':
             return null; // written by schedule_read_choice() in edit.php
         case 'slug':
