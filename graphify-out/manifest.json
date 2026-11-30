@@ -1954,5 +1954,59 @@
     "seen": 1795957665.0653965,
     "ast_hash": "1cf094de7c3c41e0a3dac064a8d29c4f",
     "semantic_hash": ""
+  },
+  "app/migrations/2026_11_30_001_hire_web_designer_article.php": {
+    "mtime": 1796033152.364075,
+    "seen": 1796033204.871106,
+    "ast_hash": "5a7624d06182ce52f7b70cb18e337075",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/hire-web-designer-developer.body.html": {
+    "mtime": 1796033152.3625848,
+    "seen": 1796033204.8770156,
+    "ast_hash": "2fe611e198030dc31e04553b475df951",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/hire-web-designer-developer.intro.html": {
+    "mtime": 1796033152.3608284,
+    "seen": 1796033204.8770173,
+    "ast_hash": "47f3562cad74584fcc9e5055289a98fc",
+    "semantic_hash": ""
+  },
+  "assets/images/news/hire-web-designer-contract.jpg": {
+    "mtime": 1796032546.3118303,
+    "seen": 1796033204.8953462,
+    "ast_hash": "26cafc37a4d6d492c456bc96b48ff0e7",
+    "semantic_hash": ""
+  },
+  "assets/images/news/hire-web-designer-cover.jpg": {
+    "mtime": 1796032546.3035853,
+    "seen": 1796033204.8953483,
+    "ast_hash": "c2dfe8cc865ea647bbc184b3e318358c",
+    "semantic_hash": ""
+  },
+  "assets/images/news/hire-web-designer-header.jpg": {
+    "mtime": 1796032546.3056352,
+    "seen": 1796033204.8953497,
+    "ast_hash": "5771680cba435ee716bc42fc4b630b8a",
+    "semantic_hash": ""
+  },
+  "assets/images/news/hire-web-designer-portfolio.jpg": {
+    "mtime": 1796032546.3137798,
+    "seen": 1796033204.895351,
+    "ast_hash": "a4aa14b4af89ef66366041c79355914c",
+    "semantic_hash": ""
+  },
+  "assets/images/news/hire-web-designer-process.jpg": {
+    "mtime": 1796032546.3104582,
+    "seen": 1796033204.8953526,
+    "ast_hash": "1f08ce4b396d7efeba2d7a097eaede94",
+    "semantic_hash": ""
+  },
+  "assets/images/news/hire-web-designer-roles.jpg": {
+    "mtime": 1796032546.3067427,
+    "seen": 1796033204.8953538,
+    "ast_hash": "eddbb70b76a6025c1f07311275e9ff49",
+    "semantic_hash": ""
   }
 }
