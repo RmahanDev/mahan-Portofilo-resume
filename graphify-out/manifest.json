@@ -2062,5 +2062,89 @@
     "seen": 1796064290.6718268,
     "ast_hash": "883fa0c78fb2aaf0c54179fae70609e6",
     "semantic_hash": ""
+  },
+  "app/migrations/2026_12_02_001_php_hosting_version_article.php": {
+    "mtime": 1796203488.7321086,
+    "seen": 1796203735.0624886,
+    "ast_hash": "a57d703c8743133bb17c02dc391aa924",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_02_002_google_december_2026_update_article.php": {
+    "mtime": 1796203491.9131205,
+    "seen": 1796203735.0624895,
+    "ast_hash": "d429a5fd8bdeb85964170630c0cca433",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/google-december-2026-update-ai-content.body.html": {
+    "mtime": 1796203460.4773147,
+    "seen": 1796203735.0676317,
+    "ast_hash": "624ec25f9b920f8f05220f7dd73b24d4",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/google-december-2026-update-ai-content.intro.html": {
+    "mtime": 1796203437.4518428,
+    "seen": 1796203735.0676343,
+    "ast_hash": "858f9342d3111942f5cdcf4db9bec0e7",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/php-hosting-version-security.body.html": {
+    "mtime": 1796203417.6084418,
+    "seen": 1796203735.0690942,
+    "ast_hash": "0e73be60227d5f6c8e38623e9a89a66d",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/php-hosting-version-security.intro.html": {
+    "mtime": 1796203390.5491612,
+    "seen": 1796203735.0690956,
+    "ast_hash": "be22f849267f536bbda93fb381bb85be",
+    "semantic_hash": ""
+  },
+  "assets/images/news/google-december-2026-update-content.jpg": {
+    "mtime": 1796202906.0466418,
+    "seen": 1796203735.0770643,
+    "ast_hash": "007ab7c185fa5604d98a4b6fb4ccd9df",
+    "semantic_hash": ""
+  },
+  "assets/images/news/google-december-2026-update-cover.jpg": {
+    "mtime": 1796202903.7211342,
+    "seen": 1796203735.0770655,
+    "ast_hash": "0a1e56aff9c28cfd5017f1abeb1b81f7",
+    "semantic_hash": ""
+  },
+  "assets/images/news/google-december-2026-update-header.jpg": {
+    "mtime": 1796202905.634456,
+    "seen": 1796203735.0770664,
+    "ast_hash": "4abca988f8b1306cc5886830ac865ad5",
+    "semantic_hash": ""
+  },
+  "assets/images/news/google-december-2026-update-timeline.jpg": {
+    "mtime": 1796202907.0088327,
+    "seen": 1796203735.0770676,
+    "ast_hash": "8f6a5e75491f82b3908d4bd042943f9b",
+    "semantic_hash": ""
+  },
+  "assets/images/news/php-hosting-version-cover.jpg": {
+    "mtime": 1796202898.9680352,
+    "seen": 1796203735.0792525,
+    "ast_hash": "1635b263e50fbc9f2a0cef2faf5cc59e",
+    "semantic_hash": ""
+  },
+  "assets/images/news/php-hosting-version-header.jpg": {
+    "mtime": 1796202901.3107872,
+    "seen": 1796203735.0792537,
+    "ast_hash": "b6b46b43fe5ac786a0ccf8552e3506e5",
+    "semantic_hash": ""
+  },
+  "assets/images/news/php-hosting-version-shared.jpg": {
+    "mtime": 1796202903.452127,
+    "seen": 1796203735.0792549,
+    "ast_hash": "64722796e8e74224e0e298b97dab95fd",
+    "semantic_hash": ""
+  },
+  "assets/images/news/php-hosting-version-support.jpg": {
+    "mtime": 1796202902.4669,
+    "seen": 1796203735.0792558,
+    "ast_hash": "d99f4ef91624b1e35d1138965792d8f8",
+    "semantic_hash": ""
   }
 }
