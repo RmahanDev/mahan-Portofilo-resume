@@ -91,7 +91,7 @@
   "89": "install/index.php",
   "90": "resume.php",
   "91": "robots.php",
-  "92": "U",
+  "92": "st",
   "93": "track_visit",
   "94": "{closure#1}",
   "95": "{closure#1}",
@@ -102,5 +102,7 @@
   "100": "PDO",
   "101": "contact_items.php",
   "102": "site_footer.php",
-  "103": "{closure#1}"
+  "103": "{closure#1}",
+  "104": "{closure#1}",
+  "105": "{closure#1}"
 }

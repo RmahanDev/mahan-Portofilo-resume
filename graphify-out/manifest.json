@@ -2146,5 +2146,89 @@
     "seen": 1796203735.0792558,
     "ast_hash": "d99f4ef91624b1e35d1138965792d8f8",
     "semantic_hash": ""
+  },
+  "app/migrations/2026_12_03_001_ai_sandbox_escape_article.php": {
+    "mtime": 1796301491.3704185,
+    "seen": 1796302591.5264292,
+    "ast_hash": "26b19899e7b42f603bbd56092552bae9",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_03_002_what_is_agi_article.php": {
+    "mtime": 1796296419.289279,
+    "seen": 1796302591.5264304,
+    "ast_hash": "51d69814597ff37024e1104d7c5a4cd5",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/ai-sandbox-escape.body.html": {
+    "mtime": 1796302447.3970726,
+    "seen": 1796302591.5297084,
+    "ast_hash": "c50564b3c41fa623ab029de212c752e4",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/ai-sandbox-escape.intro.html": {
+    "mtime": 1796301490.8634958,
+    "seen": 1796302591.5297096,
+    "ast_hash": "c4380db8a997f2e601366c98c6795112",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/what-is-agi.body.html": {
+    "mtime": 1796301347.1498551,
+    "seen": 1796302591.5319905,
+    "ast_hash": "bf6cf85f475de9d606cf78be7d2583b6",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/what-is-agi.intro.html": {
+    "mtime": 1796296399.9291284,
+    "seen": 1796302591.5319917,
+    "ast_hash": "cee7943f6c93356d7161f9d2ccf022ef",
+    "semantic_hash": ""
+  },
+  "assets/images/news/ai-sandbox-escape-cover.jpg": {
+    "mtime": 1796302449.7524977,
+    "seen": 1796302591.5392842,
+    "ast_hash": "f5ebb697715e3d7762f3aef564eeb86f",
+    "semantic_hash": ""
+  },
+  "assets/images/news/ai-sandbox-escape-header.jpg": {
+    "mtime": 1796296276.4358125,
+    "seen": 1796302591.5392854,
+    "ast_hash": "127a07439d501b2bbdd594db3f9e4265",
+    "semantic_hash": ""
+  },
+  "assets/images/news/ai-sandbox-escape-layers.jpg": {
+    "mtime": 1796296276.4370506,
+    "seen": 1796302591.5392866,
+    "ast_hash": "660e6b1ea61eae1356f12c4c7de7a640",
+    "semantic_hash": ""
+  },
+  "assets/images/news/ai-sandbox-escape-persistence.jpg": {
+    "mtime": 1796296276.4381928,
+    "seen": 1796302591.5392873,
+    "ast_hash": "7d85204a66958d2a84c615232bd6adb1",
+    "semantic_hash": ""
+  },
+  "assets/images/news/what-is-agi-chat-vs-agent.jpg": {
+    "mtime": 1796296276.439306,
+    "seen": 1796302591.5437162,
+    "ast_hash": "2c7f254ac9559649d4db7431a0904b4c",
+    "semantic_hash": ""
+  },
+  "assets/images/news/what-is-agi-cover.jpg": {
+    "mtime": 1796296276.4403064,
+    "seen": 1796302591.5437171,
+    "ast_hash": "9e11bb9f1339fb59602b72cd92c10632",
+    "semantic_hash": ""
+  },
+  "assets/images/news/what-is-agi-header.jpg": {
+    "mtime": 1796296276.441568,
+    "seen": 1796302591.543718,
+    "ast_hash": "dc2c6fe8d83a5279dadb8d35d6b78928",
+    "semantic_hash": ""
+  },
+  "assets/images/news/what-is-agi-levels.jpg": {
+    "mtime": 1796296276.4425747,
+    "seen": 1796302591.543719,
+    "ast_hash": "773abf0c2c7ca5c22eb6e9bb1601b030",
+    "semantic_hash": ""
   }
 }
