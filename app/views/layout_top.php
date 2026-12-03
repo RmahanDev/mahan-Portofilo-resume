@@ -15,6 +15,8 @@
 redirect_to_canonical_host();
 // Counts this page view; post.php and project.php set $trackType/$trackId so the view is added to that item.
 $trackCounted = http_response_code() !== 404 && track_visit($trackType ?? 'page', (int) ($trackId ?? 0));
+// Time-on-page token for assets/js/visit-time.js (layout_bottom.php); empty when this view is not counted.
+$visitTimer = analytics_timer_token_for_page();
 $bodyClass  = $bodyClass ?? '';
 $scrollLine = $scrollLine ?? false;
 $extraHead  = $extraHead ?? '';

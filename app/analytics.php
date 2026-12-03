@@ -5,12 +5,19 @@
  * A view is counted once per visitor and page every 30 minutes, so refreshing a page does not inflate the numbers.
  * Bots, link previews, prefetches and the logged-in admin are not counted. Tracking errors are swallowed:
  * statistics must never take a page down.
+ *
+ * Time on page: a counted view gets a timer token (analytics_timer_token). assets/js/visit-time.js reports the seconds
+ * the tab was open and the seconds the visitor was active to track-time.php, which adds them to that visit row.
  */
 
 declare(strict_types=1);
 
 const ANALYTICS_REPEAT_MINUTES = 30;
 const ANALYTICS_KEEP_DAYS = 180;
+// Most seconds one timer report may add (the script reports about every 30 seconds).
+const ANALYTICS_TIMER_BEAT_MAX = 120;
+// Most time one visit can collect (4 hours), so a tab left open for days cannot distort the averages.
+const ANALYTICS_TIMER_VISIT_MAX = 14400;
 
 function analytics_is_bot(string $ua): bool
 {
@@ -83,9 +90,32 @@ function analytics_referrer(): string
     return in_array($host, $own, true) ? '' : substr($host, 0, 190);
 }
 
+/** Token the page's timer script sends back with its reports. It is an HMAC of the visit id, so a visitor cannot time another visit. */
+function analytics_timer_token(int $visitId): string
+{
+    return $visitId . '.' . substr(hash_hmac('sha256', 'timer:' . $visitId, setting('analytics_salt', 'pf')), 0, 32);
+}
+
+/** Visit id a timer token belongs to, or 0 when the token is missing or was not made by this site. */
+function analytics_timer_visit(string $token): int
+{
+    if (!preg_match('~^([1-9]\d{0,11})\.[a-f0-9]{32}$~', $token, $m)) {
+        return 0;
+    }
+    return hash_equals(analytics_timer_token((int) $m[1]), $token) ? (int) $m[1] : 0;
+}
+
+/** Timer token of the page view being rendered. Empty when the view is not counted (bots, the logged-in admin, 404 pages). */
+function analytics_timer_token_for_page(): string
+{
+    $id = (int) ($GLOBALS['ANALYTICS_VISIT_ID'] ?? 0);
+    return $id > 0 ? analytics_timer_token($id) : '';
+}
+
 /**
  * Records a view of the current page. $type is page|post|project; $refId is the post or project id.
- * Runs at most once per request. Returns true when the view was counted.
+ * Runs at most once per request. Returns true when the view was counted. The visit row of this request (a new one,
+ * or the earlier one that a return visit adds its time to) is kept in $GLOBALS['ANALYTICS_VISIT_ID'] for the timer.
  */
 function track_visit(string $type = 'page', int $refId = 0): bool
 {
@@ -116,6 +146,8 @@ function track_visit(string $type = 'page', int $refId = 0): bool
             [$visitor, $path, date('Y-m-d H:i:s', $now - ANALYTICS_REPEAT_MINUTES * 60)]
         );
         if ($seen) {
+            // Not a new view, but the time spent on this return visit still counts toward the visit it belongs to.
+            $GLOBALS['ANALYTICS_VISIT_ID'] = (int) $seen['id'];
             return false;
         }
 
@@ -124,6 +156,7 @@ function track_visit(string $type = 'page', int $refId = 0): bool
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [$visitor, $ip, $path, $type, $refId, analytics_referrer(), analytics_device($ua), analytics_browser($ua), analytics_os($ua), $ua, date('Y-m-d H:i:s', $now)]
         );
+        $GLOBALS['ANALYTICS_VISIT_ID'] = (int) db()->lastInsertId();
         // "updated_at = updated_at" keeps the ON UPDATE timestamp (used as dateModified for SEO) untouched.
         if ($type === 'post' && $refId > 0) {
             q('UPDATE posts SET views = views + 1, updated_at = updated_at WHERE id = ?', [$refId]);
@@ -139,6 +172,22 @@ function track_visit(string $type = 'page', int $refId = 0): bool
     } catch (Throwable $e) {
         return false;
     }
+}
+
+/** Seconds as Persian text for the statistics page: "۲ ساعت و ۵ دقیقه", "۱۲ دقیقه و ۸ ثانیه", "۴۵ ثانیه". */
+function duration_text($seconds): string
+{
+    $seconds = max(0, (int) $seconds);
+    $h = intdiv($seconds, 3600);
+    $m = intdiv($seconds % 3600, 60);
+    $s = $seconds % 60;
+    if ($h > 0) {
+        return fa_digits($h) . ' ساعت' . ($m > 0 ? ' و ' . fa_digits($m) . ' دقیقه' : '');
+    }
+    if ($m > 0) {
+        return fa_digits($m) . ' دقیقه' . ($s > 0 ? ' و ' . fa_digits($s) . ' ثانیه' : '');
+    }
+    return fa_digits($s) . ' ثانیه';
 }
 
 /** View count formatted for display: Persian digits with a thousands separator. */

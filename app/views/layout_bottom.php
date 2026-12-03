@@ -6,6 +6,7 @@
  * @var string $beforeTop   markup placed right after </main> (PhotoSwipe)
  * @var string $afterMain   markup placed after the back-to-top button (review popups)
  * @var string $extraScripts markup placed after common.js
+ * @var string $visitTimer   timer token of a counted page view (set by layout_top.php); loads visit-time.js when set
  */
 $p = $prefix;
 ?>
@@ -25,6 +26,9 @@ $p = $prefix;
     <script src="<?= $p ?>assets/js/common.js?v=<?= ASSET_VERSION ?>"></script>
     <script src="<?= $p ?>assets/js/enhance.js?v=<?= ASSET_VERSION ?>"></script>
     <script src="<?= $p ?>assets/js/article-tables.js?v=<?= ASSET_VERSION ?>"></script>
+<?php if (($visitTimer ?? '') !== ''): ?>
+    <script src="<?= $p ?>assets/js/visit-time.js?v=<?= ASSET_VERSION ?>" data-token="<?= e($visitTimer) ?>" data-endpoint="<?= e($p . 'track-time.php') ?>"></script>
+<?php endif; ?>
 <?= $extraScripts ?? '' ?>
 </body>
 

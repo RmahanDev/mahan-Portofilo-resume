@@ -62,6 +62,16 @@ if ($ready) {
     }
     $posts = rows('SELECT id, slug, title, views, is_published FROM posts ORDER BY views DESC, id DESC');
     $projects = rows('SELECT id, slug, title, views, is_published FROM projects ORDER BY views DESC, id');
+    // Average time on page per post and per project in this range, from the visits that were timed.
+    $timeAverages = static function (string $type) use ($from): array {
+        $avg = [];
+        foreach (rows('SELECT ref_id, AVG(active_seconds) a, AVG(open_seconds) o FROM visits WHERE page_type = ? AND created_at >= ? AND open_seconds IS NOT NULL GROUP BY ref_id', [$type, $from]) as $r) {
+            $avg[(int) $r['ref_id']] = ['active' => (int) round((float) $r['a']), 'open' => (int) round((float) $r['o'])];
+        }
+        return $avg;
+    };
+    $postTime = $timeAverages('post');
+    $projectTime = $timeAverages('project');
 
     $group = static function (string $col) use ($from): array {
         return rows("SELECT {$col} k, COUNT(DISTINCT visitor) v FROM visits WHERE created_at >= ? GROUP BY {$col} ORDER BY v DESC LIMIT 8", [$from]);
@@ -146,7 +156,7 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
                                         <tbody>
 <?php foreach ($posts as $r): ?>
                                             <tr>
-                                                <td data-label="عنوان"><a href="../Blogs/<?= e(rawurlencode($r['slug'])) ?>" target="_blank"><?= e(mb_strimwidth($r['title'], 0, 55, '…')) ?></a><?= $r['is_published'] ? '' : ' <span class="admin-pill">پیش‌نویس</span>' ?></td>
+                                                <td data-label="عنوان"><a href="../Blogs/<?= e(rawurlencode($r['slug'])) ?>" target="_blank"><?= e(mb_strimwidth($r['title'], 0, 55, '…')) ?></a><?= $r['is_published'] ? '' : ' <span class="admin-pill">پیش‌نویس</span>' ?><?php if (isset($postTime[(int) $r['id']])): $t = $postTime[(int) $r['id']]; ?><div class="admin-muted">میانگین فعال: <?= e(duration_text($t['active'])) ?> · میانگین کل باز: <?= e(duration_text($t['open'])) ?></div><?php endif; ?></td>
                                                 <td class="admin-num" data-label="<?= e($ranges[$days]) ?>"><?= views_text($rangePosts[(int) $r['id']] ?? 0) ?></td>
                                                 <td class="admin-num" data-label="کل"><?= views_text($r['views']) ?></td>
                                             </tr>
@@ -167,7 +177,7 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
                                         <tbody>
 <?php foreach ($projects as $r): ?>
                                             <tr>
-                                                <td data-label="عنوان"><a href="../Projects/<?= e(rawurlencode($r['slug'])) ?>" target="_blank"><?= e(mb_strimwidth($r['title'], 0, 55, '…')) ?></a><?= $r['is_published'] ? '' : ' <span class="admin-pill">پیش‌نویس</span>' ?></td>
+                                                <td data-label="عنوان"><a href="../Projects/<?= e(rawurlencode($r['slug'])) ?>" target="_blank"><?= e(mb_strimwidth($r['title'], 0, 55, '…')) ?></a><?= $r['is_published'] ? '' : ' <span class="admin-pill">پیش‌نویس</span>' ?><?php if (isset($projectTime[(int) $r['id']])): $t = $projectTime[(int) $r['id']]; ?><div class="admin-muted">میانگین فعال: <?= e(duration_text($t['active'])) ?> · میانگین کل باز: <?= e(duration_text($t['open'])) ?></div><?php endif; ?></td>
                                                 <td class="admin-num" data-label="<?= e($ranges[$days]) ?>"><?= views_text($rangeProjects[(int) $r['id']] ?? 0) ?></td>
                                                 <td class="admin-num" data-label="کل"><?= views_text($r['views']) ?></td>
                                             </tr>
@@ -240,7 +250,7 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
 <?php else: ?>
                         <div class="admin-table-wrap box box-inner">
                             <table class="admin-table">
-                                <thead><tr><th>زمان</th><th>صفحه</th><th>آی‌پی</th><th>دستگاه</th><th>از کجا</th></tr></thead>
+                                <thead><tr><th>زمان</th><th>صفحه</th><th>آی‌پی</th><th>دستگاه</th><th>از کجا</th><th title="مدتی که بازدیدکننده واقعاً با صفحه کار داشته؛ یعنی تب باز بوده و در یک دقیقهٔ اخیر اسکرول، حرکت ماوس، تایپ یا لمس داشته است">زمان فعال</th><th title="مدتی که تب این صفحه باز و قابل‌مشاهده بوده است">کل زمان باز</th></tr></thead>
                                 <tbody>
 <?php foreach ($recent as $v): $t = strtotime($v['created_at']); ?>
                                     <tr>
@@ -249,6 +259,8 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
                                         <td data-label="آی‌پی" dir="ltr"><?= e($v['ip']) ?></td>
                                         <td data-label="دستگاه" title="<?= e($v['user_agent']) ?>"><i class="<?= e($deviceIcons[$v['device']] ?? 'feathericon-monitor') ?>"></i> <?= e($v['browser'] . ' · ' . $v['os']) ?></td>
                                         <td data-label="از کجا" dir="auto"><?= $v['referrer'] !== '' ? e($v['referrer']) : '<span class="admin-muted">مستقیم</span>' ?></td>
+                                        <td data-label="زمان فعال" class="admin-num"><?= $v['active_seconds'] === null ? '<span class="admin-muted">—</span>' : e(duration_text($v['active_seconds'])) ?></td>
+                                        <td data-label="کل زمان باز" class="admin-num"><?= $v['open_seconds'] === null ? '<span class="admin-muted">—</span>' : e(duration_text($v['open_seconds'])) ?></td>
                                     </tr>
 <?php endforeach; ?>
                                 </tbody>
@@ -262,6 +274,7 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
                         </div>
 <?php endif; ?>
 <?php endif; ?>
+                        <p class="admin-muted mt-3">زمان فعال یعنی تب صفحه باز و قابل‌مشاهده بوده و بازدیدکننده تا یک دقیقه پیش از آن اسکرول، حرکت ماوس، تایپ یا لمس داشته است. کل زمان باز مدتی است که تب صفحه باز و قابل‌مشاهده بوده است. هر بازدید حداکثر <?= fa_digits(intdiv(ANALYTICS_TIMER_VISIT_MAX, 3600)) ?> ساعت زمان می‌گیرد و بازدیدهایی که پیش از فعال‌شدن این آمار ثبت شده‌اند با «—» نشان داده می‌شوند.</p>
                         <p class="admin-muted mt-3">ربات‌ها و مرورگر خود شما (وقتی وارد پنل شده‌اید) شمرده نمی‌شوند. هر نفر در هر صفحه حداکثر یک بار در هر ۳۰ دقیقه شمرده می‌شود و جزئیات بازدیدها <?= fa_digits(ANALYTICS_KEEP_DAYS) ?> روز نگه داشته می‌شود؛ شمارندهٔ کل پست‌ها و نمونه کارها پاک نمی‌شود.</p>
 <?php endif; ?>
 <?php require dirname(__DIR__) . '/app/admin/layout_bottom.php';
