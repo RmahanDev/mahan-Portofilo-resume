@@ -244,23 +244,41 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
 <?php endforeach; ?>
                         </div>
 
-                        <h2 class="title title--h2 mt-4">آخرین بازدیدکنندگان</h2>
+                        <h2 id="recent-visitors" class="title title--h2 mt-4">آخرین بازدیدکنندگان</h2>
 <?php if (!$recent): ?>
                         <div class="box box-inner admin-empty">در این بازه هنوز بازدیدی ثبت نشده است.</div>
 <?php else: ?>
                         <div class="admin-table-wrap box box-inner">
                             <table class="admin-table">
-                                <thead><tr><th>زمان</th><th>صفحه</th><th>آی‌پی</th><th>دستگاه</th><th>از کجا</th><th title="مدتی که بازدیدکننده واقعاً با صفحه کار داشته؛ یعنی تب باز بوده و در یک دقیقهٔ اخیر اسکرول، حرکت ماوس، تایپ یا لمس داشته است">زمان فعال</th><th title="مدتی که تب این صفحه باز و قابل‌مشاهده بوده است">کل زمان باز</th></tr></thead>
+                                <thead><tr><th>زمان</th><th>صفحه</th><th title="«فعال»: تب باز بوده و بازدیدکننده در یک دقیقهٔ اخیر کار کرده است. «کل باز»: تب باز و قابل‌مشاهده بوده است.">مدت</th><th>بازدیدکننده</th><th>دستگاه</th></tr></thead>
                                 <tbody>
 <?php foreach ($recent as $v): $t = strtotime($v['created_at']); ?>
                                     <tr>
-                                        <td data-label="زمان" class="text-nowrap"><?= e(jalali_date($t)) ?> <span class="admin-muted"><?= e(fa_digits(date('H:i', $t))) ?></span></td>
+                                        <td data-label="زمان">
+                                            <span class="admin-lines">
+                                                <span class="admin-nowrap"><?= e(jalali_date($t)) ?></span>
+                                                <span class="admin-muted"><?= e(fa_digits(date('H:i', $t))) ?></span>
+                                            </span>
+                                        </td>
                                         <td data-label="صفحه"><a href="<?= e($siteLink($v['path'])) ?>" target="_blank"><?= e(mb_strimwidth($pathLabel($v['path']), 0, 50, '…')) ?></a></td>
-                                        <td data-label="آی‌پی" dir="ltr"><?= e($v['ip']) ?></td>
-                                        <td data-label="دستگاه" title="<?= e($v['user_agent']) ?>"><i class="<?= e($deviceIcons[$v['device']] ?? 'feathericon-monitor') ?>"></i> <?= e($v['browser'] . ' · ' . $v['os']) ?></td>
-                                        <td data-label="از کجا" dir="auto"><?= $v['referrer'] !== '' ? e($v['referrer']) : '<span class="admin-muted">مستقیم</span>' ?></td>
-                                        <td data-label="زمان فعال" class="admin-num"><?= $v['active_seconds'] === null ? '<span class="admin-muted">—</span>' : e(duration_text($v['active_seconds'])) ?></td>
-                                        <td data-label="کل زمان باز" class="admin-num"><?= $v['open_seconds'] === null ? '<span class="admin-muted">—</span>' : e(duration_text($v['open_seconds'])) ?></td>
+                                        <td data-label="مدت">
+                                            <span class="admin-lines">
+                                                <span class="admin-dur" title="مدتی که بازدیدکننده در یک دقیقهٔ اخیر با صفحه کار داشته است"><span class="admin-dur__label">فعال</span><span><?= $v['active_seconds'] === null ? '<span class="admin-muted">—</span>' : e(duration_text($v['active_seconds'])) ?></span></span>
+                                                <span class="admin-dur" title="مدتی که تب این صفحه باز و قابل‌مشاهده بوده است"><span class="admin-dur__label">کل باز</span><span><?= $v['open_seconds'] === null ? '<span class="admin-muted">—</span>' : e(duration_text($v['open_seconds'])) ?></span></span>
+                                            </span>
+                                        </td>
+                                        <td data-label="بازدیدکننده">
+                                            <span class="admin-lines">
+                                                <span class="admin-ip<?= str_contains($v['ip'], ':') ? ' admin-ip--long' : '' ?>" dir="ltr"><?= e($v['ip']) ?></span>
+                                                <span class="admin-muted" dir="auto"><?= $v['referrer'] !== '' ? e($v['referrer']) : 'مستقیم' ?></span>
+                                            </span>
+                                        </td>
+                                        <td data-label="دستگاه" title="<?= e($v['user_agent']) ?>">
+                                            <span class="admin-lines">
+                                                <span class="admin-device"><i class="font-icon <?= e($deviceIcons[$v['device']] ?? 'feathericon-monitor') ?>" aria-hidden="true"></i><?= e($v['browser']) ?></span>
+                                                <span class="admin-muted"><?= e($v['os']) ?> · <?= e($deviceNames[$v['device']] ?? $v['device']) ?></span>
+                                            </span>
+                                        </td>
                                     </tr>
 <?php endforeach; ?>
                                 </tbody>
@@ -274,7 +292,7 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
                         </div>
 <?php endif; ?>
 <?php endif; ?>
-                        <p class="admin-muted mt-3">زمان فعال یعنی تب صفحه باز و قابل‌مشاهده بوده و بازدیدکننده تا یک دقیقه پیش از آن اسکرول، حرکت ماوس، تایپ یا لمس داشته است. کل زمان باز مدتی است که تب صفحه باز و قابل‌مشاهده بوده است. هر بازدید حداکثر <?= fa_digits(intdiv(ANALYTICS_TIMER_VISIT_MAX, 3600)) ?> ساعت زمان می‌گیرد و بازدیدهایی که پیش از فعال‌شدن این آمار ثبت شده‌اند با «—» نشان داده می‌شوند.</p>
+                        <p class="admin-muted mt-3">«فعال» یعنی تب صفحه باز و قابل‌مشاهده بوده و بازدیدکننده تا یک دقیقه پیش از آن اسکرول، حرکت ماوس، تایپ یا لمس داشته است. «کل باز» یعنی تب صفحه باز و قابل‌مشاهده بوده است. هر بازدید حداکثر <?= fa_digits(intdiv(ANALYTICS_TIMER_VISIT_MAX, 3600)) ?> ساعت زمان می‌گیرد و بازدیدهایی که پیش از فعال‌شدن این آمار ثبت شده‌اند با «—» نشان داده می‌شوند.</p>
                         <p class="admin-muted mt-3">ربات‌ها و مرورگر خود شما (وقتی وارد پنل شده‌اید) شمرده نمی‌شوند. هر نفر در هر صفحه حداکثر یک بار در هر ۳۰ دقیقه شمرده می‌شود و جزئیات بازدیدها <?= fa_digits(ANALYTICS_KEEP_DAYS) ?> روز نگه داشته می‌شود؛ شمارندهٔ کل پست‌ها و نمونه کارها پاک نمی‌شود.</p>
 <?php endif; ?>
 <?php require dirname(__DIR__) . '/app/admin/layout_bottom.php';

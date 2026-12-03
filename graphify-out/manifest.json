@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "app/bootstrap.php": {
-    "mtime": 1796061868.4724922,
-    "seen": 1796064290.633558,
-    "ast_hash": "50f7fdef2aeaae47d814eb7d172a46ba",
+    "mtime": 1796314280.2834687,
+    "seen": 1796315375.1394491,
+    "ast_hash": "6241abe3e1a52e28c39c5448d14f7d5a",
     "semantic_hash": ""
   },
   "app/helpers.php": {
@@ -1602,9 +1602,9 @@
     "semantic_hash": ""
   },
   "admin/stats.php": {
-    "mtime": 1796306392.0373716,
-    "seen": 1796307755.8658357,
-    "ast_hash": "18331421b3622dd6281ec1e90ee7a7db",
+    "mtime": 1796315522.4004078,
+    "seen": 1796315608.4660802,
+    "ast_hash": "3d899794b619b0feda0274cbd06a935b",
     "semantic_hash": ""
   },
   "admin/theme.php": {
@@ -2181,12 +2181,6 @@
     "mtime": 1796296399.9291284,
     "seen": 1796302591.5319917,
     "ast_hash": "cee7943f6c93356d7161f9d2ccf022ef",
-    "semantic_hash": ""
-  },
-  "assets/images/news/ai-sandbox-escape-cover.jpg": {
-    "mtime": 1796302449.7524977,
-    "seen": 1796302591.5392842,
-    "ast_hash": "f5ebb697715e3d7762f3aef564eeb86f",
     "semantic_hash": ""
   },
   "assets/images/news/ai-sandbox-escape-header.jpg": {
