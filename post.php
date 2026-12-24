@@ -5,6 +5,9 @@ require __DIR__ . '/app/bootstrap.php';
 
 $prefix = '../';
 $slug = (string) ($_GET['slug'] ?? '');
+if (!sec_slug($slug)) {
+    not_found($prefix);
+}
 $post = row('SELECT * FROM posts WHERE slug = ? AND is_published = 1', [$slug]);
 if (!$post) {
     not_found($prefix);

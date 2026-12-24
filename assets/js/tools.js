@@ -3,6 +3,7 @@
     'use strict';
 
     var tokenValue = '';
+    var tokenScope = '';
     var tokenUntil = 0;
 
     function sha256Hex(text) {
@@ -31,13 +32,16 @@
         });
     }
 
-    /* Solves the puzzle in the background: find n so that sha256(challenge:n) starts with z zeros. */
-    function runCaptcha(base) {
-        if (tokenValue && Date.now() < tokenUntil) {
+    /* Solves the puzzle in the background: find n so that sha256(challenge:n) starts with z zeros.
+       scope is 'download' (default) or 'contact': a token for one scope is refused by the other. */
+    function runCaptcha(base, scope) {
+        scope = scope || '';
+        if (tokenValue && tokenScope === scope && Date.now() < tokenUntil) {
             return Promise.resolve(tokenValue);
         }
         var started = Date.now();
-        return getJson(endpoint(base, 'a=challenge')).then(function (ch) {
+        var scopeQuery = scope ? '&s=' + encodeURIComponent(scope) : '';
+        return getJson(endpoint(base, 'a=challenge' + scopeQuery)).then(function (ch) {
             var prefix = new Array(ch.z + 1).join('0');
             var n = 0;
             function step() {
@@ -58,15 +62,26 @@
                 // Never answer faster than the server accepts.
                 var wait = Math.max(0, (ch.wait + 0.4) * 1000 - (Date.now() - started));
                 return sleep(wait).then(function () {
-                    return getJson(endpoint(base, 'a=solve&c=' + encodeURIComponent(ch.c) + '&n=' + found));
+                    return getJson(endpoint(base, 'a=solve' + scopeQuery + '&c=' + encodeURIComponent(ch.c) + '&n=' + found));
                 });
             });
         }).then(function (res) {
             tokenValue = res.t;
+            tokenScope = scope;
             tokenUntil = Date.now() + 8 * 60 * 1000;
             return tokenValue;
         });
     }
+
+    function resetCaptcha() {
+        tokenValue = '';
+        tokenScope = '';
+        tokenUntil = 0;
+    }
+
+    // The contact form uses the same puzzle before posting a message.
+    window.runCaptcha = runCaptcha;
+    window.captchaReset = resetCaptcha;
 
     function setStatus(el, text, state) {
         if (!el) { return; }

@@ -6,6 +6,9 @@ require __DIR__ . '/app/bootstrap.php';
 
 $prefix = $catSlug !== '' ? '../../' : '';
 $active = 'tools';
+if ($catSlug !== '' && !sec_slug($catSlug)) {
+    not_found($prefix);
+}
 
 $category = null;
 if ($catSlug !== '') {

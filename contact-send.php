@@ -29,11 +29,59 @@ if ($field('website', 200) !== '' || ($ts > 0 && time() - $ts < 3)) {
     reply(200, setting('contact_success_text'));
 }
 
-if ($name === '' || $subject === '' || $message === '') {
+// The browser must have solved the hidden captcha puzzle first (see assets/js/tools.js).
+// The token belongs to the contact form only ('contact') and works once.
+$captcha = (string) ($_POST['captcha'] ?? '');
+if (!captcha_token_valid($captcha, 'contact')) {
+    reply(403, 'تایید امنیتی انجام نشد. لطفا دوباره تلاش کنید.');
+}
+
+if ($name === '' || $email === '' || $phone === '' || $subject === '' || $message === '') {
     reply(422, 'لطفا همه فیلدهای ضروری را پر کنید.');
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     reply(422, 'ایمیل نادرست است.');
+}
+
+$mobile = mobile_normalize($phone);
+if ($mobile === null) {
+    reply(422, 'شماره موبایل معتبر نیست؛ نمونهٔ درست: ۰۹۱۲۱۲۳۴۵۶۷');
+}
+$error = contact_name_error($name);
+if ($error !== '') {
+    reply(422, $error);
+}
+$error = contact_subject_error($subject);
+if ($error !== '') {
+    reply(422, $error);
+}
+$error = contact_message_error($message);
+if ($error !== '') {
+    reply(422, $error);
+}
+
+// The same text from the same email address again within a day is a resend or a bot replaying one message.
+$duplicate = (int) row(
+    'SELECT COUNT(*) AS c FROM messages WHERE email = ? AND message = ? AND created_at > (NOW() - INTERVAL 1 DAY)',
+    [$email, $message]
+)['c'];
+if ($duplicate > 0) {
+    reply(422, 'این پیام قبلا ارسال شده است؛ لطفا پیام تکراری نفرستید.');
+}
+
+// One email address cannot fill the inbox: at most 3 messages an hour, whatever IP address they come from.
+$fromEmail = (int) row(
+    'SELECT COUNT(*) AS c FROM messages WHERE email = ? AND created_at > (NOW() - INTERVAL 1 HOUR)',
+    [$email]
+)['c'];
+if ($fromEmail >= 3) {
+    reply(429, 'از این ایمیل در یک ساعت گذشته پیام زیادی ارسال شده است، لطفا کمی بعد دوباره تلاش کنید.');
+}
+
+// Use the token up only now, so a typo in the form does not waste the puzzle the visitor's browser solved.
+// A replayed token (sent a second time) is refused here.
+if (!captcha_token_spend($captcha, 'contact')) {
+    reply(403, 'تایید امنیتی انجام نشد. لطفا دوباره تلاش کنید.');
 }
 
 $ip = client_ip();
@@ -47,7 +95,7 @@ if ($recent >= 5) {
 
 q(
     'INSERT INTO messages (name, email, phone, subject, message, ip) VALUES (?, ?, ?, ?, ?, ?)',
-    [$name, $email, $phone, $subject, $message, $ip]
+    [$name, $email, $mobile, $subject, $message, $ip]
 );
 
 reply(200, setting('contact_success_text'));

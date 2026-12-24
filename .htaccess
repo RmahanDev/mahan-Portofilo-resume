@@ -1,8 +1,38 @@
 Options -MultiViews -Indexes
 DirectoryIndex index.php
 
+<LimitExcept GET HEAD POST OPTIONS>
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</LimitExcept>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # فایل‌ها و پوشه‌های داخلی مخزن از وب دیده نشوند (.git، .claude، .idea، graphify-out و ...)
+  # مسیر .well-known برای تایید SSL باز می‌ماند
+  RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+  RewriteRule (^|/)graphify-out(?:/|$) - [F,L]
+  RewriteRule (^|/)(?:cpanel\.yml|CLAUDE\.md)$ - [F,L,NC]
+
+  # درخواست‌های مشکوک (تزریق SQL، XSS، XXE، عبور از مسیر) پیش از رسیدن به PHP رد شوند
+  RewriteCond %{QUERY_STRING} (?:union[\s+/*]+(?:all[\s+/*]+)?select|information_schema|<script|</script|<iframe|javascript:|on(?:error|load|click|mouseover|focus)\s*=|base64_decode|etc/passwd|proc/self|\.\./|%2e%2e(?:%2f|/)|%00|<!entity|<!doctype) [NC]
+  RewriteRule .* - [F,L]
+
+  # بدنهٔ ارسالی خیلی بزرگ (بیش از ۱۰۰ کیلوبایت) به مسیرهای عمومی رد شود؛ فرم‌ها حدود چند کیلوبایت‌اند
+  # و سقف دقیق‌تر (۶۴ کیلوبایت) در app/security.php اعمال می‌شود. آپلودهای پنل مدیریت مستثنی هستند.
+  RewriteCond %{REQUEST_METHOD} POST
+  RewriteCond %{REQUEST_URI} !/admin/
+  RewriteCond %{HTTP:Content-Length} ^[0-9]{6,}
+  RewriteRule .* - [F,L]
+
+  # xmlrpc.php (کاوش‌های حمله به وردپرس) و هر درخواست XML-RPC رد شود؛ این سایت XML-RPC ندارد
+  RewriteRule ^xmlrpc\.php$ - [F,L,NC]
 
   # لینک‌های قدیمی .html به آدرس بدون پسوند منتقل شوند (برای گوگل و لینک‌های ذخیره‌شده)
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -44,6 +74,17 @@ DirectoryIndex index.php
   # URLهای بدون پسوند را به .php نگاشت کن (مثل /resume → resume.php)
   RewriteCond %{DOCUMENT_ROOT}/$1.php -f
   RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
+
+# هدرهای امنیتی برای همهٔ پاسخ‌ها (فایل‌های ثابت هم شامل می‌شوند). Header set مقدار قبلی را عوض می‌کند،
+# پس با هدرهایی که PHP می‌فرستد تکراری نمی‌شود. CSP و HSTS را PHP در app/security.php تنظیم می‌کند.
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header unset X-Powered-By
+  Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
 </IfModule>
 
 # نوع فایل‌ها، فشرده‌سازی و کش مرورگر (سایت سریع‌تر باز می‌شود)

@@ -44,6 +44,8 @@ function db_connect(string $host, string $name, string $user, string $pass, stri
         PDO::ATTR_EMULATE_PREPARES   => false,
         // Some hosts default to unbuffered results, which makes a second query fail while a result is half read.
         PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => true,
+        // One statement per call: an injected "; DROP ..." can never run as a second statement.
+        PDO::MYSQL_ATTR_MULTI_STATEMENTS   => false,
     ]);
     // Keep NOW() in MySQL on the same clock as PHP (Asia/Tehran), whatever the server's zone is.
     $pdo->exec("SET time_zone = '" . date('P') . "'");

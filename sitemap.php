@@ -8,14 +8,14 @@ header('X-Robots-Tag: noindex');
 /** One <url> block; $image is a site-relative path or ''. */
 function sitemap_entry(string $path, ?string $lastmod = null, string $image = '', string $imageTitle = ''): string
 {
-    $xml = "  <url>\n    <loc>" . htmlspecialchars(url_for($path), ENT_XML1) . "</loc>\n";
+    $xml = "  <url>\n    <loc>" . xml_text(url_for($path)) . "</loc>\n";
     if ($lastmod) {
         $xml .= '    <lastmod>' . $lastmod . "</lastmod>\n";
     }
     if ($image !== '') {
-        $xml .= '    <image:image><image:loc>' . htmlspecialchars(absolute_url($image), ENT_XML1) . '</image:loc>';
+        $xml .= '    <image:image><image:loc>' . xml_text(absolute_url($image)) . '</image:loc>';
         if ($imageTitle !== '') {
-            $xml .= '<image:title>' . htmlspecialchars($imageTitle, ENT_XML1) . '</image:title>';
+            $xml .= '<image:title>' . xml_text($imageTitle) . '</image:title>';
         }
         $xml .= "</image:image>\n";
     }

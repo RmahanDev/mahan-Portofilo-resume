@@ -4,7 +4,8 @@ require __DIR__ . '/app/bootstrap.php';
 
 header('Content-Type: application/rss+xml; charset=utf-8');
 
-$x = static fn(string $text): string => htmlspecialchars($text, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+// xml_text() escapes for XML and strips the control characters XML does not allow.
+$x = static fn(string $text): string => xml_text($text);
 $posts = rows('SELECT slug, title, category, excerpt, cover, date_text, created_at, updated_at FROM posts WHERE is_published = 1 ORDER BY sort, id DESC LIMIT 20');
 $siteTitle = setting('seo_blog_title') !== '' ? setting('seo_blog_title') : setting('profile_name');
 

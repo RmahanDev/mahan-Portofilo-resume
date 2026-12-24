@@ -6,6 +6,9 @@ require __DIR__ . '/app/bootstrap.php';
 
 $prefix = '../';
 $slug = (string) ($_GET['slug'] ?? '');
+if (!sec_slug($slug)) {
+    not_found($prefix);
+}
 $tool = row(
     'SELECT t.*, c.name AS category_name, c.slug AS category_slug
      FROM tools t LEFT JOIN tool_categories c ON c.id = t.category_id

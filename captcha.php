@@ -14,13 +14,14 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'POST'], true) || analyt
     exit('{"error":"bot"}');
 }
 
+$scope = captcha_scope((string) ($_GET['s'] ?? 'download'));
 $action = (string) ($_GET['a'] ?? '');
 if ($action === 'challenge') {
-    echo json_encode(['c' => captcha_challenge(), 'z' => CAPTCHA_ZEROS, 'wait' => CAPTCHA_MIN_SECONDS]);
+    echo json_encode(['c' => captcha_challenge($scope), 'z' => CAPTCHA_ZEROS, 'wait' => CAPTCHA_MIN_SECONDS]);
     exit;
 }
 if ($action === 'solve') {
-    $token = captcha_solve((string) ($_GET['c'] ?? ''), (string) ($_GET['n'] ?? ''));
+    $token = captcha_solve((string) ($_GET['c'] ?? ''), (string) ($_GET['n'] ?? ''), $scope);
     if ($token === null) {
         http_response_code(403);
         exit('{"error":"failed"}');

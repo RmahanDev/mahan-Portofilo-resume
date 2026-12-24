@@ -223,14 +223,20 @@ function tool_label(array $tool): string
 }
 
 /* ---------- hidden captcha (proof of work) ----------
- * The visitor's browser solves a small puzzle by itself while the page shows "checking captcha";
- * nothing is typed or clicked, and no third-party service is involved. A solved puzzle gives a token
- * that download.php requires for uploaded files. */
+ * The visitor's browser solves a small puzzle by itself; nothing is typed or clicked, and no third-party
+ * service is involved. A solved puzzle gives a token that is bound to the visitor's address and to one
+ * purpose (scope): 'download' for the free downloads, 'contact' for the contact form. Tokens work once. */
 
 const CAPTCHA_ZEROS = 3;          // hex zeros the hash must start with (about 4000 tries)
 const CAPTCHA_MIN_SECONDS = 1;    // solving faster than this is refused
 const CAPTCHA_MAX_SECONDS = 300;  // a challenge expires after five minutes
 const CAPTCHA_TOKEN_SECONDS = 600;
+const CAPTCHA_SCOPES = ['download', 'contact'];
+
+function captcha_scope(string $scope): string
+{
+    return in_array($scope, CAPTCHA_SCOPES, true) ? $scope : 'download';
+}
 
 function captcha_secret(): string
 {
@@ -248,20 +254,22 @@ function captcha_sign(string $scope, string $data): string
     return hash_hmac('sha256', $scope . '|' . $data . '|' . client_ip(), captcha_secret());
 }
 
-/** A new puzzle "nonce.timestamp.signature" bound to the visitor's address. */
-function captcha_challenge(): string
+/** A new puzzle "nonce.timestamp.signature" bound to the visitor's address and the scope. */
+function captcha_challenge(string $scope = 'download'): string
 {
+    $s = captcha_scope($scope) === 'contact' ? 'C' : 'D';
     $payload = bin2hex(random_bytes(8)) . '.' . time();
-    return $payload . '.' . captcha_sign('c', $payload);
+    return $payload . '.' . captcha_sign($s . 'c', $payload);
 }
 
-/** Checks the solution of a puzzle; returns a download token, or null when it is wrong, too fast or expired. */
-function captcha_solve(string $challenge, string $nonce): ?string
+/** Checks the solution of a puzzle; returns a token for that scope, or null when it is wrong, too fast or expired. */
+function captcha_solve(string $challenge, string $nonce, string $scope = 'download'): ?string
 {
+    $s = captcha_scope($scope) === 'contact' ? 'C' : 'D';
     if (!preg_match('~^([0-9a-f]{16})\.(\d{9,11})\.([0-9a-f]{64})$~', $challenge, $m) || !preg_match('~^\d{1,12}$~', $nonce)) {
         return null;
     }
-    if (!hash_equals(captcha_sign('c', $m[1] . '.' . $m[2]), $m[3])) {
+    if (!hash_equals(captcha_sign($s . 'c', $m[1] . '.' . $m[2]), $m[3])) {
         return null;
     }
     $age = time() - (int) $m[2];
@@ -272,13 +280,45 @@ function captcha_solve(string $challenge, string $nonce): ?string
         return null;
     }
     $exp = (string) (time() + CAPTCHA_TOKEN_SECONDS);
-    return $exp . '.' . captcha_sign('t', $exp);
+    return $exp . '.' . captcha_sign($s . 't', $exp);
 }
 
-function captcha_token_valid(string $token): bool
+function captcha_token_expiry(string $token, string $scope = 'download'): int
 {
+    $s = captcha_scope($scope) === 'contact' ? 'C' : 'D';
     if (!preg_match('~^(\d{9,11})\.([0-9a-f]{64})$~', $token, $m) || (int) $m[1] < time()) {
+        return 0;
+    }
+    return hash_equals(captcha_sign($s . 't', $m[1]), $m[2]) ? (int) $m[1] : 0;
+}
+
+function captcha_token_valid(string $token, string $scope = 'download'): bool
+{
+    return captcha_token_expiry($token, $scope) > 0;
+}
+
+/**
+ * Uses a token once: true only the first time a valid, unexpired token of this scope is presented.
+ * A replayed or forged token returns false. Unused rows are pruned after a day.
+ */
+function captcha_token_spend(string $token, string $scope = 'download'): bool
+{
+    $exp = captcha_token_expiry($token, $scope);
+    if ($exp <= 0) {
         return false;
     }
-    return hash_equals(captcha_sign('t', $m[1]), $m[2]);
+    $hash = hash('sha256', $token);
+    try {
+        q('INSERT INTO captcha_used (token_hash, expires_at) VALUES (?, ?)', [$hash, $exp + 86400]);
+    } catch (Throwable $e) {
+        return false; // primary key clash: the token was already used
+    }
+    if (mt_rand(1, 50) === 1) {
+        try {
+            q('DELETE FROM captcha_used WHERE expires_at < ? LIMIT 500', [time()]);
+        } catch (Throwable $e) {
+            // Housekeeping only.
+        }
+    }
+    return true;
 }
