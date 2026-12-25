@@ -64,10 +64,15 @@ if [ -z "$HEAD_SHA" ] || [ "$HEAD_SHA" = "$(cat "$STATE" 2>/dev/null)" ]; then
 fi
 
 UAPI=$(find_bin uapi /usr/local/cpanel/bin/uapi /usr/bin/uapi) || { log "pulled ${HEAD_SHA:0:7} but uapi was not found; deploy skipped"; exit 1; }
-if "$UAPI" VersionControlDeployment create repository_root="$REPO" >/dev/null 2>&1; then
+
+# uapi can exit 0 even when the API call failed, so an explicit "status: 0"
+# (text or JSON) in its answer counts as a failure too.
+UAPI_OUT=$("$UAPI" VersionControlDeployment create repository_root="$REPO" 2>&1)
+UAPI_RC=$?
+if [ "$UAPI_RC" -eq 0 ] && ! printf '%s\n' "$UAPI_OUT" | grep -Eq 'status"?[[:space:]]*:[[:space:]]*0([^0-9]|$)'; then
     printf '%s\n' "$HEAD_SHA" > "$STATE" 2>/dev/null
     log "deploy requested for $BRANCH ${HEAD_SHA:0:7}"
 else
-    log "deploy request failed for $BRANCH ${HEAD_SHA:0:7}"
+    log "deploy request failed for $BRANCH ${HEAD_SHA:0:7} (exit $UAPI_RC): $(printf '%s' "$UAPI_OUT" | tr '\n' ' ' | cut -c1-300)"
     exit 1
 fi

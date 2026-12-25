@@ -1,18 +1,21 @@
 #!/bin/bash
 # Copies the runtime files of this repository into the public web root.
-# cPanel runs it from the "Deploy HEAD Commit" button (see cpanel.yml):
+# cPanel runs it from the "Deploy HEAD Commit" button, or from deploy/autopull.sh,
+# through cpanel.yml:
 #
 #   /bin/bash deploy/deploy.sh /home/USER/public_html/
 #
 # Compared with a plain "cp -R *":
-#   - .htaccess (a dotfile, which * never matches) is deployed too;
-#   - files deleted from the repository are deleted from public_html;
-#   - server-only files that are not in git (config/config.php, uploads/*,
-#     .well-known, cgi-bin, error logs, PHP settings) are left alone;
-#   - development files (.claude, .idea, graphify-out, audit, deploy, docs,
-#     cpanel.yml) are never copied;
-#   - the "cPanel-generated handler" block that cPanel may keep in the live
-#     .htaccess is kept after the repository's .htaccess replaces it.
+#   - .htaccess (a dotfile, which * never matches) is copied too, and the
+#     cPanel-generated blocks that cPanel keeps in the live .htaccess (PHP
+#     version handler, PHP ini directives) are written back after it;
+#   - development files (.claude, .idea, .git, graphify-out, audit, deploy,
+#     docs, cpanel.yml) are never copied, and the copies that an older
+#     "cp -R *" deploy left behind are removed;
+#   - nothing is deleted only because it is missing from the repository, so
+#     hand-placed files (search-console verification files, the old Projects
+#     and Blogs folders) stay put; files removed from the repo must be deleted by hand;
+#   - server-only data (config/config.php, uploads/*) is never touched.
 set -u
 
 DEST=${1:-}
@@ -27,17 +30,20 @@ RSYNC=$(command -v rsync 2>/dev/null)
 [ -n "$RSYNC" ] || RSYNC=/usr/bin/rsync
 [ -x "$RSYNC" ] || { echo "deploy: rsync not found" >&2; exit 1; }
 
-# Read cPanel's PHP-handler block (if any) from the live .htaccess before it is replaced.
+# Read cPanel's own blocks from the live .htaccess before the repository copy replaces it.
 HANDLER=
-if [ -f "$DEST/.htaccess" ] && grep -q 'BEGIN cPanel-generated handler' "$DEST/.htaccess" 2>/dev/null; then
-    HANDLER=$(sed -n '/# php -- BEGIN cPanel-generated handler/,/# php -- END cPanel-generated handler/p' "$DEST/.htaccess")
+if [ -f "$DEST/.htaccess" ] \
+   && grep -q 'BEGIN cPanel-generated' "$DEST/.htaccess" \
+   && grep -q 'END cPanel-generated' "$DEST/.htaccess"; then
+    HANDLER=$(sed -n '/BEGIN cPanel-generated/,/END cPanel-generated/p' "$DEST/.htaccess")
 fi
 
-"$RSYNC" -a --delete \
+"$RSYNC" -a \
     --exclude='/.git/' \
     --exclude='/.claude/' \
     --exclude='/.idea/' \
     --exclude='/.gitignore' \
+    --exclude='/.DS_Store' \
     --exclude='/graphify-out/' \
     --exclude='/audit/' \
     --exclude='/deploy/' \
@@ -45,22 +51,15 @@ fi
     --exclude='/INSTALL.md' \
     --exclude='/README.md' \
     --exclude='/cpanel.yml' \
-    --exclude='/.DS_Store' \
     --exclude='/config/config.php' \
     --include='/uploads/.htaccess' \
     --include='/uploads/.gitkeep' \
     --exclude='/uploads/*' \
-    --exclude='/.well-known/' \
-    --exclude='/cgi-bin/' \
-    --exclude='/.ftpquota' \
-    --exclude='/error_log' \
-    --exclude='/.user.ini' \
-    --exclude='/php.ini' \
     "$SRC/" "$DEST/" || exit 1
 
 if [ -n "$HANDLER" ]; then
     printf '\n%s\n' "$HANDLER" >> "$DEST/.htaccess"
 fi
 
-# Development files that older deploys (cp -R *) copied into public_html.
+# Development files that the old "cp -R *" deploy copied into public_html.
 rm -rf "$DEST/graphify-out" "$DEST/audit" "$DEST/CLAUDE.md" "$DEST/INSTALL.md" "$DEST/README.md" "$DEST/cpanel.yml"

@@ -79,14 +79,21 @@
 - چیزی که خودتان از پنل ادمین ویرایش کرده‌اید پاک یا بازنویسی نمی‌شود؛ هر تغییر فقط یک بار و فقط برای موارد جدید یا نمونه‌های اولیه انجام می‌شود.
 - اگر به‌روزرسانی به هر دلیلی کامل نشود، سایت همچنان کار می‌کند و پیام خطا در داشبورد ادمین دیده می‌شود.
 - فایل‌های CSS و JS با شماره نسخه صدا زده می‌شوند، پس بعد از هر انتشار مرورگر بازدیدکنندگان نسخه تازه را می‌گیرد.
-- از این انتشار به بعد، deploy فقط فایل‌های لازم را از مخزن به `public_html` می‌برد، `.htaccess` را هم کپی می‌کند و فایل‌های حذف‌شده از مخزن را از `public_html` پاک می‌کند. `config/config.php`، `uploads` و `.well-known` سرور دست نمی‌خورند و پوشه‌های توسعه (`graphify-out`، `audit`، `.claude` و ...) دیگر به `public_html` نمی‌روند (اسکریپت: `deploy/deploy.sh`).
+- از این انتشار به بعد، deploy فایل‌های لازم را از مخزن به `public_html` کپی می‌کند و `.htaccess` هم از مخزن می‌آید (بلوک‌های `cPanel-generated` سی‌پی‌نل حفظ می‌شوند). چیزی که در مخزن نیست، مثل `config/config.php`، `uploads`، فایل‌های تأیید Search Console و پوشه‌های قدیمی `Projects` و `Blogs`، حذف نمی‌شود. فایل‌هایی را که از مخزن حذف کرده‌اید، دستی از `public_html` پاک کنید. پوشه‌های توسعه (`graphify-out`، `audit`، `.claude` و ...) دیگر کپی نمی‌شوند (اسکریپت: `deploy/deploy.sh`).
 
 ### خودکار کردن pull بعد از هر Push (Cron Job)
 
-اگر مخزن سایت در **Git™ Version Control** سی‌پی‌نل ساخته شده باشد، با یک Cron Job هر پنج دقیقه این کارها خودکار انجام می‌شود: کد تازه از GitHub کشیده می‌شود، اگر commit جدید باشد fast-forward می‌شود و بعد همان کار دکمهٔ «Deploy HEAD Commit» اجرا می‌شود (`deploy/autopull.sh`).
+اگر مخزن سایت در **Git™ Version Control** سی‌پی‌نل ساخته شده باشد، با یک Cron Job هر پنج دقیقه کد تازه از GitHub کشیده می‌شود (فقط وقتی commit جدید باشد) و همان کار دکمهٔ «Deploy HEAD Commit» اجرا می‌شود (`deploy/autopull.sh`).
 
-1. در cPanel به **Git™ Version Control** بروید و جلوی مخزن، مقدار **Repository Path** را بردارید (مثلاً `/home/mahandev/repositories/portfolio`).
-2. به **Cron Jobs** بروید، بازه را روی **Once Per Five Minutes** بگذارید و در Command این را بنویسید (به‌جای مسیر، Repository Path خودتان را بگذارید):
+**مرحلهٔ ۱ (یک بار دستی، تا اسکریپت روی هاست بیاید):**
+
+1. در cPanel به **Git™ Version Control** بروید، روی **Manage** مخزن سایت بزنید و تب **Pull or Deploy** را باز کنید.
+2. اول **Update from Remote** و بعد **Deploy HEAD Commit** را بزنید.
+
+**مرحلهٔ ۲ (Cron Job):**
+
+1. در cPanel به **Cron Jobs** بروید و از Common Settings گزینهٔ **Once Per Five Minutes** را انتخاب کنید.
+2. در Command این را بنویسید و به‌جای مسیر، **Repository Path** مخزن خودتان را بگذارید (مسیر باید بیرون از `public_html` باشد):
 
    ```
    /bin/bash /home/mahandev/repositories/portfolio/deploy/autopull.sh >/dev/null 2>&1
@@ -94,9 +101,17 @@
 
 3. **Add New Cron Job** را بزنید.
 
-بعد از هر push حداکثر تا ۵ دقیقه بعد سایت به‌روز می‌شود. گزارش در `~/.git-autopull.log` (در File Manager با فعال بودن Show Hidden Files) و آخرین commit دیپلوی‌شده در `~/.git-autopull.deployed` است. اگر در log نوشته بود `git fetch failed` یا `cannot be fast-forwarded`، یعنی فایلی داخل پوشهٔ مخزن روی هاست دستی عوض شده یا تاریخچه روی GitHub بازنویسی شده است.
+**بررسی:** بعد از هر push حداکثر پنج دقیقه بعد سایت به‌روز می‌شود. گزارش در `~/.git-autopull.log` است (در File Manager گزینهٔ Show Hidden Files را فعال کنید) و آخرین commit دیپلوی‌شده در `~/.git-autopull.deployed` ذخیره می‌شود.
 
-> بار اول بعد از افزودن این اسکریپت، یک بار دستی در Git™ Version Control روی **Update from Remote** و بعد **Deploy HEAD Commit** بزنید تا نسخهٔ تازه (شامل خود اسکریپت) روی هاست بیاید؛ از آن به بعد Cron کار را ادامه می‌دهد.
+- خط `deploy requested for main <hash>` یعنی deploy درخواست شده است.
+- اگر `deploy request failed` تکرار می‌شود، خود deploy خطا دارد؛ در **Pull or Deploy** و فایل `.cpanel.yml` را بررسی کنید.
+- اگر `cannot be fast-forwarded` دیدید، یعنی فایلی داخل پوشهٔ مخزن روی هاست دستی عوض شده یا تاریخچهٔ GitHub بازنویسی شده است.
+
+**نکات مهم:**
+
+- `.htaccess` از مخزن کپی می‌شود؛ اگر روی هاست دستی چیزی به آن اضافه کرده‌اید، آن را در مخزن نگه دارید.
+- هر push به `main` حداکثر پنج دقیقه بعد روی سایت زنده می‌شود؛ قبل از push، صفحه‌ها را در کامپیوتر خودتان بررسی کنید.
+
 
 ## سئو و معرفی سایت به گوگل
 
