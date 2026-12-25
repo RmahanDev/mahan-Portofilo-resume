@@ -27,7 +27,7 @@ return static function (PDO $pdo): void {
         'هوش مصنوعی',
         '۴ دی ۱۴۰۵',
         'assets/images/news/claude-opus-5-6-sonnet-5-6-cover.jpg',
-        'Claude Opus 5.6 و Sonnet 5.6 با قیمت قبلی منتشر شدند. این مقاله توضیح می‌دهد چه چیزی بهتر شده، کدام حوزه‌ها گاردریل سخت‌گیرانه گرفته‌اند و آپدیت دسامبر گوگل برای سایت شما چه معنایی دارد.',
+        'Claude Opus 5.6 و Sonnet 5.6 با قیمت قبلی منتشر شدند. این مقاله توضیح می‌دهد چه چیزی بهتر شده، کدام حوزه‌ها گاردریل گسترده‌تری گرفته‌اند و آپدیت دسامبر گوگل برای سایت شما چه معنایی دارد.',
         (string) file_get_contents($dir . 'claude-opus-5-6-sonnet-5-6.intro.html'),
         'assets/images/news/claude-opus-5-6-sonnet-5-6-header.jpg',
         (string) file_get_contents($dir . 'claude-opus-5-6-sonnet-5-6.body.html'),
