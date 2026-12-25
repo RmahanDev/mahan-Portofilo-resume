@@ -38,6 +38,7 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
                             <a class="admin-link" href="list.php?r=categories"><i class="feathericon-layers"></i> مدیریت دسته‌بندی‌ها</a>
 <?php endif; ?>
 <?php if ($res['key'] === 'services'): ?>
+                            <a class="admin-link" href="list.php?r=service_categories"><i class="feathericon-layers"></i> دسته‌بندی خدمات</a>
                             <a class="admin-link" href="list.php?r=service_items"><i class="feathericon-check-square"></i> جزئیات خدمات هر کارت</a>
 <?php endif; ?>
 <?php if ($filterKey !== null): $filterDef = $res['fields'][$filterKey]; ?>

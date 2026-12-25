@@ -15,7 +15,27 @@ function services_enabled(): bool
 }
 
 /**
- * Every service in display order, each with its sub-services under 'items'.
+ * Every service category in display order (title, slug, description, icon), or [] before its table exists.
+ * The categories are the filter chips above the services carousel.
+ */
+function service_categories(): array
+{
+    try {
+        return rows('SELECT * FROM service_categories ORDER BY sort, id');
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+/** Slug that identifies a category in the filter chips and on its cards (a stable fallback when the slug is empty). */
+function service_category_slug(array $category): string
+{
+    $slug = trim((string) ($category['slug'] ?? ''));
+    return $slug !== '' ? $slug : 'cat-' . (int) ($category['id'] ?? 0);
+}
+
+/**
+ * Every service in display order, each with its sub-services under 'items' and its category (or null) under 'category'.
  * Returns [] when there is no service yet or the migration has not run.
  */
 function services_with_items(): array
@@ -33,8 +53,13 @@ function services_with_items(): array
     foreach ($items as $item) {
         $bySection[(int) $item['service_id']][] = $item;
     }
+    $categories = [];
+    foreach (service_categories() as $category) {
+        $categories[(int) $category['id']] = $category;
+    }
     foreach ($services as &$service) {
         $service['items'] = $bySection[(int) $service['id']] ?? [];
+        $service['category'] = $categories[(int) ($service['category_id'] ?? 0)] ?? null;
     }
     unset($service);
     return $services;

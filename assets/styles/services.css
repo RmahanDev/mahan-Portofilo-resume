@@ -245,44 +245,477 @@
   .service-card:hover { -webkit-transform: none; transform: none; }
 }
 
-/* Price and design time of a service: shown only when the admin has filled them in. */
+/* Price and design time of a service: one box with a row per fact, shown only when the admin has filled them in. */
 .service-card__facts {
+  display: grid;
+  margin: 1.25rem 1.75rem 0;
+  padding: .3rem 1.05rem;
+  border: 1px solid rgba(var(--color-accent-rgb), .22);
+  border-radius: var(--radius-14);
+  background: -webkit-linear-gradient(135deg, rgba(var(--color-accent-rgb), .07) 0%, rgba(var(--color-accent-2-rgb), 0) 62%), rgba(var(--color-surface-2-rgb), .5);
+  background: linear-gradient(135deg, rgba(var(--color-accent-rgb), .07) 0%, rgba(var(--color-accent-2-rgb), 0) 62%), rgba(var(--color-surface-2-rgb), .5);
+}
+
+.service-card__fact {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: .85rem;
+  margin: 0;
+  padding: .85rem 0;
+}
+
+.service-card__fact + .service-card__fact {
+  border-top: 1px solid rgba(var(--color-accent-rgb), .14);
+}
+
+.service-card__fact-label {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  gap: .7rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: .85rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.service-card__fact-icon {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-12);
+  background: var(--color-gradient-icon);
+  -webkit-box-shadow: var(--box-shadow-30);
+          box-shadow: var(--box-shadow-30);
+  color: var(--color-accent);
+}
+
+.service-card__fact-icon img {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.service-card__fact-value {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 auto;
+          flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: start;
+}
+
+@media only screen and (max-width: 580px) {
+  .service-card__facts { margin: 1.1rem 1.25rem 0; padding: .2rem .9rem; }
+  .service-card__fact { gap: .65rem; }
+  .service-card__fact-label { gap: .65rem; }
+  .service-card__fact-icon { width: 2.25rem; height: 2.25rem; }
+  .service-card__fact-icon img { width: 1.25rem; height: 1.25rem; }
+  .service-card__fact-value { font-size: .95rem; }
+}
+
+/* -----------------------------------------------------------------
+   Category filter chips, the carousel and the new card parts
+----------------------------------------------------------------- */
+
+/* Chips above the carousel: one per category (plus «همه»), each with its icon and how many services it holds. */
+.services-filter {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
-  gap: .75rem;
-  margin: 1.25rem 1.75rem 0;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
 }
 
-.service-card__fact {
-  -webkit-box-flex: 1;
-      -ms-flex: 1 1 11rem;
-          flex: 1 1 11rem;
-  min-width: 0;
+.services-chip {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.4rem;
   margin: 0;
-  padding: .85rem 1rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.8rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-14);
-  background: var(--color-gradient-soft);
-}
-
-.service-card__fact dt {
-  margin: 0 0 .2rem;
-  color: var(--color-muted);
-  font-size: .8rem;
-  font-weight: 400;
+  border-radius: 999px;
+  background: rgba(var(--color-surface-2-rgb), .55);
+  color: var(--color-paragraph);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
   line-height: 1.6;
+  cursor: pointer;
+  -webkit-appearance: none;
+          appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-transition: color .25s ease, border-color .25s ease, background-color .25s ease, -webkit-box-shadow .25s ease;
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
 }
 
-.service-card__fact dd {
-  margin: 0;
+.services-chip:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.services-chip.is-active {
+  border-color: rgba(var(--color-accent-rgb), .6);
+  background: var(--color-gradient-icon);
   color: var(--color-heading);
+  -webkit-box-shadow: var(--box-shadow-30);
+          box-shadow: var(--box-shadow-30);
+}
+
+.services-chip__icon {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-accent);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.services-chip__icon img {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.services-chip__count {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(var(--color-surface-2-rgb), .8);
+  color: var(--color-muted);
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.7;
+  line-height: 1;
+  -webkit-transition: color .25s ease, border-color .25s ease, background-color .25s ease;
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease;
+}
+
+.services-chip.is-active .services-chip__count {
+  border-color: transparent;
+  background: var(--color-gradient);
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+/* The shell clips the sliding cards while keeping room for the card's shadow; the Swiper box itself stays visible. */
+.services-carousel-shell {
+  margin: -0.85rem -1.1rem 0;
+  padding: 0.85rem 1.1rem 1.25rem;
+  overflow: hidden;
+}
+
+.services-carousel.swiper-container {
+  overflow: visible;
+}
+
+.services-carousel__slide {
+  padding: 0.35rem 0 0.95rem;
+}
+
+.services-carousel__slide .service-card {
+  margin-bottom: 0;
+}
+
+/* Without JavaScript the cards stay one horizontal swipeable row instead of a carousel. */
+.services-carousel.swiper-container:not(.swiper-container-initialized) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+
+.services-carousel:not(.swiper-container-initialized) .services-carousel__slide {
+  scroll-snap-align: start;
+}
+
+.services-carousel:not(.swiper-container-initialized) .services-carousel__controls {
+  display: none;
+}
+
+/* Arrows, dots and the «n of m» counter under the card. */
+.services-carousel__controls {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.15rem;
+}
+
+.services-carousel.is-locked .services-carousel__controls {
+  display: none;
+}
+
+.services-carousel__arrow {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: rgba(var(--color-surface-2-rgb), .55);
+  color: var(--color-heading);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-transition: color .25s ease, border-color .25s ease, background-color .25s ease, -webkit-box-shadow .25s ease;
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+
+.services-carousel__arrow:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.services-carousel__arrow.swiper-button-disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.services-carousel__pagination {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.services-carousel__pagination .swiper-pagination-bullet {
+  margin: 0;
+}
+
+.services-carousel__pagination .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.services-carousel__pagination.swiper-pagination-lock {
+  display: none;
+}
+
+.services-carousel__counter {
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  min-width: 3.8rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Category badge on the card, above the title. */
+.service-card__badge {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.3rem;
+  margin: 0 0 0.45rem;
+  padding: 0.1rem 0.35rem 0.1rem 0.7rem;
+  border: 1px solid rgba(var(--color-accent-rgb), .28);
+  border-radius: 999px;
+  background: rgba(var(--color-accent-rgb), .08);
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.75;
+  white-space: nowrap;
+}
+
+.service-card__badge-icon {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.service-card__badge-icon img {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.service-card__badge + .service-card__title {
+  margin-top: 0.3rem;
+}
+
+/* Small gold icon in front of every sub-service (instead of the tick). */
+.service-card__item-icon {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid rgba(var(--color-accent-rgb), .22);
+  border-radius: var(--radius-8);
+  background: var(--color-gradient-icon);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Two columns for the sub-services once there is room for them. */
+@media only screen and (min-width: 992px) {
+  .service-card__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    -webkit-column-gap: 1.4rem;
+            column-gap: 1.4rem;
+    row-gap: 0.9rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services-chip:hover {
+    border-color: rgba(var(--color-accent-rgb), .45);
+    color: var(--color-heading);
+  }
+
+  .services-carousel__arrow:hover {
+    border-color: rgba(var(--color-accent-rgb), .55);
+    background: var(--color-gradient-icon);
+    color: var(--color-accent);
+    -webkit-box-shadow: var(--box-shadow-30);
+            box-shadow: var(--box-shadow-30);
+  }
+
+  .services-carousel__arrow.swiper-button-disabled:hover {
+    border-color: var(--color-border);
+    background: rgba(var(--color-surface-2-rgb), .55);
+    color: var(--color-heading);
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
 }
 
 @media only screen and (max-width: 580px) {
-  .service-card__facts { margin: 1.1rem 1.25rem 0; }
+  .services-filter { gap: 0.4rem; margin-bottom: 1.15rem; }
+  .services-chip { gap: 0.3rem; padding: 0.25rem 0.4rem 0.25rem 0.6rem; font-size: 0.8rem; }
+  .services-chip__icon { width: 1.25rem; height: 1.25rem; font-size: 0.9rem; }
+  .services-chip__icon img { width: 1.1rem; height: 1.1rem; }
+  .services-chip__count { min-width: 1.3rem; height: 1.3rem; padding: 0 0.3rem; font-size: 0.68rem; }
+  .services-carousel-shell { margin: -0.6rem -0.55rem 0; padding: 0.6rem 0.55rem 1rem; }
+  .services-carousel__slide { padding: 0.3rem 0 0.85rem; }
+  .services-carousel__controls { gap: 0.4rem; margin-top: 0; }
+  .services-carousel__arrow { width: 2.25rem; height: 2.25rem; font-size: 0.95rem; }
+  .services-carousel__pagination { gap: 0.3rem; }
+  .services-carousel__counter { display: none; }
+  .service-card__badge { margin-bottom: 0.35rem; font-size: 0.72rem; }
+  .service-card__item-icon { width: 1.5rem; height: 1.5rem; border-radius: 7px; font-size: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-chip,
+  .services-chip__count,
+  .services-carousel__arrow { -webkit-transition: none; transition: none; }
 }

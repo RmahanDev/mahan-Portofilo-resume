@@ -25,6 +25,10 @@ switch ($_POST['do'] ?? '') {
                 delete_download_file($f['path']);
             }
         }
+        if ($table === 'service_categories') {
+            // Services in a deleted category stay in the list without a category instead of pointing at nothing.
+            q('UPDATE services SET category_id = 0 WHERE category_id = ?', [$id]);
+        }
         q("DELETE FROM {$table} WHERE id = ?", [$id]);
         flash('success', $res['singular'] . ' حذف شد.');
         break;
