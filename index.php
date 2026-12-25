@@ -8,6 +8,12 @@ $description = setting('seo_index_description');
 $schema = schema_page('ProfilePage', '', $title, $description, [], ['mainEntity' => ['@id' => site_url() . '/#person']]);
 
 $services = rows('SELECT * FROM services ORDER BY sort, id');
+// With the services page on, the home page shows the first few services and a button to the full list.
+$servicesLimit = services_home_limit();
+$servicesMore = services_enabled() && count($services) > $servicesLimit;
+if ($servicesMore) {
+    $services = array_slice($services, 0, $servicesLimit);
+}
 $skills = rows('SELECT text FROM skills ORDER BY sort, id');
 $skillColumns = array_chunk($skills, max(1, (int) ceil(count($skills) / 2)));
 $experiences = rows('SELECT * FROM experiences ORDER BY sort, id');
@@ -63,6 +69,11 @@ require __DIR__ . '/app/views/layout_top.php';
                             </div>
 <?php endforeach; ?>
                         </div>
+<?php if ($servicesMore): ?>
+                        <div class="text-center mt-2">
+                            <a class="btn" href="services"><i class="feathericon-arrow-left" aria-hidden="true"></i> <?= e(services_more_text()) ?></a>
+                        </div>
+<?php endif; ?>
 <?php endif; ?>
 
 <?php if ($skills): ?>

@@ -113,6 +113,17 @@ require __DIR__ . '/app/views/layout_top.php';
                                         </ul>
                                     </div>
 <?php endif; ?>
+<?php $price = service_price_text($service); $time = trim((string) ($service['time_text'] ?? '')); ?>
+<?php if ($price !== '' || $time !== ''): ?>
+                                    <dl class="service-card__facts">
+<?php if ($price !== ''): ?>
+                                        <div class="service-card__fact"><dt>قیمت</dt><dd><?= e($price) ?></dd></div>
+<?php endif; ?>
+<?php if ($time !== ''): ?>
+                                        <div class="service-card__fact"><dt>زمان طراحی</dt><dd><?= e($time) ?></dd></div>
+<?php endif; ?>
+                                    </dl>
+<?php endif; ?>
                                     <footer class="service-card__foot">
                                         <a class="btn service-card__cta" href="contact" aria-label="<?= e($ctaText . ' برای ' . $service['title']) ?>"><i class="font-icon icon-phone" aria-hidden="true"></i><span><?= e($ctaText) ?></span></a>
                                     </footer>

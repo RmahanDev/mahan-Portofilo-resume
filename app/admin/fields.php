@@ -79,6 +79,11 @@ function render_field(string $name, array $def, $value): string
             $control = '<input type="number" step="any" class="input form-control" dir="ltr" id="' . $id . '" name="' . $name . '" value="' . $val . '"' . $req . '>';
             break;
 
+        case 'amount':
+            // Typed as digits and shown as typed; an empty field means the value is not set.
+            $control = '<input type="text" inputmode="numeric" class="input form-control" dir="ltr" id="' . $id . '" name="' . $name . '" value="' . $val . '" placeholder="مثلا 5000000">';
+            break;
+
         case 'percent':
             $control = '<div class="admin-range"><input type="range" min="0" max="100" class="form-range" id="' . $id . '" name="' . $name . '" value="' . (int) $value . '" oninput="this.nextElementSibling.textContent=this.value+\'%\'"><span>' . (int) $value . '%</span></div>';
             break;
@@ -236,6 +241,16 @@ function read_field(string $name, array $def)
                 throw new RuntimeException('مقدار «' . $def['label'] . '» معتبر نیست.');
             }
             return $raw;
+        case 'amount':
+            // Persian or Latin digits are accepted; separators and words are dropped. Empty means not set (NULL).
+            $digits = preg_replace('~\D~', '', strtr($raw, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']));
+            if ($digits === '') {
+                return null;
+            }
+            if (strlen($digits) > 15) {
+                throw new RuntimeException('مبلغ «' . $def['label'] . '» بیش از حد بزرگ است.');
+            }
+            return ltrim($digits, '0') ?: '0';
         case 'github':
             if ($raw === '') {
                 return '';

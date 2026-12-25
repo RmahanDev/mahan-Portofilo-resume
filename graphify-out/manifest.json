@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "app/admin/fields.php": {
-    "mtime": 1796034660.0885217,
-    "seen": 1796036516.02784,
-    "ast_hash": "1bfe1e2cf4864673ee6c520ac19c8be5",
+    "mtime": 1798204098.2033248,
+    "seen": 1798215322.5416708,
+    "ast_hash": "e104168c98e5b6e83953873ed1eaccb4",
     "semantic_hash": ""
   },
   "app/admin/layout_bottom.php": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "app/admin/resources.php": {
-    "mtime": 1798197862.0870585,
-    "seen": 1798200801.1349611,
-    "ast_hash": "a1a59ded1e7fb9ac8f8b1735aa93dcba",
+    "mtime": 1798204096.013083,
+    "seen": 1798215322.541831,
+    "ast_hash": "84a792b43822918ee63e0e92e1c19aab",
     "semantic_hash": ""
   },
   "app/bootstrap.php": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "index.php": {
-    "mtime": 1795769544.8070896,
-    "seen": 1795771473.1274607,
-    "ast_hash": "de4a5b2b5d900faee7daf156bca095e7",
+    "mtime": 1798204078.0151422,
+    "seen": 1798215322.5516279,
+    "ast_hash": "a06f99f9811738d9bfaa779db6913ee0",
     "semantic_hash": ""
   },
   "install/index.php": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "INSTALL.md": {
-    "mtime": 1795518039.1953485,
-    "seen": 1795542598.8772125,
-    "ast_hash": "c082b87c015e0684a7992f2e22d59629",
+    "mtime": 1798215026.5834014,
+    "seen": 1798215322.552893,
+    "ast_hash": "fd6ecc99d3ef0e560051ff9e09c95ec7",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1644,9 +1644,9 @@
     "semantic_hash": ""
   },
   "cpanel.yml": {
-    "mtime": 1795718100.4573147,
-    "seen": 1795766151.867365,
-    "ast_hash": "9c3ed299f154eea70c7b244882060491",
+    "mtime": 1798214711.7421381,
+    "seen": 1798215322.551459,
+    "ast_hash": "e668e0efaae43a40986142e90ef5d071",
     "semantic_hash": ""
   },
   "app/migrations/content/claude-api-vs-subscription.body.html": {
@@ -2688,15 +2688,33 @@
     "semantic_hash": ""
   },
   "app/services.php": {
-    "mtime": 1798197875.7996976,
-    "seen": 1798200801.1410172,
-    "ast_hash": "f79bd5e210f0906599c0c21fbeb69473",
+    "mtime": 1798204073.1822538,
+    "seen": 1798215322.5490172,
+    "ast_hash": "dce140ef5150ede200d8616660dc4225",
     "semantic_hash": ""
   },
   "services.php": {
-    "mtime": 1798200105.075807,
-    "seen": 1798200801.1437378,
-    "ast_hash": "547757eaa5791bb384c1327797677647",
+    "mtime": 1798204074.3032553,
+    "seen": 1798215322.5523462,
+    "ast_hash": "26485bc14639ba793ad9b89a3f2e6a8b",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_25_004_services_content.php": {
+    "mtime": 1798204070.9071872,
+    "seen": 1798215322.546881,
+    "ast_hash": "175e6e35b13b3d58dc4065739a57d185",
+    "semantic_hash": ""
+  },
+  "deploy/autopull.sh": {
+    "mtime": 1798214678.3108125,
+    "seen": 1798215322.55146,
+    "ast_hash": "f9f1feb8e7bb6082ea0abb192696096a",
+    "semantic_hash": ""
+  },
+  "deploy/deploy.sh": {
+    "mtime": 1798214668.5781467,
+    "seen": 1798215322.5514612,
+    "ast_hash": "0222a0b7b02f3e36ee5874023e5c72af",
     "semantic_hash": ""
   }
 }

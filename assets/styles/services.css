@@ -244,3 +244,45 @@
   .service-card { -webkit-transition: none; transition: none; }
   .service-card:hover { -webkit-transform: none; transform: none; }
 }
+
+/* Price and design time of a service: shown only when the admin has filled them in. */
+.service-card__facts {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: .75rem;
+  margin: 1.25rem 1.75rem 0;
+}
+
+.service-card__fact {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 11rem;
+          flex: 1 1 11rem;
+  min-width: 0;
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-14);
+  background: var(--color-gradient-soft);
+}
+
+.service-card__fact dt {
+  margin: 0 0 .2rem;
+  color: var(--color-muted);
+  font-size: .8rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.service-card__fact dd {
+  margin: 0;
+  color: var(--color-heading);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+@media only screen and (max-width: 580px) {
+  .service-card__facts { margin: 1.1rem 1.25rem 0; }
+}

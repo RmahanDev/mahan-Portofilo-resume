@@ -39,3 +39,44 @@ function services_with_items(): array
     unset($service);
     return $services;
 }
+
+/** How many services the home page shows before the button to the full list (admin setting, at least 1). */
+function services_home_limit(): int
+{
+    $count = (int) setting('services_home_count', '4');
+    return $count >= 1 ? $count : 4;
+}
+
+/** Text of the home-page button that opens the full services page. */
+function services_more_text(): string
+{
+    $text = trim(setting('services_more_text'));
+    return $text !== '' ? $text : 'نمایش خدمات بیشتر';
+}
+
+/**
+ * Price line of a service card, e.g. "از ۵٬۰۰۰٬۰۰۰ تا ۱۰٬۰۰۰٬۰۰۰ تومان". Empty when no price is set.
+ * price_mode: range (بازهٔ قیمتی), fixed (قیمت ثابت) or monthly (قیمت ماهانه); price_min and price_max are in toman.
+ */
+function service_price_text(array $service): string
+{
+    $mode = (string) ($service['price_mode'] ?? '');
+    $min = $service['price_min'] ?? null;
+    if ($min === null || $min === '' || !in_array($mode, ['range', 'fixed', 'monthly'], true)) {
+        return '';
+    }
+    $money = static fn($amount): string => fa_digits(number_format((int) $amount, 0, '', '٬'));
+    if ($mode === 'fixed') {
+        return $money($min) . ' تومان';
+    }
+    if ($mode === 'monthly') {
+        return $money($min) . ' تومان در ماه';
+    }
+    $max = $service['price_max'] ?? null;
+    if ($max === null || $max === '') {
+        return 'از ' . $money($min) . ' تومان';
+    }
+    $low = min((int) $min, (int) $max);
+    $high = max((int) $min, (int) $max);
+    return 'از ' . $money($low) . ' تا ' . $money($high) . ' تومان';
+}
