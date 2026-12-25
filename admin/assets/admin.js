@@ -60,6 +60,41 @@
         });
     });
 
+    // Amount fields (prices): group digits three by three while typing (1000000 -> 1,000,000).
+    // Persian digits stay Persian and get the Persian thousands separator (۱۰۰۰۰۰۰ -> ۱٬۰۰۰٬۰۰۰).
+    (function () {
+        var FA = '۰۱۲۳۴۵۶۷۸۹';
+        var AR = '٠١٢٣٤٥٦٧٨٩';
+        var toLatin = function (text) {
+            return text.replace(/[۰-۹]/g, function (d) { return String(FA.indexOf(d)); })
+                .replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); });
+        };
+        var format = function (input) {
+            var value = input.value;
+            var caret = typeof input.selectionStart === 'number' ? input.selectionStart : value.length;
+            var persian = /[۰-۹]/.test(value);
+            var before = toLatin(value.slice(0, caret)).replace(/\D/g, '').length;
+            var digits = toLatin(value).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+            if (digits === '') { input.value = ''; return; }
+            var out = digits.replace(/\B(?=(\d{3})+(?!\d))/g, persian ? '٬' : ',');
+            if (persian) out = out.replace(/\d/g, function (d) { return FA[+d]; });
+            if (out === value) return;
+            input.value = out;
+            if (document.activeElement === input) {
+                var pos = 0, seen = 0;
+                while (pos < out.length && seen < before) {
+                    if (/[0-9۰-۹]/.test(out.charAt(pos))) seen++;
+                    pos++;
+                }
+                input.setSelectionRange(pos, pos);
+            }
+        };
+        document.querySelectorAll('[data-amount]').forEach(function (input) {
+            format(input);
+            input.addEventListener('input', function () { format(input); });
+        });
+    })();
+
     // Minimal HTML editor: wraps the selection in tags, uploads images, toggles preview.
     function wrapSelection(ta, before, after, placeholder) {
         var start = ta.selectionStart, end = ta.selectionEnd;

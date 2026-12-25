@@ -80,8 +80,10 @@ function render_field(string $name, array $def, $value): string
             break;
 
         case 'amount':
-            // Typed as digits and shown as typed; an empty field means the value is not set.
-            $control = '<input type="text" inputmode="numeric" class="input form-control" dir="ltr" id="' . $id . '" name="' . $name . '" value="' . $val . '" placeholder="مثلا 5000000">';
+            // Shown with thousands separators (1000000 -> 1,000,000); admin.js keeps the grouping while typing.
+            // An empty field means the value is not set.
+            $shown = is_scalar($value) && ctype_digit((string) $value) ? number_format((int) $value, 0, '', ',') : $val;
+            $control = '<input type="text" inputmode="numeric" autocomplete="off" class="input form-control" dir="ltr" id="' . $id . '" name="' . $name . '" value="' . $shown . '" placeholder="مثلا 5,000,000" data-amount>';
             break;
 
         case 'percent':
