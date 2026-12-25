@@ -37,6 +37,9 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
 <?php elseif ($res['key'] === 'projects'): ?>
                             <a class="admin-link" href="list.php?r=categories"><i class="feathericon-layers"></i> مدیریت دسته‌بندی‌ها</a>
 <?php endif; ?>
+<?php if ($res['key'] === 'services'): ?>
+                            <a class="admin-link" href="list.php?r=service_items"><i class="feathericon-check-square"></i> جزئیات خدمات هر کارت</a>
+<?php endif; ?>
 <?php if ($filterKey !== null): $filterDef = $res['fields'][$filterKey]; ?>
                             <form method="get" class="admin-filter">
                                 <input type="hidden" name="r" value="<?= e($res['key']) ?>">

@@ -441,7 +441,11 @@ body::before {
 /* -----------------------------------------------------------------
     - Navigation
 ----------------------------------------------------------------- */
-.nav__item a { position: relative; display: inline-block; padding: .35rem 0; }
+/* One line, always: a label never wraps, and the row scrolls sideways if the names are too long to fit. */
+.nav { -webkit-overflow-scrolling: touch; scrollbar-width: none; overflow-x: auto; overflow-y: hidden; }
+.nav::-webkit-scrollbar { display: none; }
+
+.nav__item a { position: relative; display: inline-block; padding: .35rem 0; white-space: nowrap; }
 
 .nav__item a::after {
   content: '';
@@ -466,6 +470,15 @@ body::before {
 .nav__item a:hover { opacity: 1; }
 .nav__item a:not(.active):hover { color: var(--color-heading); }
 
+/* On desktop the menu sits over the top of the page card. A tighter gap on narrower desktops keeps the
+   menu and the page title beside it from touching, and makes room for the extra خدمات item.
+   flex-start (instead of the centred row) is the RTL-safe side to overflow on: if a long custom font
+   ever fills the row, the first item stays visible and the rest can be scrolled to. */
+@media only screen and (min-width: 992px) {
+  .nav { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; }
+  .nav__item { margin-left: 2.2rem; margin-left: clamp(1rem, 2.2vw, 2.75rem); }
+}
+
 /* Bottom bar on phones and tablets: bigger touch targets, notch-safe. */
 @media only screen and (max-width: 991px) {
   .nav-container {
@@ -485,10 +498,11 @@ body::before {
     border-bottom: 0;
   }
 
-  .nav { width: 100%; max-width: 560px; overflow: visible; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; }
+  .nav { width: 100%; max-width: 560px; overflow-x: auto; overflow-y: hidden; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; }
 
+  /* flex: 1 0 auto keeps every label whole (never squeezed, never wrapped); spare room is shared equally. */
   .nav__item,
-  .nav__item:last-child { margin: 0; -webkit-box-flex: 1; -ms-flex: 1 1 0; flex: 1 1 0; min-width: 0; text-align: center; height: 100%; }
+  .nav__item:last-child { margin: 0; -webkit-box-flex: 1; -ms-flex: 1 0 auto; flex: 1 0 auto; min-width: auto; text-align: center; height: 100%; }
 
   .nav__item a {
     display: -webkit-box;
@@ -502,7 +516,7 @@ body::before {
             justify-content: center;
     height: 100%;
     min-height: 44px;
-    padding: 0 .15rem;
+    padding: 0 .1rem;
     white-space: nowrap;
   }
 
@@ -516,17 +530,16 @@ body::before {
   }
 }
 
-@media only screen and (max-width: 991px) and (min-width: 581px) {
-  .nav { font-size: .9375rem; }
+@media only screen and (max-width: 991px) {
+  /* Text scales with the screen width so the seven menu items stay on one line down to 320px wide. */
+  .nav { font-size: .75rem; font-size: clamp(.66rem, 3.2vw, .9375rem); }
 }
 
 @media only screen and (max-width: 580px) {
   .nav-container { height: calc(3.375rem + var(--pf-safe-bottom)); border-radius: var(--radius-12) var(--radius-12) 0 0; }
-  .nav { font-size: .75rem; }
 }
 
-@media only screen and (max-width: 359px) {
-  .nav { font-size: .6875rem; }
+@media only screen and (max-width: 380px) {
   .nav-container { padding-right: .25rem; padding-left: .25rem; }
 }
 

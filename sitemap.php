@@ -36,6 +36,10 @@ echo sitemap_entry('', max($postsDate, $projectsDate) ?: null, 'assets/images/so
 echo sitemap_entry('resume');
 echo sitemap_entry('portfolio', $projectsDate);
 echo sitemap_entry('blog', $postsDate);
+// Only when the page is on and has at least one service; an enabled but empty page is noindex (see services.php).
+if (services_enabled() && services_with_items()) {
+    echo sitemap_entry('services');
+}
 echo sitemap_entry('contact');
 
 foreach (rows('SELECT slug, title, cover, header_image, updated_at FROM projects WHERE is_published = 1 ORDER BY sort, id') as $p) {

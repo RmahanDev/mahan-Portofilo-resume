@@ -1,0 +1,246 @@
+/*
+ * Services page (/services): cards, the list of sub-services inside each card and the contact button.
+ * Colors come only from the theme variables that style.css / enhance.css define, so the theme set
+ * in the admin still applies.
+ */
+
+.services-intro p:last-child { margin-bottom: 0; }
+.services-empty { font-size: 1.25rem; margin: 1.5rem 0; color: var(--color-paragraph); }
+
+/* Every column is as tall as its row, so the contact buttons line up along the bottom of the cards. */
+.services-grid > [class*="col-"] {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.service-card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  position: relative;
+  width: 100%;
+  margin-bottom: 1.875rem;
+  padding: 0;
+  border-radius: var(--radius-16);
+  overflow: hidden;
+  -webkit-transition: -webkit-transform .45s var(--pf-ease), -webkit-box-shadow .45s ease, box-shadow .45s ease;
+  transition: transform .45s var(--pf-ease), box-shadow .45s ease;
+}
+
+.service-card__head {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 1rem;
+  padding: 1.75rem 1.75rem 0;
+}
+
+.service-card__icon {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-14);
+  background: var(--color-gradient-icon);
+  -webkit-box-shadow: var(--box-shadow-30);
+          box-shadow: var(--box-shadow-30);
+  color: var(--color-accent);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.service-card__icon img {
+  display: block;
+  width: 2.125rem;
+  height: 2.125rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.service-card__heading {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 auto;
+          flex: 1 1 auto;
+  min-width: 0;
+}
+
+.service-card__title {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.service-card__desc {
+  margin: 0;
+  color: var(--color-paragraph);
+  line-height: 1.85;
+}
+
+.service-card__includes {
+  margin: 1.4rem 1.75rem 0;
+  padding: 1.1rem 1.15rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-14);
+  background: rgba(var(--color-surface-2-rgb), .55);
+}
+
+.service-card__includes-title {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  color: var(--color-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.service-card__includes-title .feathericon-check-circle {
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  color: var(--color-accent);
+  font-size: 1.05rem;
+}
+
+.service-card__list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-card__item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.service-card__check {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex: 0 0 auto;
+      flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--color-accent-rgb), .3);
+  background: rgba(var(--color-accent-rgb), .12);
+  color: var(--color-accent);
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+.service-card__item-body {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 auto;
+          flex: 1 1 auto;
+  min-width: 0;
+}
+
+.service-card__item strong {
+  display: block;
+  color: var(--color-heading);
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.service-card__item-body span {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.service-card__foot {
+  margin-top: auto;
+  padding: 1.4rem 1.75rem 1.75rem;
+}
+
+.service-card__cta {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-decoration: none;
+}
+
+.service-card__cta .font-icon {
+  margin: 0;
+  font-size: 1.05em;
+}
+
+.service-card__cta:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.service-card__cta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    -webkit-transform: translateY(-5px);
+            transform: translateY(-5px);
+    -webkit-box-shadow: 0 22px 40px rgba(0, 0, 0, .38), 0 0 0 1px rgba(var(--color-accent-rgb), .08);
+            box-shadow: 0 22px 40px rgba(0, 0, 0, .38), 0 0 0 1px rgba(var(--color-accent-rgb), .08);
+  }
+}
+
+@media only screen and (max-width: 580px) {
+  .service-card { margin-bottom: 1.25rem; }
+  .service-card__head { gap: 0.85rem; padding: 1.25rem 1.25rem 0; }
+  .service-card__icon { width: 3rem; height: 3rem; border-radius: var(--radius-12); font-size: 1.35rem; }
+  .service-card__icon img { width: 1.85rem; height: 1.85rem; }
+  .service-card__title { font-size: 1.15rem; }
+  .service-card__includes { margin: 1.1rem 1.25rem 0; padding: 0.95rem 1rem 1rem; }
+  .service-card__foot { padding: 1.15rem 1.25rem 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card { -webkit-transition: none; transition: none; }
+  .service-card:hover { -webkit-transform: none; transform: none; }
+}

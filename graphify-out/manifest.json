@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "admin/list.php": {
-    "mtime": 1796035015.6455014,
-    "seen": 1796036516.0272853,
-    "ast_hash": "f6d25b3af97ae27f6648c4d55ac46606",
+    "mtime": 1798199588.1351924,
+    "seen": 1798200801.1339562,
+    "ast_hash": "88079d7041e87b5715032bc2b0fb8ffb",
     "semantic_hash": ""
   },
   "admin/login.php": {
@@ -102,21 +102,21 @@
     "semantic_hash": ""
   },
   "app/admin/resources.php": {
-    "mtime": 1796034703.1466978,
-    "seen": 1796036516.0279257,
-    "ast_hash": "96ff33eec3af1c22d93a8479110d952d",
+    "mtime": 1798197862.0870585,
+    "seen": 1798200801.1349611,
+    "ast_hash": "a1a59ded1e7fb9ac8f8b1735aa93dcba",
     "semantic_hash": ""
   },
   "app/bootstrap.php": {
-    "mtime": 1796314280.2834687,
-    "seen": 1796315375.1394491,
-    "ast_hash": "6241abe3e1a52e28c39c5448d14f7d5a",
+    "mtime": 1798197575.9178388,
+    "seen": 1798200801.1350377,
+    "ast_hash": "6cb4eb30fedcf31f9f94dc8e60a97e69",
     "semantic_hash": ""
   },
   "app/helpers.php": {
-    "mtime": 1795769539.79688,
-    "seen": 1795771473.124815,
-    "ast_hash": "d2a9c89ed9bb3906ab8868a666b2d947",
+    "mtime": 1798131904.8950007,
+    "seen": 1798189997.868567,
+    "ast_hash": "768893fa424e0cde3f89ab132880f4f1",
     "semantic_hash": ""
   },
   "app/jalali.php": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "app/views/layout_top.php": {
-    "mtime": 1796306324.862086,
-    "seen": 1796307755.8696702,
-    "ast_hash": "caaa68b417da33cacb65e6fb5128a0f8",
+    "mtime": 1798198313.4684658,
+    "seen": 1798200801.1414895,
+    "ast_hash": "b184cfa7789d7a88f935fee3a8607969",
     "semantic_hash": ""
   },
   "app/views/link_cards.php": {
@@ -306,21 +306,21 @@
     "semantic_hash": ""
   },
   "contact-send.php": {
-    "mtime": 1795518039.303113,
-    "seen": 1795542598.8772008,
-    "ast_hash": "85be8bf4fc1d94db50b159de35720554",
+    "mtime": 1798136268.9827664,
+    "seen": 1798189997.8746262,
+    "ast_hash": "bffcb58ef37e980a0f9ebfd83547ad1e",
     "semantic_hash": ""
   },
   "contact.php": {
-    "mtime": 1795769546.075306,
-    "seen": 1795771473.1273255,
-    "ast_hash": "43d63c14435e68879a719ab70b639838",
+    "mtime": 1798135177.8850589,
+    "seen": 1798189997.874627,
+    "ast_hash": "dc8d135b858413b6b0028656b4df3113",
     "semantic_hash": ""
   },
   "feed.php": {
-    "mtime": 1795518039.3032951,
-    "seen": 1795542598.8772025,
-    "ast_hash": "8cebe4775a22e1c9dfe3f5060122aa90",
+    "mtime": 1798131995.4849775,
+    "seen": 1798189997.8748362,
+    "ast_hash": "5a2c69ee0ac1035770ebdbec9eecf749",
     "semantic_hash": ""
   },
   "index.php": {
@@ -354,15 +354,15 @@
     "semantic_hash": ""
   },
   "post.php": {
-    "mtime": 1795717332.8617842,
-    "seen": 1795766151.8677192,
-    "ast_hash": "1889fb2b2816553b13d7aad5010cca86",
+    "mtime": 1798131989.0588183,
+    "seen": 1798189997.8754017,
+    "ast_hash": "4a6cedd37c0d5dc00eeb16c2151ed440",
     "semantic_hash": ""
   },
   "project.php": {
-    "mtime": 1795717332.862767,
-    "seen": 1795766151.86772,
-    "ast_hash": "a9e34d5782396482a55c763356690997",
+    "mtime": 1798131990.8704355,
+    "seen": 1798189997.8754027,
+    "ast_hash": "9fcc8f5a01ab7059466a7cc04e5816f5",
     "semantic_hash": ""
   },
   "resume.php": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "sitemap.php": {
-    "mtime": 1796035270.420568,
-    "seen": 1796036516.0323176,
-    "ast_hash": "fa64c29492681833cf7e039aaf298c1c",
+    "mtime": 1798200614.6350086,
+    "seen": 1798200801.143739,
+    "ast_hash": "900c2f4a133541f555be34b86efdf31c",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -2022,21 +2022,21 @@
     "semantic_hash": ""
   },
   "app/tools.php": {
-    "mtime": 1796036345.5049312,
-    "seen": 1796036516.03011,
-    "ast_hash": "e6c460a8bca927da523cdd51f8d915e3",
+    "mtime": 1798130944.0100708,
+    "seen": 1798189997.8714058,
+    "ast_hash": "077132e4a3ca2f3b598734cf43ab0df7",
     "semantic_hash": ""
   },
   "assets/js/tools.js": {
-    "mtime": 1796062462.186749,
-    "seen": 1796064290.693418,
-    "ast_hash": "775b16e92fd995b9679c987bd8f05935",
+    "mtime": 1798132418.6029503,
+    "seen": 1798189997.8725393,
+    "ast_hash": "e0ccd3b49beefd246cbb3cd1ecc6e24d",
     "semantic_hash": ""
   },
   "captcha.php": {
-    "mtime": 1796035075.6871452,
-    "seen": 1796036516.0312164,
-    "ast_hash": "2c074af2bd7a3b25d36b0caaafd61691",
+    "mtime": 1798130947.7468085,
+    "seen": 1798189997.8744907,
+    "ast_hash": "32420ba9a03bb94fc7d9af9be65ba40a",
     "semantic_hash": ""
   },
   "download.php": {
@@ -2046,15 +2046,15 @@
     "semantic_hash": ""
   },
   "tool.php": {
-    "mtime": 1796062281.1403224,
-    "seen": 1796064290.7583623,
-    "ast_hash": "2b0692054f7dc942fb3a2fe23a412c69",
+    "mtime": 1798131992.2806127,
+    "seen": 1798189997.8756385,
+    "ast_hash": "8a05c418da74816b02f60ec87be3e36d",
     "semantic_hash": ""
   },
   "tools.php": {
-    "mtime": 1796062323.342786,
-    "seen": 1796064290.7583683,
-    "ast_hash": "1345d590b92cc9507103fc01701e1f6d",
+    "mtime": 1798131993.8233557,
+    "seen": 1798189997.8756394,
+    "ast_hash": "a1251a3975b5fe39d343772a2c9648ba",
     "semantic_hash": ""
   },
   "app/views/faq.php": {
@@ -2243,82 +2243,10 @@
     "ast_hash": "085f078418e04c591cd48cce8ec03fe0",
     "semantic_hash": ""
   },
-  "app/migrations/2026_12_24_001_ai_sandbox_escape_text_update.php": {
-    "mtime": 1798127628.018115,
-    "seen": 1798127696.7749305,
-    "ast_hash": "f30e2e623ebb37a95983668a594c0fc0",
-    "semantic_hash": ""
-  },
   "app/migrations/2026_12_24_001_wabino_emygold_projects.php": {
     "mtime": 1798126693.6203368,
     "seen": 1798127696.7749317,
     "ast_hash": "5cc054d465e15000cb53465065ac8818",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_003_google_december_2026_update_ai_content_text_update.php": {
-    "mtime": 1798127633.4315631,
-    "seen": 1798127696.774933,
-    "ast_hash": "3de5496826595633a502a9924ae6e280",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_006_wordpress_vs_laravel_which_to_choose_text_update.php": {
-    "mtime": 1798127596.5725398,
-    "seen": 1798127696.7749343,
-    "ast_hash": "e9db1b733c75e50b6b47d32f3b6be2c0",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_007_laravel_website_design_text_update.php": {
-    "mtime": 1798127601.640427,
-    "seen": 1798127696.7749352,
-    "ast_hash": "16a5ac6d0ce683be308b6b9297f669ab",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_008_what_is_agi_text_update.php": {
-    "mtime": 1798127638.5097063,
-    "seen": 1798127696.7749364,
-    "ast_hash": "fc72b781a11c48e466e145aa0812cd6e",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_009_claude_api_vs_subscription_text_update.php": {
-    "mtime": 1798127643.7978616,
-    "seen": 1798127696.7749374,
-    "ast_hash": "81bd01cd440befca0602c89d6e3150e6",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_010_php2shell_php_critical_vulnerability_text_update.php": {
-    "mtime": 1798127607.0365865,
-    "seen": 1798127696.7749383,
-    "ast_hash": "cb2d2fd22e52790891ffc0253b821f9b",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_011_hire_web_designer_developer_text_update.php": {
-    "mtime": 1798127612.226057,
-    "seen": 1798127696.774939,
-    "ast_hash": "7f5718f37cd5fcc4ef4621990fe6105f",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_012_learn_web_design_roadmap_text_update.php": {
-    "mtime": 1798127134.720389,
-    "seen": 1798127696.7749403,
-    "ast_hash": "4d2098d7665ee10e3fb4245ee1069a45",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_013_senior_developer_roadmap_text_update.php": {
-    "mtime": 1798127140.179716,
-    "seen": 1798127696.774941,
-    "ast_hash": "7770af1281ab5f4efb2add9d6b05d864",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_015_job_hunting_guide_text_update.php": {
-    "mtime": 1798127144.9694567,
-    "seen": 1798127696.7749417,
-    "ast_hash": "e685297e2f26b60102572f38ff039d9e",
-    "semantic_hash": ""
-  },
-  "app/migrations/2026_12_24_016_professional_resume_principles_text_update.php": {
-    "mtime": 1798127150.0615246,
-    "seen": 1798127696.7749426,
-    "ast_hash": "5b6e82c979c455e37c6259fc0e325b1c",
     "semantic_hash": ""
   },
   "app/migrations/content/emygoldmarket.body.html": {
@@ -2328,99 +2256,99 @@
     "semantic_hash": ""
   },
   "app/migrations/content/updates/ai-sandbox-escape.html": {
-    "mtime": 1798127503.8157902,
-    "seen": 1798127696.7824092,
-    "ast_hash": "9da5984ff7559758d8efefb5115151eb",
+    "mtime": 1798131523.1725607,
+    "seen": 1798189997.8794632,
+    "ast_hash": "a281c42ec6aa16b417173e7ab5817173",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/claude-api-vs-subscription.html": {
-    "mtime": 1798127333.785915,
-    "seen": 1798127696.7824101,
-    "ast_hash": "b95bd356554d14116d3a1c3c85e15ae7",
+    "mtime": 1798131523.1740875,
+    "seen": 1798189997.8794644,
+    "ast_hash": "3fbaee613894630e84e5b90b71636671",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/google-december-2026-update-ai-content.html": {
-    "mtime": 1798127438.275771,
-    "seen": 1798127696.7824113,
-    "ast_hash": "bd397d58ff5b429ade3252e10b295d1b",
+    "mtime": 1798131523.175285,
+    "seen": 1798189997.879465,
+    "ast_hash": "122146858c1fc178da8ad9ced1e5a4e0",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/hire-web-designer-developer.html": {
-    "mtime": 1798127490.7165039,
-    "seen": 1798127696.7824123,
-    "ast_hash": "f2baa2bf866d409aae6ff6f34518b2b0",
+    "mtime": 1798131523.176444,
+    "seen": 1798189997.8794663,
+    "ast_hash": "f45877a30b6d5fa7000fc57f5e8ecf32",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/job-hunting-guide.html": {
-    "mtime": 1798126833.365238,
-    "seen": 1798127696.782413,
-    "ast_hash": "0ab21019647d17c44cfd5deeda33579f",
+    "mtime": 1798131523.1774797,
+    "seen": 1798189997.8794672,
+    "ast_hash": "017ff408ced387db9563a474b9882a6c",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/laravel-website-design.html": {
-    "mtime": 1798127313.7255547,
-    "seen": 1798127696.7824142,
-    "ast_hash": "5a4437ed6f14c971090cb28bb3b25179",
+    "mtime": 1798131523.1784575,
+    "seen": 1798189997.8794682,
+    "ast_hash": "076aa30bb18ddfd12944c3fdd19e41d8",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/learn-web-design-roadmap.html": {
-    "mtime": 1798126798.1298642,
-    "seen": 1798127696.7824152,
-    "ast_hash": "edce9a432cd8987ce79d13cd83415763",
+    "mtime": 1798131523.1794705,
+    "seen": 1798189997.8794694,
+    "ast_hash": "36721762de92118144ccba29fe9946fd",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/php-hosting-version-security.html": {
-    "mtime": 1798127641.8673792,
-    "seen": 1798127696.7824197,
-    "ast_hash": "97f0959880f93414d75a5cfc3b8f5b8b",
+    "mtime": 1798131523.1805196,
+    "seen": 1798189997.87947,
+    "ast_hash": "e008f2304b81b4a8870adacd44891d80",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/php2shell-php-critical-vulnerability.html": {
-    "mtime": 1798127484.2739518,
-    "seen": 1798127696.7824209,
-    "ast_hash": "edc5d168a81bc256393f7ede14b85aec",
+    "mtime": 1798131523.1816492,
+    "seen": 1798189997.879471,
+    "ast_hash": "ae63956d1cd81d1d6bee246bb1f45364",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/professional-resume-principles.html": {
-    "mtime": 1798126561.1440454,
-    "seen": 1798127696.782422,
-    "ast_hash": "c085ec7a5f18da88b0255741b5fdc698",
+    "mtime": 1798131523.1826363,
+    "seen": 1798189997.879472,
+    "ast_hash": "4ed35ee091ee5f08e0d485d713c0c8c6",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/senior-developer-roadmap.html": {
-    "mtime": 1798127087.6633375,
-    "seen": 1798127696.7824228,
-    "ast_hash": "828906a14fc85e34e2180fb7a7fe2a60",
+    "mtime": 1798131523.1835616,
+    "seen": 1798189997.879473,
+    "ast_hash": "82722dc28451a05d21b4a3f5185f1cc2",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/what-is-agi.html": {
-    "mtime": 1798126902.1429918,
-    "seen": 1798127696.7824237,
-    "ast_hash": "3009a57629d30b4be69bdb8422f1626c",
+    "mtime": 1798131523.1844275,
+    "seen": 1798189997.8794737,
+    "ast_hash": "1b7b539f483b4b768cc1457494829cb9",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/wordpress-learning-roadmap.html": {
-    "mtime": 1798126803.8651729,
-    "seen": 1798127696.7824247,
-    "ast_hash": "d098075598c849c332f5ce6d2c686fd8",
+    "mtime": 1798131523.1853955,
+    "seen": 1798189997.8794746,
+    "ast_hash": "c225de1399c0a84546028b3a7abd480f",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/wordpress-security-guide.html": {
-    "mtime": 1798127695.1050665,
-    "seen": 1798127696.7824256,
-    "ast_hash": "f0e9b505a32ea41692de039b7b3356fc",
+    "mtime": 1798131523.1862001,
+    "seen": 1798189997.8794754,
+    "ast_hash": "63632838b6e68e688ecde387c6497b1b",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/wordpress-vs-laravel-which-to-choose.html": {
-    "mtime": 1798127295.291001,
-    "seen": 1798127696.7824266,
-    "ast_hash": "6729caeefdb00987b5cd5e75c861f143",
+    "mtime": 1798131523.187191,
+    "seen": 1798189997.8794765,
+    "ast_hash": "0be267b057838cb3d088d254ffa7bbff",
     "semantic_hash": ""
   },
   "app/migrations/content/updates/wordpress-website-design.html": {
-    "mtime": 1798127187.1572359,
-    "seen": 1798127696.7824275,
-    "ast_hash": "1b6e296786019275a12fa8708eef5293",
+    "mtime": 1798131523.1883755,
+    "seen": 1798189997.8794773,
+    "ast_hash": "f6667d46ec0e201ab65ca02e35350cef",
     "semantic_hash": ""
   },
   "app/migrations/content/wabino.body.html": {
@@ -2451,6 +2379,324 @@
     "mtime": 1798125829.4947572,
     "seen": 1798127696.8049362,
     "ast_hash": "883b8c326569c22e0bf6a6ff7b8ac8bd",
+    "semantic_hash": ""
+  },
+  "app/contact.php": {
+    "mtime": 1798135670.4740846,
+    "seen": 1798189997.868566,
+    "ast_hash": "27de4db54e5b2082f07efbaf8c0a2a91",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_017_rate_limits.php": {
+    "mtime": 1798130740.2823884,
+    "seen": 1798189997.8711452,
+    "ast_hash": "c4ad495ccb51f3f43e1143f6ee7cf212",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_081_ai_sandbox_escape_text_update.php": {
+    "mtime": 1798131207.684482,
+    "seen": 1798189997.871146,
+    "ast_hash": "2e0d674535e49f2bc70c94474fdb5ec7",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_082_wordpress_learning_roadmap_text_update.php": {
+    "mtime": 1798131210.4374566,
+    "seen": 1798189997.871147,
+    "ast_hash": "251b3302d53e25bfa615e4aad7de6f97",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_083_google_december_2026_update_ai_content_text_update.php": {
+    "mtime": 1798131216.3052144,
+    "seen": 1798189997.871148,
+    "ast_hash": "ee187c961ceec632e6a3fbd4628ee76e",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_084_php_hosting_version_security_text_update.php": {
+    "mtime": 1798131221.9990237,
+    "seen": 1798189997.871149,
+    "ast_hash": "cc557f66b3c60fc776618c67eb640d56",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_085_wordpress_security_guide_text_update.php": {
+    "mtime": 1798131264.0355554,
+    "seen": 1798189997.8711498,
+    "ast_hash": "0abdd1ec204901539c25f089dace6016",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_086_wordpress_vs_laravel_which_to_choose_text_update.php": {
+    "mtime": 1798131270.3454108,
+    "seen": 1798189997.8711507,
+    "ast_hash": "10bf803d631df0d356546491a152ad1f",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_087_laravel_website_design_text_update.php": {
+    "mtime": 1798131276.6824028,
+    "seen": 1798189997.871152,
+    "ast_hash": "d04ac7043f3d2fd7af7488ac91b4b50f",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_088_what_is_agi_text_update.php": {
+    "mtime": 1798131282.921529,
+    "seen": 1798189997.8711526,
+    "ast_hash": "475811521478ae46e5144919f587e68d",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_089_claude_api_vs_subscription_text_update.php": {
+    "mtime": 1798131336.8127096,
+    "seen": 1798189997.8711534,
+    "ast_hash": "588c4c1cfc84c7a2fb487bad2b7f4d4c",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_090_php2shell_php_critical_vulnerability_text_update.php": {
+    "mtime": 1798135061.4659522,
+    "seen": 1798189997.8711545,
+    "ast_hash": "c06235c3c793f6b9eb14b726d2d82ab3",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_091_hire_web_designer_developer_text_update.php": {
+    "mtime": 1798131347.3600485,
+    "seen": 1798189997.8711553,
+    "ast_hash": "cf1bbdfc831532537e1ebf4c838f877d",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_092_learn_web_design_roadmap_text_update.php": {
+    "mtime": 1798131401.9376776,
+    "seen": 1798189997.871156,
+    "ast_hash": "e95ca3b811d137d99d97f4bb30bd1b52",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_093_senior_developer_roadmap_text_update.php": {
+    "mtime": 1798131407.915095,
+    "seen": 1798189997.8711567,
+    "ast_hash": "780b314c93b74671443e00898ba7eff8",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_094_wordpress_website_design_text_update.php": {
+    "mtime": 1798131414.1592178,
+    "seen": 1798189997.8711576,
+    "ast_hash": "729d1cf52e952e2a7585f6fa75189a90",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_095_job_hunting_guide_text_update.php": {
+    "mtime": 1798131420.423869,
+    "seen": 1798189997.8711586,
+    "ast_hash": "5c4e0133c55887ce1e36d4e9477b595c",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_24_096_professional_resume_principles_text_update.php": {
+    "mtime": 1798131469.694203,
+    "seen": 1798189997.8711593,
+    "ast_hash": "c1ff5b6971c830444b48277059acc466",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_25_001_claude_opus_5_6_sonnet_5_6_article.php": {
+    "mtime": 1798189553.7976167,
+    "seen": 1798189997.87116,
+    "ast_hash": "54a98e5ed9632ec48e714034f473a278",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_25_002_dakhlokharj_project.php": {
+    "mtime": 1798189421.1976645,
+    "seen": 1798189997.8711607,
+    "ast_hash": "719a844c7cb5073e4697d7df2897b5f7",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_001_ai_sandbox_escape_text_update.php": {
+    "mtime": 1798127628.018115,
+    "seen": 1798189997.871162,
+    "ast_hash": "f30e2e623ebb37a95983668a594c0fc0",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_002_wordpress_learning_roadmap_text_update.php": {
+    "mtime": 1798128748.1525729,
+    "seen": 1798189997.871163,
+    "ast_hash": "aac39d98230f9b550a23abd08f16ca24",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_003_google_december_2026_update_ai_content_text_update.php": {
+    "mtime": 1798127633.4315631,
+    "seen": 1798189997.8711636,
+    "ast_hash": "3de5496826595633a502a9924ae6e280",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_004_php_hosting_version_security_text_update.php": {
+    "mtime": 1798128750.0136738,
+    "seen": 1798189997.8711646,
+    "ast_hash": "fdc2534431e9c27148442b4551d32b8b",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_005_wordpress_security_guide_text_update.php": {
+    "mtime": 1798128752.3709393,
+    "seen": 1798189997.8711655,
+    "ast_hash": "a98587c8dc1874d3af2c2bffb8604219",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_006_wordpress_vs_laravel_which_to_choose_text_update.php": {
+    "mtime": 1798127596.5725398,
+    "seen": 1798189997.8711662,
+    "ast_hash": "e9db1b733c75e50b6b47d32f3b6be2c0",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_007_laravel_website_design_text_update.php": {
+    "mtime": 1798127601.640427,
+    "seen": 1798189997.8711672,
+    "ast_hash": "16a5ac6d0ce683be308b6b9297f669ab",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_008_what_is_agi_text_update.php": {
+    "mtime": 1798127638.5097063,
+    "seen": 1798189997.8711684,
+    "ast_hash": "fc72b781a11c48e466e145aa0812cd6e",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_009_claude_api_vs_subscription_text_update.php": {
+    "mtime": 1798127643.7978616,
+    "seen": 1798189997.871169,
+    "ast_hash": "81bd01cd440befca0602c89d6e3150e6",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_010_php2shell_php_critical_vulnerability_text_update.php": {
+    "mtime": 1798127607.0365865,
+    "seen": 1798189997.8711698,
+    "ast_hash": "cb2d2fd22e52790891ffc0253b821f9b",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_011_hire_web_designer_developer_text_update.php": {
+    "mtime": 1798127612.226057,
+    "seen": 1798189997.8711708,
+    "ast_hash": "7f5718f37cd5fcc4ef4621990fe6105f",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_012_learn_web_design_roadmap_text_update.php": {
+    "mtime": 1798127134.720389,
+    "seen": 1798189997.8711715,
+    "ast_hash": "4d2098d7665ee10e3fb4245ee1069a45",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_013_senior_developer_roadmap_text_update.php": {
+    "mtime": 1798127140.179716,
+    "seen": 1798189997.8711727,
+    "ast_hash": "7770af1281ab5f4efb2add9d6b05d864",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_014_wordpress_website_design_text_update.php": {
+    "mtime": 1798128754.7997332,
+    "seen": 1798189997.8711734,
+    "ast_hash": "eb1935b6b7ca4cf718fc6a1956e073af",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_015_job_hunting_guide_text_update.php": {
+    "mtime": 1798127144.9694567,
+    "seen": 1798189997.8711743,
+    "ast_hash": "e685297e2f26b60102572f38ff039d9e",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_016_professional_resume_principles_text_update.php": {
+    "mtime": 1798127150.0615246,
+    "seen": 1798189997.871175,
+    "ast_hash": "5b6e82c979c455e37c6259fc0e325b1c",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/2026_12_24_018_move_update_note_to_top.php": {
+    "mtime": 1798130882.4434133,
+    "seen": 1798189997.8711762,
+    "ast_hash": "6d8120f26245bec0b7a4b56f998e6709",
+    "semantic_hash": ""
+  },
+  "app/migrations/_drafts_2026_12_24/migration-template.php": {
+    "mtime": 1798131107.6740234,
+    "seen": 1798189997.871177,
+    "ast_hash": "ca315f747ca16eaaa29414c693785bbf",
+    "semantic_hash": ""
+  },
+  "app/security.php": {
+    "mtime": 1798133453.2532926,
+    "seen": 1798189997.871257,
+    "ast_hash": "a94424a1af2753a68b55cfc971ce2816",
+    "semantic_hash": ""
+  },
+  "assets/js/captcha.js": {
+    "mtime": 1798131030.5215998,
+    "seen": 1798189997.8720953,
+    "ast_hash": "a3a8301935063036920122a44086abf2",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/claude-opus-5-6-sonnet-5-6.body.html": {
+    "mtime": 1798189879.6515567,
+    "seen": 1798189997.8765879,
+    "ast_hash": "c878297adf9553ba3309e186ad1861d2",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/claude-opus-5-6-sonnet-5-6.intro.html": {
+    "mtime": 1798189553.7969306,
+    "seen": 1798189997.876589,
+    "ast_hash": "ab50295c44d983dcdfd5b9be243648be",
+    "semantic_hash": ""
+  },
+  "app/migrations/content/dakhlokharj.body.html": {
+    "mtime": 1798186806.6898975,
+    "seen": 1798189997.8767686,
+    "ast_hash": "42f0724851517e2cce3b5e8206b423eb",
+    "semantic_hash": ""
+  },
+  "assets/images/news/claude-opus-5-6-sonnet-5-6-cover.jpg": {
+    "mtime": 1798186546.0744627,
+    "seen": 1798189997.8876424,
+    "ast_hash": "518c14b1203edc806859c82ff4d6bb6b",
+    "semantic_hash": ""
+  },
+  "assets/images/news/claude-opus-5-6-sonnet-5-6-fallback.jpg": {
+    "mtime": 1798186577.2244933,
+    "seen": 1798189997.8876436,
+    "ast_hash": "13126769dc99133cd6646316ed791e25",
+    "semantic_hash": ""
+  },
+  "assets/images/news/claude-opus-5-6-sonnet-5-6-header.jpg": {
+    "mtime": 1798186576.9790852,
+    "seen": 1798189997.8876448,
+    "ast_hash": "cc4f10ec20a0c8b0405d311840e61b87",
+    "semantic_hash": ""
+  },
+  "assets/images/news/claude-opus-5-6-sonnet-5-6-safeguards.jpg": {
+    "mtime": 1798186577.1450245,
+    "seen": 1798189997.8876455,
+    "ast_hash": "3f5fe151c87189cbd775e8787929750a",
+    "semantic_hash": ""
+  },
+  "assets/images/news/claude-opus-5-6-sonnet-5-6-upgrades.jpg": {
+    "mtime": 1798186577.0612438,
+    "seen": 1798189997.8876462,
+    "ast_hash": "108e77c282eb501f623daae441ec1356",
+    "semantic_hash": ""
+  },
+  "assets/images/projects/dakhlokharj-header.jpg": {
+    "mtime": 1798186054.2323024,
+    "seen": 1798189997.8963327,
+    "ast_hash": "6198f2a5cb5c5b8526e2494241ca1d4d",
+    "semantic_hash": ""
+  },
+  "assets/images/projects/dakhlokharj.jpg": {
+    "mtime": 1798186054.0631387,
+    "seen": 1798189997.8963342,
+    "ast_hash": "a0be83fa40579c00b879b6b940913686",
+    "semantic_hash": ""
+  },
+  "app/migrations/2026_12_25_003_services_page.php": {
+    "mtime": 1798197873.7058156,
+    "seen": 1798200801.1393843,
+    "ast_hash": "796c7dac47f827998ed22e13755d6088",
+    "semantic_hash": ""
+  },
+  "app/services.php": {
+    "mtime": 1798197875.7996976,
+    "seen": 1798200801.1410172,
+    "ast_hash": "f79bd5e210f0906599c0c21fbeb69473",
+    "semantic_hash": ""
+  },
+  "services.php": {
+    "mtime": 1798200105.075807,
+    "seen": 1798200801.1437378,
+    "ast_hash": "547757eaa5791bb384c1327797677647",
     "semantic_hash": ""
   }
 }

@@ -3,7 +3,7 @@
  * Page head + sidebar + top menu, shared by every public page.
  *
  * @var string $prefix      "" for root pages, "../" for /Projects/* and /Blogs/*
- * @var string $active      about|resume|portfolio|blog|contact
+ * @var string $active      about|services|resume|portfolio|blog|tools|contact
  * @var string $title       <title>
  * @var string $description meta description
  *
@@ -24,6 +24,12 @@ $description = $description !== '' ? $description : setting('site_description');
 $p = $prefix;
 $nav = [
     'about'     => ['index', setting('nav_about')],
+];
+// The services page can be switched off in the admin ("صفحه خدمات"); while it is on it sits after "درباره من".
+if (services_enabled()) {
+    $nav['services'] = ['services', setting('nav_services', 'خدمات')];
+}
+$nav += [
     'resume'    => ['resume', setting('nav_resume')],
     'portfolio' => ['portfolio', setting('nav_portfolio')],
     'blog'      => ['blog', setting('nav_blog')],
@@ -47,7 +53,7 @@ $socialImageAlt = $socialImageAlt ?? ($siteName . ' - ' . trim(setting('profile_
 
 $robots = $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 $indexable = strpos($robots, 'noindex') === false;
-$canonicalPath = $canonicalPath ?? ['about' => '', 'resume' => 'resume', 'portfolio' => 'portfolio', 'blog' => 'blog', 'contact' => 'contact', 'tools' => 'Free-Tools'][$active] ?? null;
+$canonicalPath = $canonicalPath ?? ['about' => '', 'resume' => 'resume', 'portfolio' => 'portfolio', 'blog' => 'blog', 'services' => 'services', 'contact' => 'contact', 'tools' => 'Free-Tools'][$active] ?? null;
 $canonical = ($indexable && $canonicalPath !== null) ? url_for($canonicalPath) : '';
 $schemaNodes = $indexable ? array_merge(schema_site_nodes($socials), $schema ?? []) : [];
 ?>

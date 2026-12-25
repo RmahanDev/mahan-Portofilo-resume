@@ -44,7 +44,7 @@ DirectoryIndex index.php
   RewriteCond %{THE_REQUEST} \s/+index(\.php)?[\s?] [NC]
   RewriteRule ^ / [R=301,L,NE]
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-  RewriteCond %{THE_REQUEST} \s/+(resume|portfolio|blog|contact|tools)\.php[\s?] [NC]
+  RewriteCond %{THE_REQUEST} \s/+(resume|portfolio|blog|services|contact|tools)\.php[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
   # نقشه سایت قدیمی (sitemap_index.xml) که در Search Console ثبت شده بود، به نقشه فعلی منتقل شود

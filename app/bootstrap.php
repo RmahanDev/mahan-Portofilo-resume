@@ -9,7 +9,7 @@ define('ROOT_PATH', dirname(__DIR__));
 define('CONFIG_FILE', ROOT_PATH . '/config/config.php');
 define('UPLOAD_DIR', 'uploads');
 // Bump when a stylesheet/script changes so browsers fetch the new file after a deploy.
-define('ASSET_VERSION', '19');
+define('ASSET_VERSION', '20');
 
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('Asia/Tehran');
@@ -21,6 +21,7 @@ require_once __DIR__ . '/theme.php';
 require_once __DIR__ . '/analytics.php';
 require_once __DIR__ . '/schedule.php';
 require_once __DIR__ . '/tools.php';
+require_once __DIR__ . '/services.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/contact.php';
 
