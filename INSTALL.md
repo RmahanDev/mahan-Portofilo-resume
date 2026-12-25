@@ -79,6 +79,24 @@
 - چیزی که خودتان از پنل ادمین ویرایش کرده‌اید پاک یا بازنویسی نمی‌شود؛ هر تغییر فقط یک بار و فقط برای موارد جدید یا نمونه‌های اولیه انجام می‌شود.
 - اگر به‌روزرسانی به هر دلیلی کامل نشود، سایت همچنان کار می‌کند و پیام خطا در داشبورد ادمین دیده می‌شود.
 - فایل‌های CSS و JS با شماره نسخه صدا زده می‌شوند، پس بعد از هر انتشار مرورگر بازدیدکنندگان نسخه تازه را می‌گیرد.
+- از این انتشار به بعد، deploy فقط فایل‌های لازم را از مخزن به `public_html` می‌برد، `.htaccess` را هم کپی می‌کند و فایل‌های حذف‌شده از مخزن را از `public_html` پاک می‌کند. `config/config.php`، `uploads` و `.well-known` سرور دست نمی‌خورند و پوشه‌های توسعه (`graphify-out`، `audit`، `.claude` و ...) دیگر به `public_html` نمی‌روند (اسکریپت: `deploy/deploy.sh`).
+
+### خودکار کردن pull بعد از هر Push (Cron Job)
+
+اگر مخزن سایت در **Git™ Version Control** سی‌پی‌نل ساخته شده باشد، با یک Cron Job هر پنج دقیقه این کارها خودکار انجام می‌شود: کد تازه از GitHub کشیده می‌شود، اگر commit جدید باشد fast-forward می‌شود و بعد همان کار دکمهٔ «Deploy HEAD Commit» اجرا می‌شود (`deploy/autopull.sh`).
+
+1. در cPanel به **Git™ Version Control** بروید و جلوی مخزن، مقدار **Repository Path** را بردارید (مثلاً `/home/mahandev/repositories/portfolio`).
+2. به **Cron Jobs** بروید، بازه را روی **Once Per Five Minutes** بگذارید و در Command این را بنویسید (به‌جای مسیر، Repository Path خودتان را بگذارید):
+
+   ```
+   /bin/bash /home/mahandev/repositories/portfolio/deploy/autopull.sh >/dev/null 2>&1
+   ```
+
+3. **Add New Cron Job** را بزنید.
+
+بعد از هر push حداکثر تا ۵ دقیقه بعد سایت به‌روز می‌شود. گزارش در `~/.git-autopull.log` (در File Manager با فعال بودن Show Hidden Files) و آخرین commit دیپلوی‌شده در `~/.git-autopull.deployed` است. اگر در log نوشته بود `git fetch failed` یا `cannot be fast-forwarded`، یعنی فایلی داخل پوشهٔ مخزن روی هاست دستی عوض شده یا تاریخچه روی GitHub بازنویسی شده است.
+
+> بار اول بعد از افزودن این اسکریپت، یک بار دستی در Git™ Version Control روی **Update from Remote** و بعد **Deploy HEAD Commit** بزنید تا نسخهٔ تازه (شامل خود اسکریپت) روی هاست بیاید؛ از آن به بعد Cron کار را ادامه می‌دهد.
 
 ## سئو و معرفی سایت به گوگل
 
