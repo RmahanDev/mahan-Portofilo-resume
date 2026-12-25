@@ -409,27 +409,21 @@ html, body {
 
 
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 991px) {
     .select {
         text-align: right;
     }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 991px) {
     .select .placeholder:after {
         right: initial;
         left: 0.125rem;
     }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 991px) {
     .select ul li {
         text-align: right;
 
-    }
-}
-@media only screen and (min-width: 769px) {
-    .filter__item {
-        padding-right: initial;
-        padding-left: 1.1875rem;
     }
 }
 @media only screen and (max-width: 991px) {
