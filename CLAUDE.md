@@ -28,3 +28,25 @@ Every image in `assets/images/news/` must follow one style: the site theme and t
 - Changing an article already in the database needs a new dated migration (the article migration runs only once per slug).
 - Colour code like VS Code, not in one colour: keywords and functions in gold `#ffdb6e`, constants and booleans (`true`, `false`) in coral `#ff8064`, strings in cream `#f2e3c6`, punctuation and comments in grey `#a7a7ad`. Wrap each token in `<span style="color:...;">`, and keep the light base colour on the `<code>` element.
 - When an article already stored in the database needs a changed code block, add a new dated migration that replaces the exact old block (see `2026_11_29_003_wordpress_security_code_colours.php`).
+
+## Git: commit and push yourself
+
+After every change in this repo, commit and push without asking Mahan. He has given full permission for this; the site's cron `deploy/autopull.sh` pulls from GitHub, so a pushed commit is what goes live.
+
+- Stage and commit only the paths changed for the task (`git commit --only -m "..." -- <paths>`), so unrelated local edits and manual uploads (images Mahan uploads through the admin panel) never get swept in.
+- Author as `mahan rezaei` (use `-c user.name=... -c user.email=...` if the git config is missing).
+- Commit on top of other people's commits (e.g. GitHub web edits): pull/rebase first, never force-push.
+- Push to `origin main` (`git push origin main`). Never paste a GitHub token or the remote URL with credentials into a command; use the credentials already stored on the machine (helper/credential store, SSH key).
+- If push fails from the sandbox (no credentials), say so plainly and leave the commit ready for Mahan to push.
+- Do not commit scratch files (`.write-test` and the like) or the `فایل تقویم سی روزه` folder.
+
+## Blog categories
+
+Every blog article belongs to exactly one category from the `post_categories` table (8 rows today: `seo`, `wordpress`, `laravel`, `web-development`, `career`, `ai`, `hosting-security`, `comparison`). Categories exist for SEO: each has `name`, `slug`, `description`, `meta_title`, `meta_desc` (all 110–160 char meta descriptions) and lives at `/Blogs/category/<slug>` with its own CollectionPage + BreadcrumbList JSON-LD, is listed in the sitemap, and is linked from the article card and the post page breadcrumb.
+
+- Source of truth: `app/blog.php`. `blog_category_catalog()` holds the categories, `blog_post_categories()` maps article slug → category slug (all published and calendar articles), `blog_legacy_categories()` maps old free-text `posts.category` values. `blog_ensure_categories()` upserts the catalog; `blog_sync_post_categories()` fills `posts.category_id` from `posts.category` (name), then the slug map, then legacy names, then `BLOG_DEFAULT_CATEGORY`.
+- `posts.category_id` is authoritative once set; `posts.category` still holds the category name (kept in sync on save). Migration `2026_12_26_002_blog_categories.php` created the table and backfilled; `run_migrations()` calls `blog_sync_post_categories()` after every run, so an article written by a migration is linked automatically.
+- New article migrations (including the 30-day calendar ones): in the INSERT set `category` to the exact Persian category name from the `دسته` column of the calendar workbook (`content-calendar-dey-bahman-1405.xlsx`, «تقویم ۳۰ روزه» sheet; the prompts carry `دسته: <name> (slug: <slug>)`). Optionally also add the slug to `blog_post_categories()`.
+- New category: add it to `blog_category_catalog()` (name, slug, description, meta_title, meta_desc, sort) and the next migration run upserts it. Renaming a category means removing the old slug from `posts.category` sync only if `category_id` still points at the same row (it does).
+- Admin: «مدیریت دستهبندیها» (`admin/list.php?r=post_categories`) creates/edits categories; the article editor's «دستهبندی» select (`category_id`) is mandatory, and a category that still has articles cannot be deleted.
+- Blog list: `/blog` shows 10 articles per page (`BLOG_PER_PAGE`), pages at `/blog/page/<n>`; live search filters the cached `blog-search` JSON index in `assets/js/blog.js` as the user types, with a server-rendered `?q=` fallback (`noindex, follow`).

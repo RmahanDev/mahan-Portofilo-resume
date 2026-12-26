@@ -8,10 +8,19 @@ $slug = (string) ($_GET['slug'] ?? '');
 if (!sec_slug($slug)) {
     not_found($prefix);
 }
-$post = row('SELECT * FROM posts WHERE slug = ? AND is_published = 1', [$slug]);
+$post = row(
+    'SELECT p.*, c.name AS category_name, c.slug AS category_slug
+     FROM posts p LEFT JOIN post_categories c ON c.id = p.category_id
+     WHERE p.slug = ? AND p.is_published = 1',
+    [$slug]
+);
 if (!$post) {
     not_found($prefix);
 }
+// Category of the post (a post_categories row; the text column is the fallback for an older database).
+$catName = trim((string) ($post['category_name'] ?? '')) !== '' ? (string) $post['category_name'] : (string) $post['category'];
+$catSlug = (string) ($post['category_slug'] ?? '');
+$catUrl = $catSlug !== '' ? blog_category_path($catSlug) : '';
 
 $active = 'blog';
 $title = ($post['meta_title'] ?? '') !== '' ? $post['meta_title'] : $post['title'];
@@ -20,7 +29,7 @@ $scrollLine = true;
 $htmlDir = true;
 $ogType = 'article';
 $readMinutes = reading_minutes($post['intro_html'] . ' ' . $post['body_html']);
-$related = latest_posts(2, (int) $post['id']);
+$related = related_posts($post, 2);
 $relatedProjects = related_projects(0, 3);
 
 $titleSuffix = true;
@@ -39,8 +48,16 @@ $modified = iso_datetime($post['updated_at']);
 if ($modified === null || substr($modified, 0, 10) < $published) {
     $modified = $published;
 }
-$articleMeta = ['published' => $published, 'modified' => $modified, 'section' => $post['category']];
+$articleMeta = ['published' => $published, 'modified' => $modified, 'section' => $catName];
 $person = ['@id' => site_url() . '/#person'];
+$breadcrumbTrail = [
+    [setting('profile_name'), site_url() . '/'],
+    [setting('nav_blog'), url_for('blog')],
+];
+if ($catUrl !== '') {
+    $breadcrumbTrail[] = [$catName, url_for($catUrl)];
+}
+$breadcrumbTrail[] = [$post['title'], $postUrl];
 $schema = [
     array_filter([
         '@type'            => 'BlogPosting',
@@ -52,17 +69,13 @@ $schema = [
         'datePublished'    => $published,
         'dateModified'     => $modified,
         'inLanguage'       => 'fa-IR',
-        'articleSection'   => $post['category'] !== '' ? $post['category'] : null,
+        'articleSection'   => $catName !== '' ? $catName : null,
         'wordCount'        => count(preg_split('~\s+~u', trim(strip_tags($post['intro_html'] . ' ' . $post['body_html'])), -1, PREG_SPLIT_NO_EMPTY)),
         'author'           => $person,
         'publisher'        => $person,
         'isPartOf'         => ['@id' => url_for('blog') . '#webpage'],
     ]),
-    ['@id' => $postUrl . '#breadcrumb'] + schema_breadcrumb([
-        [setting('profile_name'), site_url() . '/'],
-        [setting('nav_blog'), url_for('blog')],
-        [$post['title'], $postUrl],
-    ]),
+    ['@id' => $postUrl . '#breadcrumb'] + schema_breadcrumb($breadcrumbTrail),
 ];
 
 $trackType = 'post';
@@ -79,8 +92,8 @@ $post['views'] = (int) ($post['views'] ?? 0) + ($trackCounted ? 1 : 0);
                             <header class="header-post">
                                 <h1 class="title title--h1"><?= e($post['title']) ?></h1>
                                 <ul class="post-meta">
-<?php if ($post['category'] !== ''): ?>
-                                    <li><i class="feathericon-tag"></i><?= e($post['category']) ?></li>
+<?php if ($catName !== ''): ?>
+                                    <li><i class="feathericon-tag"></i><?php if ($catUrl !== ''): ?><a href="<?= e($prefix . $catUrl) ?>"><?= e($catName) ?></a><?php else: ?><?= e($catName) ?><?php endif; ?></li>
 <?php endif; ?>
 <?php if ($post['date_text'] !== ''): ?>
                                     <li><i class="feathericon-calendar"></i><?= e($post['date_text']) ?></li>
@@ -116,7 +129,7 @@ $post['views'] = (int) ($post['views'] ?? 0) + ($trackCounted ? 1 : 0);
                                             <img class="cover lazyload" src="<?= asset($r['cover'], $prefix) ?>" alt="<?= e($r['title']) ?>" loading="lazy" decoding="async" />
                                         </div>
                                         <div class="news-item__caption">
-                                            <div class="news-item__date"><span><?= e($r['category']) ?></span><?= e($r['date_text']) ?></div>
+                                            <div class="news-item__date"><span><?php if ((string) ($r['category_slug'] ?? '') !== ''): ?><a href="<?= e($prefix . blog_category_path((string) $r['category_slug'])) ?>"><?= e($r['category_name']) ?></a><?php else: ?><?= e($r['category_name']) ?><?php endif; ?></span><?= e($r['date_text']) ?></div>
                                             <h2 class="title title--h2"><a href="<?= e($rUrl) ?>"><?= e($r['title']) ?></a></h2>
                                             <p><?= e($r['excerpt']) ?></p>
                                         </div>

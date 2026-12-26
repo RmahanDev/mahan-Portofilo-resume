@@ -29,6 +29,14 @@ switch ($_POST['do'] ?? '') {
             // Services in a deleted category stay in the list without a category instead of pointing at nothing.
             q('UPDATE services SET category_id = 0 WHERE category_id = ?', [$id]);
         }
+        if ($table === 'post_categories') {
+            // A category that still holds articles cannot be deleted (an article must always have a category).
+            $used = (int) row('SELECT COUNT(*) AS n FROM posts WHERE category_id = ?', [$id])['n'];
+            if ($used > 0) {
+                flash('error', 'این دسته ' . fa_digits((string) $used) . ' مقاله دارد و حذف نمی‌شود؛ اول مقاله‌ها را به دستهٔ دیگری منتقل کنید.');
+                break;
+            }
+        }
         q("DELETE FROM {$table} WHERE id = ?", [$id]);
         flash('success', $res['singular'] . ' حذف شد.');
         break;

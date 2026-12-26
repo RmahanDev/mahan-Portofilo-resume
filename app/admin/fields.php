@@ -98,7 +98,7 @@ function render_field(string $name, array $def, $value): string
                 . '</div></div></div>';
 
         case 'select':
-            $control = '<select class="custom-select" id="' . $id . '" name="' . $name . '">';
+            $control = '<select class="custom-select" id="' . $id . '" name="' . $name . '"' . $req . '>';
             foreach (field_options($def) as $k => $l) {
                 $control .= '<option value="' . e((string) $k) . '"' . ((string) $k === (string) $value ? ' selected' : '') . '>' . e($l) . '</option>';
             }
@@ -241,6 +241,10 @@ function read_field(string $name, array $def)
             $opts = field_options($def);
             if (!array_key_exists($raw, $opts)) {
                 throw new RuntimeException('مقدار «' . $def['label'] . '» معتبر نیست.');
+            }
+            // A required select with a "blank" entry (stored as 0) refuses the blank choice.
+            if (!empty($def['required']) && isset($def['blank']) && (string) $raw === '0') {
+                throw new RuntimeException('انتخاب «' . $def['label'] . '» الزامی است.');
             }
             return $raw;
         case 'amount':

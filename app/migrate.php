@@ -10,6 +10,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/blog.php';
+
 /** @return string[] migration names (file names without .php), oldest first */
 function migration_names(): array
 {
@@ -68,6 +70,9 @@ function run_migrations(PDO $pdo): array
             }
             $applied[] = $name;
         }
+        // A migration that adds an article may fill only posts.category (text); attach every post to a
+        // post_categories row now, so a scheduled article already has its category when it is published.
+        blog_sync_post_categories($pdo);
         $names = migration_names();
         $pdo->prepare('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)')
             ->execute(['schema_version', (string) end($names)]);

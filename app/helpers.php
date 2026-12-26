@@ -252,6 +252,33 @@ function latest_posts(int $limit = 2, int $exceptId = 0): array
     );
 }
 
+/**
+ * Published blog posts related to a post: the rest of its category first, then the newest posts of other
+ * categories to fill the list. Each row has category_name and category_slug ('' when the post has no category).
+ */
+function related_posts(array $post, int $limit = 2): array
+{
+    $limit = max(1, $limit);
+    $select = 'SELECT p.id, p.slug, p.title, COALESCE(NULLIF(c.name, \'\'), p.category) AS category_name,
+                      COALESCE(c.slug, \'\') AS category_slug, p.date_text, p.cover, p.excerpt
+               FROM posts p LEFT JOIN post_categories c ON c.id = p.category_id';
+    $found = [];
+    $skip = [(int) ($post['id'] ?? 0)];
+    $catId = (int) ($post['category_id'] ?? 0);
+    if ($catId > 0) {
+        $found = rows($select . ' WHERE p.is_published = 1 AND p.id <> ? AND p.category_id = ? ORDER BY p.sort, p.id DESC LIMIT ' . $limit, [(int) $post['id'], $catId]);
+        $skip = array_merge($skip, array_map('intval', array_column($found, 'id')));
+    }
+    if (count($found) < $limit) {
+        $more = rows(
+            $select . ' WHERE p.is_published = 1 AND p.id NOT IN (' . implode(',', array_fill(0, count($skip), '?')) . ') ORDER BY p.sort, p.id DESC LIMIT ' . ($limit - count($found)),
+            $skip
+        );
+        $found = array_merge($found, $more);
+    }
+    return $found;
+}
+
 /** Category names of every project, as project id => [name, ...], primary (lowest sort) first. */
 function project_category_names(): array
 {

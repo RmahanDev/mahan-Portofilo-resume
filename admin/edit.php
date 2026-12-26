@@ -30,6 +30,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($columns as $name => $def) {
             $data[$name] = read_field($name, $def);
         }
+        // posts.category (the text column the feed and older code read) mirrors the chosen category row.
+        if ($table === 'posts' && array_key_exists('category_id', $data)) {
+            $chosen = row('SELECT id, name FROM post_categories WHERE id = ?', [(int) $data['category_id']]);
+            if (!$chosen) {
+                throw new RuntimeException('دستهٔ انتخاب‌شده پیدا نشد؛ یک دستهٔ دیگر انتخاب کنید.');
+            }
+            $data['category_id'] = (int) $chosen['id'];
+            $data['category'] = $chosen['name'];
+        }
         if ($table === 'tools' && ($data['slug'] ?? '') === 'category') {
             throw new RuntimeException('آدرس «category» برای صفحهٔ دسته‌ها رزرو شده است.');
         }
@@ -169,7 +178,8 @@ $toolFiles = ($id && isset($fields['files']))
 
 $pageTitle = ($item && $id ? 'ویرایش ' : 'افزودن ') . $res['singular'];
 $menu = in_array($res['key'], ['projects', 'posts', 'tools'], true) ? $res['key']
-    : ($res['key'] === 'tool_categories' ? 'tools' : 'settings-' . ($res['group'] ?? 'portfolio'));
+    : ($res['key'] === 'tool_categories' ? 'tools'
+        : ($res['key'] === 'post_categories' ? 'posts' : 'settings-' . ($res['group'] ?? 'portfolio')));
 
 require dirname(__DIR__) . '/app/admin/layout_top.php';
 ?>

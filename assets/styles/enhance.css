@@ -699,6 +699,9 @@ body::before {
 }
 
 .post-meta li:first-child { color: var(--color-accent); border-color: rgba(var(--color-accent-rgb), .35); }
+.post-meta a { color: inherit; text-decoration: none; }
+.post-meta a:hover,
+.post-meta a:focus-visible { text-decoration: underline; }
 
 /* Article body: lists, callouts and steps written in the admin editor. */
 .caption-post { line-height: 2; overflow-wrap: anywhere; }
@@ -1100,3 +1103,14 @@ body::before {
 }
 .views-badge i { font-size: .85em; color: var(--color-accent); }
 .gallery-grid__category .views-badge { font-size: .8125rem; }
+
+/* Category link inside the card date line (blog cards, related posts): above the card-wide overlay link. */
+.news-item__date a {
+  position: relative;
+  z-index: 3;
+  color: inherit;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+.news-item__date a:hover,
+.news-item__date a:focus-visible { color: var(--color-accent); }

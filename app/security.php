@@ -317,7 +317,7 @@ function security_scan_value($value, bool $patterns = true, int $depth = 0): ?st
 function security_wants_json(): bool
 {
     $path = strtolower((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH));
-    foreach (['contact-send', 'captcha', 'track-time'] as $endpoint) {
+    foreach (['contact-send', 'captcha', 'track-time', 'blog-search'] as $endpoint) {
         if ($path === '/' . $endpoint || $path === '/' . $endpoint . '.php') {
             return true;
         }

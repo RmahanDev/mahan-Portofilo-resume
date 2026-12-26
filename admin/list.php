@@ -18,7 +18,8 @@ $items = rows("SELECT * FROM {$table} {$where} ORDER BY {$order}", $params);
 
 $pageTitle = $res['title'];
 $menu = in_array($res['key'], ['projects', 'posts', 'tools'], true) ? $res['key']
-    : ($res['key'] === 'tool_categories' ? 'tools' : 'settings-' . ($res['group'] ?? 'portfolio'));
+    : ($res['key'] === 'tool_categories' ? 'tools'
+        : ($res['key'] === 'post_categories' ? 'posts' : 'settings-' . ($res['group'] ?? 'portfolio')));
 
 require dirname(__DIR__) . '/app/admin/layout_top.php';
 ?>
@@ -29,6 +30,11 @@ require dirname(__DIR__) . '/app/admin/layout_top.php';
                             <a class="admin-link" href="list.php?r=tool_categories"><i class="feathericon-layers"></i> مدیریت دسته‌بندی‌ها</a>
 <?php elseif ($res['key'] === 'tool_categories'): ?>
                             <a class="admin-link" href="list.php?r=tools"><i class="feathericon-arrow-right"></i> بازگشت به سورس کدها</a>
+<?php endif; ?>
+<?php if ($res['key'] === 'posts'): ?>
+                            <a class="admin-link" href="list.php?r=post_categories"><i class="feathericon-layers"></i> مدیریت دسته‌بندی‌ها</a>
+<?php elseif ($res['key'] === 'post_categories'): ?>
+                            <a class="admin-link" href="list.php?r=posts"><i class="feathericon-arrow-right"></i> بازگشت به وبلاگ</a>
 <?php endif; ?>
 <?php if (!empty($res['group'])): ?>
                             <a class="admin-link" href="settings.php?g=<?= e($res['group']) ?>"><i class="feathericon-arrow-right"></i> بازگشت به <?= e(setting_groups()[$res['group']]['title']) ?></a>

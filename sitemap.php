@@ -36,6 +36,14 @@ echo sitemap_entry('', max($postsDate, $projectsDate) ?: null, 'assets/images/so
 echo sitemap_entry('resume');
 echo sitemap_entry('portfolio', $projectsDate);
 echo sitemap_entry('blog', $postsDate);
+// One address per blog category that has at least one published article (the category pages of blog-category.php).
+try {
+    foreach (blog_categories_in_use() as $c) {
+        echo sitemap_entry('Blogs/category/' . rawurlencode($c['slug']), $c['lastmod'] ? date('c', strtotime($c['lastmod'])) : null);
+    }
+} catch (Throwable $e) {
+    // post_categories is missing (a migration has not run): the articles are still listed below.
+}
 // Only when the page is on and has at least one service; an enabled but empty page is noindex (see services.php).
 if (services_enabled() && services_with_items()) {
     echo sitemap_entry('services');
