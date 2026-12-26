@@ -142,6 +142,12 @@ require __DIR__ . '/app/views/layout_top.php';
                             <h1 class="title title--h1 title__separate"><?= s('contact_title') ?></h1>
                         </div>
 
+<?php if (trim(setting('contact_intro_html')) !== ''): ?>
+                        <div class="caption-post pb-3 contact-intro">
+                            <?= rich(setting('contact_intro_html')) ?>
+                        </div>
+<?php endif; ?>
+
                         <section class="contact-details box box-inner" aria-labelledby="contact-details-title">
                             <h2 id="contact-details-title" class="title title--h2">اطلاعات تماس</h2>
                             <address class="contact-details__address">

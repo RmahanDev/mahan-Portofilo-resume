@@ -18,6 +18,11 @@ $skills = rows('SELECT text FROM skills ORDER BY sort, id');
 $skillColumns = array_chunk($skills, max(1, (int) ceil(count($skills) / 2)));
 $experiences = rows('SELECT * FROM experiences ORDER BY sort, id');
 
+// Texts of the call-to-action box; editable in the admin ("صفحه درباره من").
+$ctaTitle = trim(setting('home_cta_title')) !== '' ? setting('home_cta_title') : 'پروژه یا همکاری دارید؟';
+$ctaCaption = trim(setting('home_cta_caption')) !== '' ? setting('home_cta_caption') : 'برای مشاوره، سفارش پروژه یا همکاری، پیام خود را از صفحه تماس ارسال کنید یا مستقیم با شماره تلفن من تماس بگیرید.';
+$ctaButton = trim(setting('home_cta_button')) !== '' ? setting('home_cta_button') : 'تماس با من';
+
 ob_start();
 foreach ($experiences as $exp): ?>
     <div id="review-<?= (int) $exp['id'] ?>" class="popup mfp-hide mfp-with-anim">
@@ -48,10 +53,10 @@ require __DIR__ . '/app/views/layout_top.php';
 
                         <section class="home-cta box box-inner" aria-labelledby="home-cta-title">
                             <div class="home-cta__text">
-                                <h2 id="home-cta-title" class="title title--h2 home-cta__title">پروژه یا همکاری دارید؟</h2>
-                                <p class="home-cta__caption">برای مشاوره، سفارش پروژه یا همکاری، پیام خود را از صفحه تماس ارسال کنید یا مستقیم با شماره تلفن من تماس بگیرید.</p>
+                                <h2 id="home-cta-title" class="title title--h2 home-cta__title"><?= e($ctaTitle) ?></h2>
+                                <p class="home-cta__caption"><?= e($ctaCaption) ?></p>
                             </div>
-                            <a class="btn home-cta__btn" href="contact"><i class="font-icon icon-phone" aria-hidden="true"></i> تماس با من</a>
+                            <a class="btn home-cta__btn" href="contact"><i class="font-icon icon-phone" aria-hidden="true"></i> <?= e($ctaButton) ?></a>
                         </section>
 
 <?php if ($services): ?>

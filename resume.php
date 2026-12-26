@@ -29,6 +29,12 @@ require __DIR__ . '/app/views/layout_top.php';
                             <h1 class="title title--h1 title__separate"><?= s('resume_title') ?></h1>
                         </div>
 
+<?php if (trim(setting('resume_intro_html')) !== ''): ?>
+                        <div class="caption-post pb-3 resume-intro">
+                            <?= rich(setting('resume_intro_html')) ?>
+                        </div>
+<?php endif; ?>
+
 <?php foreach ($sections as $key => [$icon, $heading]): if (empty($items[$key])) continue; ?>
                         <h2 class="title title--h2"><span class="box icon-box"><i
                                     class="font-icon <?= $icon ?>"></i></span><?= e($heading) ?></h2>

@@ -69,7 +69,8 @@ if ($isSearch) {
 
 // View variables (app/views/blog_archive.php).
 $heading = $blogName;
-$introHtml = '';
+// The intro shows on the first page of the list only (relative links in it assume /blog as the base).
+$introHtml = (!$isSearch && $page === 1) ? rich(setting('blog_intro_html')) : '';
 $categories = blog_categories_in_use();
 $currentCategoryId = 0;
 $basePath = 'blog';

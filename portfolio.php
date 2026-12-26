@@ -37,13 +37,19 @@ require __DIR__ . '/app/views/layout_top.php';
                             <h1 class="title title--h1 title__separate"><?= s('portfolio_title') ?></h1>
                         </div>
 
+<?php if (trim(setting('portfolio_intro_html')) !== ''): ?>
+                        <div class="caption-post pb-3 portfolio-intro">
+                            <?= rich(setting('portfolio_intro_html')) ?>
+                        </div>
+<?php endif; ?>
+
 <?php if (!$projects): ?>
                         <p class="portfolio-empty"><?= e(setting('portfolio_empty_text', 'نمونه‌کارها به‌زودی اضافه می‌شوند.')) ?></p>
 <?php endif; ?>
                         <div class="select">
                             <span class="placeholder"><?= s('portfolio_filter_placeholder') ?></span>
                             <ul class="filter">
-                                <li class="filter__item">Category</li>
+                                <li class="filter__item">دسته‌بندی</li>
                                 <li class="filter__item active" data-filter="*"><a class="filter__link active"
                                         href="#filter"><?= s('portfolio_filter_all') ?></a></li>
 <?php foreach ($categories as $cat): ?>
