@@ -80,15 +80,28 @@ function services_more_text(): string
 }
 
 /**
- * Price line of a service card, e.g. "از ۵٬۰۰۰٬۰۰۰ تا ۱۰٬۰۰۰٬۰۰۰ تومان". Empty when no price is set.
+ * Price line of a service card, e.g. "از ۵٬۰۰۰٬۰۰۰ تا ۱۰٬۰۰۰٬۰۰۰ تومان". Empty only when no amount is filled.
  * price_mode: range (بازهٔ قیمتی), fixed (قیمت ثابت) or monthly (قیمت ماهانه); price_min and price_max are in toman.
+ * An empty price_mode means automatic: one filled amount is a fixed price, two amounts make a range. A filled amount
+ * is never hidden by the type not being chosen (the admin select starts empty for every service).
  */
 function service_price_text(array $service): string
 {
     $mode = (string) ($service['price_mode'] ?? '');
     $min = $service['price_min'] ?? null;
-    if ($min === null || $min === '' || !in_array($mode, ['range', 'fixed', 'monthly'], true)) {
+    $max = $service['price_max'] ?? null;
+    $hasMin = $min !== null && $min !== '';
+    $hasMax = $max !== null && $max !== '';
+    if (!$hasMin && !$hasMax) {
         return '';
+    }
+    if (!$hasMin) {
+        // Only the maximum field was filled (e.g. the price was typed there): show it as the one price.
+        $min = $max;
+        $hasMax = false;
+    }
+    if (!in_array($mode, ['range', 'fixed', 'monthly'], true)) {
+        $mode = $hasMax ? 'range' : 'fixed';
     }
     $money = static fn($amount): string => fa_digits(number_format((int) $amount, 0, '', '٬'));
     if ($mode === 'fixed') {
@@ -97,8 +110,7 @@ function service_price_text(array $service): string
     if ($mode === 'monthly') {
         return $money($min) . ' تومان در ماه';
     }
-    $max = $service['price_max'] ?? null;
-    if ($max === null || $max === '') {
+    if (!$hasMax) {
         return 'از ' . $money($min) . ' تومان';
     }
     $low = min((int) $min, (int) $max);
