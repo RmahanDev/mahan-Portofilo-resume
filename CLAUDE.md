@@ -38,6 +38,7 @@ After every change in this repo, commit and push without asking Mahan. He has gi
 - Commit on top of other people's commits (e.g. GitHub web edits): pull/rebase first, never force-push.
 - Push to `origin main` (`git push origin main`). Never paste a GitHub token or the remote URL with credentials into a command; use the credentials already stored on the machine (helper/credential store, SSH key).
 - If push fails from the sandbox (no credentials), say so plainly and leave the commit ready for Mahan to push.
+- Mahan has allowed deleting the stale `.git/HEAD.lock` left after a commit from the sandbox without asking; just remove it and carry on.
 - Do not commit scratch files (`.write-test` and the like) or the `فایل تقویم سی روزه` folder.
 
 ## Blog categories
