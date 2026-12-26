@@ -79,38 +79,33 @@
 - چیزی که خودتان از پنل ادمین ویرایش کرده‌اید پاک یا بازنویسی نمی‌شود؛ هر تغییر فقط یک بار و فقط برای موارد جدید یا نمونه‌های اولیه انجام می‌شود.
 - اگر به‌روزرسانی به هر دلیلی کامل نشود، سایت همچنان کار می‌کند و پیام خطا در داشبورد ادمین دیده می‌شود.
 - فایل‌های CSS و JS با شماره نسخه صدا زده می‌شوند، پس بعد از هر انتشار مرورگر بازدیدکنندگان نسخه تازه را می‌گیرد.
-- از این انتشار به بعد، deploy فایل‌های لازم را از مخزن به `public_html` کپی می‌کند و `.htaccess` هم از مخزن می‌آید (بلوک‌های `cPanel-generated` سی‌پی‌نل حفظ می‌شوند). چیزی که در مخزن نیست، مثل `config/config.php`، `uploads`، فایل‌های تأیید Search Console و پوشه‌های قدیمی `Projects` و `Blogs`، حذف نمی‌شود. فایل‌هایی را که از مخزن حذف کرده‌اید، دستی از `public_html` پاک کنید. پوشه‌های توسعه (`graphify-out`، `audit`، `.claude` و ...) دیگر کپی نمی‌شوند (اسکریپت: `deploy/deploy.sh`).
+- مخزن گیت در خود `public_html` قرار دارد (Repository Path در Git™ Version Control همان `/home/mahandev/public_html` است)؛ پس هر `git pull` / fast-forward در همین پوشه، فایل‌های سایت را به‌روز می‌کند و مرحلهٔ deploy جداگانه‌ای لازم نیست. `config/config.php`، `uploads` و فایل‌های تأیید Search Console در گیت نیستند و دست نمی‌خورند.
 
 ### خودکار کردن pull بعد از هر Push (Cron Job)
 
-اگر مخزن سایت در **Git™ Version Control** سی‌پی‌نل ساخته شده باشد، با یک Cron Job هر پنج دقیقه کد تازه از GitHub کشیده می‌شود (فقط وقتی commit جدید باشد) و همان کار دکمهٔ «Deploy HEAD Commit» اجرا می‌شود (`deploy/autopull.sh`).
-
-**مرحلهٔ ۱ (یک بار دستی، تا اسکریپت روی هاست بیاید):**
-
-1. در cPanel به **Git™ Version Control** بروید، روی **Manage** مخزن سایت بزنید و تب **Pull or Deploy** را باز کنید.
-2. اول **Update from Remote** و بعد **Deploy HEAD Commit** را بزنید.
-
-**مرحلهٔ ۲ (Cron Job):**
+اسکریپت `/home/mahandev/public_html/deploy/autopull.sh` هر پنج دقیقه از GitHub می‌کشد (فقط وقتی commit جدید باشد) و چون مخزن در خود `public_html` است، همان کشیدن یعنی انتشار روی سایت.
 
 1. در cPanel به **Cron Jobs** بروید و از Common Settings گزینهٔ **Once Per Five Minutes** را انتخاب کنید.
-2. در Command این را بنویسید و به‌جای مسیر، **Repository Path** مخزن خودتان را بگذارید (مسیر باید بیرون از `public_html` باشد):
+2. در Command این را بنویسید:
 
    ```
-   /bin/bash /home/mahandev/repositories/portfolio/deploy/autopull.sh >/dev/null 2>&1
+   /bin/bash /home/mahandev/public_html/deploy/autopull.sh >/dev/null 2>&1
    ```
 
 3. **Add New Cron Job** را بزنید.
 
-**بررسی:** بعد از هر push حداکثر پنج دقیقه بعد سایت به‌روز می‌شود. گزارش در `~/.git-autopull.log` است (در File Manager گزینهٔ Show Hidden Files را فعال کنید) و آخرین commit دیپلوی‌شده در `~/.git-autopull.deployed` ذخیره می‌شود.
+**بررسی:** بعد از هر push حداکثر پنج دقیقه بعد سایت به‌روز می‌شود. گزارش در `~/.git-autopull.log` است (در File Manager گزینهٔ Show Hidden Files را فعال کنید) و آخرین commit منتشرشده در `~/.git-autopull.deployed` نوشته می‌شود.
 
-- خط `deploy requested for main <hash>` یعنی deploy درخواست شده است.
-- اگر `deploy request failed` تکرار می‌شود، خود deploy خطا دارد؛ در **Pull or Deploy** و فایل `.cpanel.yml` را بررسی کنید.
-- اگر `cannot be fast-forwarded` دیدید، یعنی فایلی داخل پوشهٔ مخزن روی هاست دستی عوض شده یا تاریخچهٔ GitHub بازنویسی شده است.
+- خط `pulled main <hash>` یعنی commit تازه روی سایت آمده است.
+- اگر `git fetch failed` دیدید، اتصال هاست به GitHub برقرار نشده است.
+- اگر `pull failed` دیدید، فایل‌های تغییرکردهٔ محلی در انتهای خط نوشته می‌شوند؛ یعنی چیزی در `public_html` دستی عوض شده یا تاریخچهٔ GitHub بازنویسی شده است.
+- اگر `git not found` دیدید، از هاستینگ بخواهید git را برای حساب فعال کند.
 
 **نکات مهم:**
 
-- `.htaccess` از مخزن کپی می‌شود؛ اگر روی هاست دستی چیزی به آن اضافه کرده‌اید، آن را در مخزن نگه دارید.
 - هر push به `main` حداکثر پنج دقیقه بعد روی سایت زنده می‌شود؛ قبل از push، صفحه‌ها را در کامپیوتر خودتان بررسی کنید.
+- پوشه‌های `deploy`، `audit` و `graphify-out` در `.htaccess` از وب مسدود شده‌اند.
+- اگر فایل‌های داخل مخزن را روی هاست دستی عوض کنید، pull بعدی ممکن است خطا بدهد؛ تغییرات را در مخزن نگه دارید.
 
 
 ## سئو و معرفی سایت به گوگل

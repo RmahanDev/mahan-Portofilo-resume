@@ -17,7 +17,7 @@ DirectoryIndex index.php
   # فایل‌ها و پوشه‌های داخلی مخزن از وب دیده نشوند (.git، .claude، .idea، graphify-out و ...)
   # مسیر .well-known برای تایید SSL باز می‌ماند
   RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
-  RewriteRule (^|/)graphify-out(?:/|$) - [F,L]
+  RewriteRule (^|/)(?:graphify-out|audit|deploy)(?:/|$) - [F,L]
   RewriteRule (^|/)(?:cpanel\.yml|CLAUDE\.md)$ - [F,L,NC]
 
   # درخواست‌های مشکوک (تزریق SQL، XSS، XXE، عبور از مسیر) پیش از رسیدن به PHP رد شوند
