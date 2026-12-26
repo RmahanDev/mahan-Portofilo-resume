@@ -191,7 +191,8 @@
   padding: 1.4rem 1.75rem 1.75rem;
 }
 
-.service-card__cta {
+/* Contact button: filled with the theme accent so each card has one clear action. */
+.btn.service-card__cta {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -203,7 +204,27 @@
           justify-content: center;
   gap: 0.5rem;
   width: 100%;
+  padding: 1.05rem 1.5rem;
+  border-radius: var(--radius-14);
+  background: var(--color-gradient);
+  color: var(--color-on-accent);
+  font-size: 1.05rem;
+  font-weight: 700;
   text-decoration: none;
+  -webkit-box-shadow: 0 12px 26px -12px rgba(var(--color-accent-rgb), .7), 0 0 0 1px rgba(var(--color-accent-rgb), .35);
+          box-shadow: 0 12px 26px -12px rgba(var(--color-accent-rgb), .7), 0 0 0 1px rgba(var(--color-accent-rgb), .35);
+  -webkit-transition: -webkit-transform .25s ease, -webkit-box-shadow .25s ease, -webkit-filter .25s ease;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+/* The base .btn draws its own dark fill and grey border in ::before; the accent fill replaces both. */
+.btn.service-card__cta::before {
+  background: none;
+}
+
+.btn.service-card__cta::after {
+  background: -webkit-linear-gradient(left, transparent, rgba(255, 255, 255, .45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
 }
 
 .service-card__cta .font-icon {
@@ -211,13 +232,22 @@
   font-size: 1.05em;
 }
 
-.service-card__cta:hover {
-  color: var(--color-accent);
+.btn.service-card__cta:hover {
+  background: var(--color-gradient);
+  color: var(--color-on-accent);
   text-decoration: none;
+  -webkit-filter: brightness(1.07);
+          filter: brightness(1.07);
+  -webkit-box-shadow: 0 16px 32px -12px rgba(var(--color-accent-rgb), .85), 0 0 0 1px rgba(var(--color-accent-rgb), .55);
+          box-shadow: 0 16px 32px -12px rgba(var(--color-accent-rgb), .85), 0 0 0 1px rgba(var(--color-accent-rgb), .55);
+}
+
+.btn.service-card__cta:hover::before {
+  background: none;
 }
 
 .service-card__cta:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-heading);
   outline-offset: 3px;
 }
 
@@ -243,6 +273,7 @@
 @media (prefers-reduced-motion: reduce) {
   .service-card { -webkit-transition: none; transition: none; }
   .service-card:hover { -webkit-transform: none; transform: none; }
+  .btn.service-card__cta { -webkit-transition: none; transition: none; }
 }
 
 /* Price and design time of a service: one box with a row per fact, shown only when the admin has filled them in. */
