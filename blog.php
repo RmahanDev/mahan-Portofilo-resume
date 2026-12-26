@@ -40,7 +40,7 @@ if ($isSearch) {
 $blogName = setting('blog_title') !== '' ? setting('blog_title') : setting('nav_blog');
 $seoTitle = setting('seo_blog_title') !== '' ? setting('seo_blog_title') : $blogName;
 $description = setting('seo_blog_description') !== '' ? setting('seo_blog_description') : setting('site_description');
-$boxOuterClass = 'pb-0';
+$boxOuterClass = 'pb-0 blog-box';
 
 if ($isSearch) {
     // Search result pages are for the visitor, not for search engines.

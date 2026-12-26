@@ -47,7 +47,7 @@ if ($description === '') {
 $pageLabel = 'صفحهٔ ' . fa_digits((string) $page);
 $title = $page > 1 ? $metaTitle . ' - ' . $pageLabel : $metaTitle;
 $canonicalPath = blog_category_path((string) $category['slug'], $page);
-$boxOuterClass = 'pb-0';
+$boxOuterClass = 'pb-0 blog-box';
 
 $items = [];
 $offset = ($page - 1) * BLOG_PER_PAGE;

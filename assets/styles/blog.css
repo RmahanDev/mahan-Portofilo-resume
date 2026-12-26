@@ -13,6 +13,12 @@
 .blog-crumbs li[aria-current="page"] { color: var(--color-paragraph); }
 
 /* --- Heading + search --- */
+/* On desktop the menu bar sits over the top-left of the box (style.css .nav-container), so the
+   blog heading and search box start below it; phones/tablets use the bottom bar and need no gap. */
+@media only screen and (min-width: 992px) {
+  .box-outer.blog-box { padding-top: 5.25rem; }
+}
+
 .blog-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 1.5rem; margin-bottom: 1.75rem; }
 .blog-head > div { min-width: 0; }
 .blog-head .title__separate { margin-bottom: 1.5rem; }
