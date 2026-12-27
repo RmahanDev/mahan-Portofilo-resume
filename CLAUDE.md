@@ -29,22 +29,18 @@ Every image in `assets/images/news/` must follow one style: the site theme and t
 - Colour code like VS Code, not in one colour: keywords and functions in gold `#ffdb6e`, constants and booleans (`true`, `false`) in coral `#ff8064`, strings in cream `#f2e3c6`, punctuation and comments in grey `#a7a7ad`. Wrap each token in `<span style="color:...;">`, and keep the light base colour on the `<code>` element.
 - When an article already stored in the database needs a changed code block, add a new dated migration that replaces the exact old block (see `2026_11_29_003_wordpress_security_code_colours.php`).
 
-## Git: commit and push yourself
+## Git: commit, then the Mac pushes
 
-After every change in this repo, commit and push without asking Mahan. He has given full permission for this; the site's cron `deploy/autopull.sh` pulls from GitHub, so a pushed commit is what goes live.
+After every change in this repo, commit without asking Mahan. The push is always done by the Mac auto-push, never by Claude from the sandbox. The site's cron `deploy/autopull.sh` pulls from GitHub, so a commit that reaches `origin/main` is what goes live.
 
-- Stage and commit only the paths changed for the task (`bash deploy/git-commit.sh -m "..." -- <paths>`, which runs `git commit --only`), so unrelated local edits and manual uploads (images Mahan uploads through the admin panel) never get swept in.
+- **Mandatory method for every push:** commit with `bash deploy/git-commit.sh -m "..." -- <paths>` on local `main`. A LaunchAgent on Mahan's Mac (`com.mahan.autopush`, script `deploy/autopush.sh`) runs whenever `.git/refs/heads/main` changes and every 5 minutes, and pushes `main` to `origin` with the Mac's own GitHub SSH key. That is the only push path.
+- Do not run `git push` from the sandbox, do not set up SSH keys or tokens in the sandbox, and do not try to work around any blocked push. Leave the commit on local `main` and report the hash.
+- Verify after a commit: `git status -sb` should show `main` ahead of `origin/main` only briefly. Mahan can confirm with `git -C ~/Documents/GitHub/mahan-Portofilo-resume log origin/main --oneline -1`. The log is `/tmp/mahan-autopush.log` on the Mac.
+- If the Mac auto-push is not running (for example after a macOS update), tell Mahan to run `launchctl kickstart -k gui/$(id -u)/com.mahan.autopush` on his Mac and check the log. Do not try another push path.
+- Stage and commit only the paths changed for the task, so unrelated local edits and manual uploads (images Mahan uploads through the admin panel) never get swept in.
 - Author as `mahan rezaei` (the script passes `-c user.name=... -c user.email=...`; add the same if you ever call `git commit` directly).
-- Commit on top of other people's commits (e.g. GitHub web edits): pull/rebase first, never force-push.
-- Push to `origin main` (`git push origin main`). Never paste a GitHub token or the remote URL with credentials into a command; use the credentials already stored on the machine (helper/credential store, SSH key).
-- Sandbox push over SSH. Mahan created a sandbox-only deploy key `claude-sandbox-mahan` on GitHub (Settings → SSH and GPG keys, account `RmahanDev`). Its public part is:
-  `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKLZiMht24YyUbZ5Xdd2xX3SGGMnqQCDV36sQSUk+tal claude-sandbox-mahan`
-  - The private key lives only in the sandbox (`~/.ssh/id_ed25519`). Never write it, a token or a passphrase into the repo, a commit, a migration, a memory file or the chat.
-  - Use it by setting the remote to SSH for the push only: `git push git@github.com:RmahanDev/mahan-Portofilo-resume.git main` (the remote in `.git/config` stays HTTPS, so no credentials are stored). Check first with `ssh -T git@github.com`, which should answer "successfully authenticated".
-  - The sandbox home can be reset between sessions, so the key may be missing. If `ssh -T` says `Permission denied (publickey)`, say so plainly, leave the commit ready and ask Mahan to push from his Mac. Do not look for keys in other sessions' folders.
-  - Mahan wants Claude to push after every change with this key. If a safety check blocks the push, report it and leave the commit ready; do not work around the check.
-- Mac auto-push (works when the sandbox push is blocked or has no key): a LaunchAgent on Mahan's Mac (`com.mahan.autopush`) runs `deploy/autopush.sh` whenever `.git/refs/heads/main` changes and every 5 minutes, and pushes `main` with the Mac's stored GitHub credentials. So a commit made from the sandbox or a scheduled task reaches origin/main within ~5 minutes even if the sandbox push fails. Log: `/tmp/mahan-autopush.log`. Install once: `cp ~/Documents/GitHub/mahan-Portofilo-resume/deploy/com.mahan.autopush.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.mahan.autopush.plist`.
-- If push fails from the sandbox (no credentials or blocked), say so plainly, leave the commit on local `main` — the Mac auto-push sends it — and do not force-push or rewrite history.
+- Commit on top of other people's commits (e.g. GitHub web edits): pull/rebase first, never force-push and never rewrite history.
+- Never paste a GitHub token, a key or a remote URL with credentials into a command, a commit, a migration, a memory file or the chat.
 - Mahan has allowed deleting the stale `.git/HEAD.lock` (and `index.lock` / `next-index-*.lock`) left after a commit from the sandbox without asking. Use `bash deploy/git-commit.sh` instead of plain `git commit`: it clears stale locks first with `rm -f`, and if the sandbox refuses the delete it renames them into `.git/stale-locks/` instead. Never stop to ask for delete permission for these lock files.
 - Do not commit scratch files (`.write-test` and the like) or the `فایل تقویم سی روزه` folder.
 
