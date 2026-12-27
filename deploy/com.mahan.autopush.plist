@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.mahan.autopush</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/Users/mahan/Documents/GitHub/mahan-Portofilo-resume/deploy/autopush.sh</string>
+	</array>
+	<key>WatchPaths</key>
+	<array>
+		<string>/Users/mahan/Documents/GitHub/mahan-Portofilo-resume/.git/refs/heads/main</string>
+		<string>/Users/mahan/Documents/GitHub/mahan-Portofilo-resume/.git/packed-refs</string>
+	</array>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/tmp/mahan-autopush.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/mahan-autopush.log</string>
+</dict>
+</plist>
