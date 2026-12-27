@@ -33,12 +33,18 @@ Every image in `assets/images/news/` must follow one style: the site theme and t
 
 After every change in this repo, commit and push without asking Mahan. He has given full permission for this; the site's cron `deploy/autopull.sh` pulls from GitHub, so a pushed commit is what goes live.
 
-- Stage and commit only the paths changed for the task (`git commit --only -m "..." -- <paths>`), so unrelated local edits and manual uploads (images Mahan uploads through the admin panel) never get swept in.
-- Author as `mahan rezaei` (use `-c user.name=... -c user.email=...` if the git config is missing).
+- Stage and commit only the paths changed for the task (`bash deploy/git-commit.sh -m "..." -- <paths>`, which runs `git commit --only`), so unrelated local edits and manual uploads (images Mahan uploads through the admin panel) never get swept in.
+- Author as `mahan rezaei` (the script passes `-c user.name=... -c user.email=...`; add the same if you ever call `git commit` directly).
 - Commit on top of other people's commits (e.g. GitHub web edits): pull/rebase first, never force-push.
 - Push to `origin main` (`git push origin main`). Never paste a GitHub token or the remote URL with credentials into a command; use the credentials already stored on the machine (helper/credential store, SSH key).
+- Sandbox push over SSH. Mahan created a sandbox-only deploy key `claude-sandbox-mahan` on GitHub (Settings → SSH and GPG keys, account `RmahanDev`). Its public part is:
+  `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKLZiMht24YyUbZ5Xdd2xX3SGGMnqQCDV36sQSUk+tal claude-sandbox-mahan`
+  - The private key lives only in the sandbox (`~/.ssh/id_ed25519`). Never write it, a token or a passphrase into the repo, a commit, a migration, a memory file or the chat.
+  - Use it by setting the remote to SSH for the push only: `git push git@github.com:RmahanDev/mahan-Portofilo-resume.git main` (the remote in `.git/config` stays HTTPS, so no credentials are stored). Check first with `ssh -T git@github.com`, which should answer "successfully authenticated".
+  - The sandbox home can be reset between sessions, so the key may be missing. If `ssh -T` says `Permission denied (publickey)`, say so plainly, leave the commit ready and ask Mahan to push from his Mac. Do not look for keys in other sessions' folders.
+  - Mahan wants Claude to push after every change with this key. If a safety check blocks the push, report it and leave the commit ready; do not work around the check.
 - If push fails from the sandbox (no credentials), say so plainly and leave the commit ready for Mahan to push.
-- Mahan has allowed deleting the stale `.git/HEAD.lock` left after a commit from the sandbox without asking; just remove it and carry on.
+- Mahan has allowed deleting the stale `.git/HEAD.lock` (and `index.lock` / `next-index-*.lock`) left after a commit from the sandbox without asking. Use `bash deploy/git-commit.sh` instead of plain `git commit`: it clears stale locks first with `rm -f`, and if the sandbox refuses the delete it renames them into `.git/stale-locks/` instead. Never stop to ask for delete permission for these lock files.
 - Do not commit scratch files (`.write-test` and the like) or the `فایل تقویم سی روزه` folder.
 
 ## Blog categories
