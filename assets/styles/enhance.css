@@ -477,6 +477,12 @@ body::before {
 @media only screen and (min-width: 992px) {
   .nav { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; }
   .nav__item { margin-left: 2.2rem; margin-left: clamp(1rem, 2.2vw, 2.75rem); }
+
+  /* The menu bar sits over the top of the page card, so the heading and intro of the services and
+     portfolio pages start below it (same gap as .blog-box and .tools-box); the long RTL titles
+     used to run underneath the menu on narrower desktops. */
+  .box-outer.services-box,
+  .box-outer.portfolio-box { padding-top: 5.25rem; }
 }
 
 /* Bottom bar on phones and tablets: bigger touch targets, notch-safe. */

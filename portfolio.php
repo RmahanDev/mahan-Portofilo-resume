@@ -5,7 +5,7 @@ $prefix = '';
 $active = 'portfolio';
 $title = setting('seo_portfolio_title');
 $description = setting('seo_portfolio_description');
-$boxOuterClass = 'pb-0';
+$boxOuterClass = 'pb-0 portfolio-box';
 
 $categories = rows('SELECT * FROM categories ORDER BY sort, id');
 $projects = rows('SELECT * FROM projects WHERE is_published = 1 ORDER BY sort, id');

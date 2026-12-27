@@ -9,7 +9,7 @@ if (!services_enabled()) {
 
 $prefix = '';
 $active = 'services';
-$boxOuterClass = 'pb-0';
+$boxOuterClass = 'pb-0 services-box';
 $path = 'services';
 
 $services = services_with_items();
