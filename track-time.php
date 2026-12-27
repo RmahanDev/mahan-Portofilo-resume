@@ -14,7 +14,7 @@ $visit = analytics_timer_visit($token);
 $open = max(0, min(ANALYTICS_TIMER_BEAT_MAX, (int) ($_POST['open'] ?? 0)));
 $active = max(0, min($open, (int) ($_POST['active'] ?? 0)));
 
-if ($visit > 0 && $open > 0) {
+if ($visit > 0 && $open > 0) { 
     try {
         // Both counters stop at the same cap, so active can never grow past open.
         q(
