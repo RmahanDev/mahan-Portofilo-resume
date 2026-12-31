@@ -246,17 +246,26 @@ function blog_category_by_slug(string $slug): ?array
     return row('SELECT * FROM post_categories WHERE slug = ?', [$slug]);
 }
 
-/** Categories that have at least one published post, with their count and newest post date (chips, sitemap). */
+/**
+ * Categories that have at least one published post, with their count and newest post date (chips, sitemap).
+ * Uses correlated subqueries instead of GROUP BY over TEXT columns. A failing query must not take the blog
+ * pages down: it returns no categories and writes the database message to the PHP error log.
+ */
 function blog_categories_in_use(): array
 {
-    return rows(
-        'SELECT c.id, c.name, c.slug, c.description, c.meta_title, c.meta_desc, c.sort,
-                COUNT(p.id) AS total, MAX(p.updated_at) AS lastmod
-         FROM post_categories c
-         JOIN posts p ON p.category_id = c.id AND p.is_published = 1
-         GROUP BY c.id, c.name, c.slug, c.description, c.meta_title, c.meta_desc, c.sort
-         ORDER BY c.sort, c.id'
-    );
+    try {
+        return rows(
+            'SELECT c.*,
+                    (SELECT COUNT(*) FROM posts p WHERE p.category_id = c.id AND p.is_published = 1) AS total,
+                    (SELECT MAX(p.updated_at) FROM posts p WHERE p.category_id = c.id AND p.is_published = 1) AS lastmod
+             FROM post_categories c
+             WHERE EXISTS (SELECT 1 FROM posts p WHERE p.category_id = c.id AND p.is_published = 1)
+             ORDER BY c.sort, c.id'
+        );
+    } catch (Throwable $e) {
+        error_log('blog_categories_in_use: ' . $e->getMessage());
+        return [];
+    }
 }
 
 /** Published posts (newest first), optionally of one category and with a LIMIT / OFFSET. */
