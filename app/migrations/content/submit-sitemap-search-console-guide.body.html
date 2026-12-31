@@ -1,0 +1,93 @@
+<div class="caption-post">
+<div class="callout">
+<strong class="callout__title">جواب کوتاه</strong>
+<p>نقشهٔ سایت (sitemap) فایلی است که فهرست آدرس‌های مهم سایت را به گوگل می‌دهد. برای ثبت آن، اول آدرس فایل را در مرورگر باز کنید و مطمئن شوید XML درست است و خطای ۴۰۴ نمی‌دهد. بعد در Search Console، گزارش Sitemaps را باز کنید، آدرس کامل نقشه را در کادر «Add a new sitemap» وارد کنید و Submit بزنید. اگر وضعیت Success نشد، روی ردیف کلیک کنید و خطای دقیق را بخوانید.</p>
+</div>
+
+<h2 class="title title--h2">نقشهٔ سایت چیست و کی لازم است؟</h2>
+<p>نقشهٔ سایت یک فایل XML است که به گوگل می‌گوید کدام صفحه‌های سایت را باید بشناسد. گوگل می‌گوید اگر سایت کوچک باشد (حدود ۵۰۰ صفحه یا کمتر) و بتوان با لینک‌های داخلی به همهٔ صفحه‌ها رسید، شاید نقشه لازم نباشد. اما برای سایت‌های بزرگ‌تر، صفحه‌های تازه‌ای که هنوز لینک داخلی ندارند، یا آرشیو مقاله‌ها، نقشه کمک می‌کند گوگل آدرس‌ها را سریع‌تر پیدا کند.</p>
+<p>نکتهٔ مهم این است که ثبت نقشه تضمین ایندکس یا رتبه نیست. نقشه فقط <strong>کشف</strong> را آسان می‌کند و ایندکس شدن به کیفیت صفحه و تنظیمات آن بستگی دارد. اگر بعد از ثبت می‌خواهید بفهمید چرا صفحه‌ای دیده نمی‌شود، راهنمای <a href="../Blogs/search-console-indexing-status-guide">وضعیت‌های ایندکس در Search Console</a> را بخوانید.</p>
+
+<h2 class="title title--h2">قبل از ثبت، نقشه را آزمایش کنید</h2>
+<p>بیشتر خطاهای ثبت نقشه را می‌شود قبل از رفتن به Search Console پیدا کرد. این چهار بررسی را انجام دهید:</p>
+<ol class="steps">
+<li><strong>آدرس باز شود.</strong> آدرس sitemap.xml را در مرورگر و بدون ورود به حساب باز کنید. باید XML ببینید، نه صفحهٔ ۴۰۴ یا صفحهٔ ورود.</li>
+<li><strong>آدرس‌ها کامل باشند.</strong> همهٔ آدرس‌های داخل نقشه باید مطلق باشند و همان پروتکل و دامنه‌ای را داشته باشند که نقشه روی آن قرار دارد، مثلاً https://mahandev.ir/...</li>
+<li><strong>فقط صفحهٔ نهایی.</strong> آدرس‌های ریدایرکت‌شده، صفحه‌های noindex و صفحه‌هایی که robots.txt جلوی‌شان را گرفته نباید داخل نقشه باشند.</li>
+<li><strong>حجم درست باشد.</strong> هر فایل نقشه حداکثر ۵۰٬۰۰۰ آدرس و حداکثر ۵۰ مگابایت بدون فشرده‌سازی داشته باشد. اگر بیشتر بود، نقشه را به چند فایل تقسیم کنید و یک فایل فهرست نقشه‌ها (sitemap index) بسازید.</li>
+</ol>
+<p>برای تست آخر، آدرس نقشه را در ابزار URL Inspection همان Search Console وارد کنید و Live test بزنید. اگر Page fetch روی Successful باشد، گوگل می‌تواند فایل را بخواند.</p>
+<figure class="post-figure">
+<img src="assets/images/news/submit-sitemap-search-console-guide-fig1.jpg" alt="کارت تیره‌ای با فهرستی از آدرس‌ها: سه ردیف طلایی، یک ردیف خاکستری و ردیف آخر کورال که با یک خط‌چین کورال به کارت تأییدی با علامت تیک می‌رسد" width="1200" height="700" loading="lazy" decoding="async" />
+<figcaption>هر آدرس داخل نقشه باید کامل، فعال و بدون ریدایرکت باشد. اگر آدرسی جابه‌جا شده (ردیف کورال)، آدرس نهایی را جای آن بگذارید.</figcaption>
+</figure>
+
+<h2 class="title title--h2">نمونهٔ یک نقشهٔ ساده و خط robots.txt</h2>
+<p>در سایت‌هایی که با PHP یا وردپرس ساخته شده‌اند، نقشه معمولاً خودکار ساخته می‌شود و لازم نیست دستی بنویسیدش. اما شکل آن را بدانید تا بفهمید خطا از کجاست. این یک نمونهٔ کوچک است:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">&lt;?</span><span style="color:#ffdb6e;">xml</span> <span style="color:#ffdb6e;">version</span><span style="color:#a7a7ad;">=</span><span style="color:#f2e3c6;">"1.0"</span> <span style="color:#ffdb6e;">encoding</span><span style="color:#a7a7ad;">=</span><span style="color:#f2e3c6;">"UTF-8"</span><span style="color:#a7a7ad;">?&gt;</span>
+<span style="color:#a7a7ad;">&lt;</span><span style="color:#ffdb6e;">urlset</span> <span style="color:#ffdb6e;">xmlns</span><span style="color:#a7a7ad;">=</span><span style="color:#f2e3c6;">"http://www.sitemaps.org/schemas/sitemap/0.9"</span><span style="color:#a7a7ad;">&gt;</span>
+  <span style="color:#a7a7ad;">&lt;</span><span style="color:#ffdb6e;">url</span><span style="color:#a7a7ad;">&gt;</span>
+    <span style="color:#a7a7ad;">&lt;</span><span style="color:#ffdb6e;">loc</span><span style="color:#a7a7ad;">&gt;</span><span style="color:#f2e3c6;">https://mahandev.ir/Blogs/submit-sitemap-search-console-guide</span><span style="color:#a7a7ad;">&lt;/</span><span style="color:#ffdb6e;">loc</span><span style="color:#a7a7ad;">&gt;</span>
+    <span style="color:#a7a7ad;">&lt;</span><span style="color:#ffdb6e;">lastmod</span><span style="color:#a7a7ad;">&gt;</span><span style="color:#ff8064;">2026-12-31T06:00:00+03:30</span><span style="color:#a7a7ad;">&lt;/</span><span style="color:#ffdb6e;">lastmod</span><span style="color:#a7a7ad;">&gt;</span>
+  <span style="color:#a7a7ad;">&lt;/</span><span style="color:#ffdb6e;">url</span><span style="color:#a7a7ad;">&gt;</span>
+<span style="color:#a7a7ad;">&lt;/</span><span style="color:#ffdb6e;">urlset</span><span style="color:#a7a7ad;">&gt;</span></code></pre>
+<p>دو نکتهٔ کوچک: اگر آدرسی علامت &amp; داشته باشد، در XML باید به «&amp;amp;» تبدیل شود، وگرنه گوگل فایل را درست نمی‌خواند. و تاریخ lastmod باید در قالب W3C باشد، مثل همان نمونهٔ بالا که منطقهٔ زمانی هم دارد.</p>
+<p>آدرس نقشه را می‌توانید در فایل robots.txt هم بیاورید تا گوگل آن را پیدا کند. اگر دسترسی مالک را در Search Console ندارید، همین راه جایگزین ثبت در گزارش است:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">Sitemap</span><span style="color:#a7a7ad;">:</span> <span style="color:#f2e3c6;">https://mahandev.ir/sitemap.xml</span></code></pre>
+
+<h2 class="title title--h2">ثبت نقشه در Search Console، قدم به قدم</h2>
+<ol class="steps">
+<li><strong>مالک property باشید.</strong> برای ثبت از گزارش Sitemaps باید در Search Console مالک property باشید. نسخهٔ https، نسخهٔ www و نسخهٔ بدون www هر کدام property جدا هستند؛ اگر همه را اضافه نکرده‌اید، اول این کار را انجام دهید تا نقشه در نسخهٔ اشتباه ثبت نشود.</li>
+<li><strong>گزارش Sitemaps را باز کنید.</strong> در منوی سمت چپ Search Console، گزارش Sitemaps را پیدا کنید.</li>
+<li><strong>آدرس کامل را وارد کنید.</strong> آدرسی را که تست کرده‌اید کپی کنید، در کادر «Add a new sitemap» بچسبانید و Submit بزنید.</li>
+<li><strong>نتیجه را بخوانید.</strong> گوگل نقشه را بلافاصله تلاش می‌کند بخواند. خزیدن آدرس‌های داخل نقشه ممکن است زمان ببرد و لزوماً همهٔ آن‌ها فوراً بررسی نمی‌شوند.</li>
+</ol>
+<p>در جدول گزارش چند ستون مهم است. <strong>Submitted</strong> تاریخ آخرین ثبت شماست. <strong>Last read</strong> آخرین بار خواندن نقشه توسط گوگل است. <strong>Status</strong> وضعیت آخرین تلاش است و سه مقدار دارد: Success یعنی بدون خطا خوانده شده، Has errors یعنی خوانده شده ولی خطا دارد، و Couldn't fetch یعنی اصلاً دریافت نشده است. <strong>Discovered pages</strong> تعداد آدرس‌هایی است که از نقشه خوانده شده؛ این عدد یعنی گوگل آن‌ها را دیده، نه اینکه حتماً ایندکس شده‌اند.</p>
+<figure class="post-figure">
+<img src="assets/images/news/submit-sitemap-search-console-guide-fig2.jpg" alt="سه ردیف وضعیت در یک پنل تیره: ردیف اول تیک طلایی برای موفقیت، ردیف دوم مثلث کورال برای خطا و ردیف سوم علامت ضربدر کورال برای ناموفق بودن" width="1200" height="700" loading="lazy" decoding="async" />
+<figcaption>گزارش Sitemaps سه وضعیت اصلی دارد. از همین وضعیت شروع کنید و روی ردیف کلیک کنید تا خطای دقیق را ببینید.</figcaption>
+</figure>
+
+<h2 class="title title--h2">خطاهای رایج و رفع آن‌ها</h2>
+<p>وقتی وضعیت Success نیست، روی ردیف نقشه کلیک کنید. صفحهٔ جزئیات نام خطا را نشان می‌دهد و با باز کردن آن توضیح دقیق‌تر را می‌بینید. این جدول رایج‌ترین خطاها و کار اول هر کدام را خلاصه می‌کند:</p>
+<table class="compare-table">
+<thead>
+<tr><th>خطا</th><th>معنی</th><th>کار شما</th></tr>
+</thead>
+<tbody>
+<tr><td>Couldn't fetch با خطای 404</td><td>آدرس نقشه اشتباه است یا فایل روی سرور نیست.</td><td>آدرس را در مرورگر باز کنید، مسیر را درست کنید و دوباره ثبت کنید.</td></tr>
+<tr><td>Couldn't fetch و مسدود شدن با robots.txt</td><td>یک قاعدهٔ robots.txt جلوی خواندن نقشه را گرفته است.</td><td>قاعدهٔ مربوط به فایل نقشه را حذف یا اصلاح کنید.</td></tr>
+<tr><td>URLs not followed</td><td>آدرس‌های داخل نقشه ریدایرکت دارند یا زنجیرهٔ ریدایرکت طولانی است.</td><td>آدرس نهایی را در نقشه بگذارید، نه آدرس قدیمی را.</td></tr>
+<tr><td>URL not allowed</td><td>آدرس‌ها دامنه، www یا پروتکلی جز دامنه و پروتکل نقشه دارند.</td><td>همهٔ آدرس‌ها را با یک دامنه و یک پروتکل بسازید.</td></tr>
+<tr><td>Parsing error</td><td>XML خوانده نشد؛ معمولاً یک کاراکتر خاص مثل &amp; بدون escape.</td><td>کاراکتر را escape کنید و فایل را با یک اعتبارسنج XML بررسی کنید.</td></tr>
+<tr><td>Invalid date</td><td>تاریخ lastmod در قالب W3C نیست.</td><td>تاریخ را مثل نمونهٔ بالا بنویسید.</td></tr>
+<tr><td>Too many URLs یا حجم بیش از حد</td><td>بیش از ۵۰٬۰۰۰ آدرس یا بیشتر از ۵۰ مگابایت.</td><td>نقشه را تقسیم کنید و یک فهرست نقشه‌ها بسازید.</td></tr>
+<tr><td>Unsupported format</td><td>هدر یا namespace اشتباه است، یا کوتیشن‌های هوشمند داخل XML آمده است.</td><td>ساختار را با نمونه مقایسه کنید و کوتیشن‌ها را صاف کنید.</td></tr>
+</tbody>
+</table>
+
+<h2 class="title title--h2">نقشهٔ قدیمی یا ریدایرکت‌شده را چه کنیم؟</h2>
+<p>اگر آدرس نقشه را عوض کرده‌اید یا نقشهٔ قدیمی حالا ریدایرکت می‌شود، اول نقشهٔ جدید را ثبت کنید. بعد در Search Console روی ردیف نقشهٔ قدیمی کلیک کنید، دکمهٔ more options را بزنید و Remove sitemap را انتخاب کنید. دقت کنید که این کار فقط نقشه را از گزارش حذف می‌کند؛ گوگل آدرس‌هایی را که قبلاً خوانده فراموش نمی‌کند. اگر می‌خواهید گوگل دیگر به آن آدرس‌ها سر نزند، باید از قاعدهٔ robots.txt، حذف فایل یا هدر noindex استفاده کنید.</p>
+
+<h2 class="title title--h2">بعد از ثبت، چه چیزی را پیگیری کنیم؟</h2>
+<p>گوگل نقشهٔ موفق را به‌طور دوره‌ای دوباره می‌خواند؛ لازم نیست هر روز آن را ثبت کنید. بعد از یک تغییر بزرگ، مثلاً اضافه شدن بخش تازه یا تغییر آدرس‌ها، یا بعد از رفع یک خطای دریافت، دوباره ثبتش کنید. اگر دریافت ناموفق بود، گوگل چند روز تلاش می‌کند و بعد دست می‌کشد؛ پس بعد از رفع مشکل، نقشه را دوباره ثبت کنید.</p>
+<p>برای دیدن اینکه کدام صفحه‌های نقشه ایندکس شده‌اند، گزارش Page indexing را باز کنید و آن را بر اساس نقشه فیلتر کنید. اگر تعداد ایندکس‌ها بالا نمی‌رود، کیفیت و لینک‌دهی همان صفحه‌ها را بررسی کنید؛ مثلاً با <a href="../Blogs/measure-december-2026-core-update-search-console">راهنمای سنجش تغییرات در Search Console</a> نتیجه را بخوانید.</p>
+
+<h2 class="title title--h2">پرسش‌های متداول</h2>
+<h3 class="title title--h3">آیا ثبت نقشه باعث می‌شود صفحه سریع‌تر در گوگل بیاید؟</h3>
+<p>ممکن است به کشف زودتر صفحه کمک کند، اما تضمین نمی‌کند که ایندکس یا رتبه بگیرد. محتوای خوب و لینک داخلی به آن صفحه هم لازم است.</p>
+<h3 class="title title--h3">آیا همهٔ صفحه‌های سایت باید داخل نقشه باشند؟</h3>
+<p>نه. فقط صفحه‌هایی را بگذارید که می‌خواهید در جست‌وجو دیده شوند. صفحه‌های مدیریتی، صفحه‌های noindex، آدرس‌های ریدایرکت و صفحه‌های تکراری را بیرون بگذارید.</p>
+<h3 class="title title--h3">چرا «Discovered pages» از تعداد ایندکس‌ها بیشتر است؟</h3>
+<p>این عدد تعداد آدرس‌هایی است که گوگل از نقشه خوانده، نه تعداد ایندکس‌ها. بعضی صفحه‌ها به دلیل تکراری یا کم‌ارزش بودن ایندکس نمی‌شوند. دلیل هر گروه را در گزارش Page indexing بخوانید.</p>
+<h3 class="title title--h3">آیا لازم است آدرس نقشه را هم در robots.txt و هم در Search Console بیاورم؟</h3>
+<p>برای کشف، هر دو کار درست است و مانعی ندارد. اما گزارش Sitemaps فقط نقشه‌هایی را نشان می‌دهد که خودتان با همان گزارش یا API ثبت کرده‌اید؛ اگر می‌خواهید وضعیت نقشه را ببینید، ثبت دستی در Search Console لازم است.</p>
+
+<p>اگر نقشه ساخته‌اید و در Search Console به وضعیت Success نرسیدید، آدرس نقشه و نام خطای دقیقی را که در صفحهٔ جزئیات می‌بینید، از <a href="../contact">راه‌های تماس</a> در سایت برای من بفرستید تا با هم بررسی کنیم.</p>
+
+<h2 class="title title--h2">منابع</h2>
+<ul>
+<li><a href="https://support.google.com/webmasters/answer/7451001?hl=en" target="_blank" rel="noopener">راهنمای رسمی گزارش Sitemaps در Search Console</a></li>
+<li><a href="https://support.google.com/webmasters/answer/183668?hl=en" target="_blank" rel="noopener">راهنمای ساخت و ثبت نقشهٔ سایت (Build and submit a sitemap)</a></li>
+</ul>
+</div>
