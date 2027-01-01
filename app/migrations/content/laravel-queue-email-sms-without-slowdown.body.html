@@ -1,0 +1,397 @@
+<div class="caption-post">
+<div class="callout">
+<strong class="callout__title">جواب کوتاه</strong>
+<p>صف لاراول (Queue) جایی است که کارهای کند، مثل ارسال ایمیل و پیامک، به‌جای اجرا در همان درخواست کاربر، به‌شکل یک «Job» ذخیره می‌شوند و فرایندی جدا به نام worker آن‌ها را در پس‌زمینه انجام می‌دهد. کاربر فوراً پاسخ می‌گیرد و صفحه منتظر سرور ایمیل یا سرویس پیامک نمی‌ماند. کار سه تکه است: یک کلاس Job بسازید، آن را با dispatch در صف بگذارید و با php artisan queue:work یک worker را روشن نگه دارید. مبنای این مقاله لاراول ۱۳ است.</p>
+</div>
+
+<h2 class="title title--h2">چرا ارسال همزمان ایمیل و پیامک سایت را کند می‌کند؟</h2>
+<p>وقتی کاربر فرم ثبت‌نام را می‌فرستد و کد شما در همان درخواست ایمیل یا پیامک می‌فرستد، مرورگر باید منتظر بماند تا سرور ایمیل یا سرویس پیامک جواب بدهد. خود کار سنگین نیست، اما به یک سرویس بیرونی وابسته است و زمان پاسخ آن دست شما نیست.</p>
+<p>یک مثال فرضی: اگر سرویس ایمیل برای هر ارسال دو ثانیه طول بکشد، کاربر دو ثانیه بیشتر پشت صفحهٔ ثبت‌نام می‌ماند. این عدد فقط برای فهم مسئله است و اندازه‌گیری واقعی نیست. دو مشکل دیگر هم هست:</p>
+<ul>
+<li>اگر سرویس ایمیل یا پیامک موقتاً در دسترس نباشد، ممکن است درخواست ثبت‌نام با خطا تمام شود، حتی وقتی کاربر در پایگاه داده ساخته شده است.</li>
+<li>تا جواب سرویس بیرونی نیاید، یک پردازش PHP روی سرور شما درگیر همان درخواست می‌ماند.</li>
+</ul>
+<p>اگر کندی سایت شما از جای دیگری می‌آید یا سایت شما وردپرسی است، اول علت را پیدا کنید؛ <a href="../Blogs/why-wordpress-site-slow-troubleshooting">عیب‌یابی گام‌به‌گام کندی سایت وردپرسی</a> کمک می‌کند. این مقاله فقط دربارهٔ کارهای پس‌زمینه در لاراول است.</p>
+
+<h2 class="title title--h2">صف (Queue) چیست و از چه تکه‌هایی ساخته می‌شود؟</h2>
+<p>اگر می‌پرسید Laravel Queue چیست، ساده‌ترین جواب این است: صف یک فهرست انتظار برای کارها است. سه تکهٔ اصلی دارد:</p>
+<ul>
+<li><strong>Job:</strong> یک کلاس PHP که می‌گوید چه کاری باید انجام شود، مثلاً ارسال یک ایمیل.</li>
+<li><strong>صف:</strong> جایی که Jobها تا رسیدن نوبت‌شان می‌مانند. در لاراول ۱۳ درایور پیش‌فرض database است و Jobها در جدولی به نام jobs ذخیره می‌شوند. درایورهای دیگری مثل Redis هم پشتیبانی می‌شوند.</li>
+<li><strong>Worker:</strong> فرایندی که Job را از صف برمی‌دارد و اجرا می‌کند. با دستور php artisan queue:work روشن می‌شود.</li>
+</ul>
+<p>طبق مستندات رسمی، لاراول ۱۳ در ۲۶ اسفند ۱۴۰۴ (۱۷ مارس ۲۰۲۶) منتشر شد و به PHP نسخهٔ ۸٫۳ یا بالاتر نیاز دارد. همان مستندات می‌گوید اصلاح باگ تا سه‌ماههٔ سوم ۲۰۲۷ و اصلاح امنیتی تا ۱۷ مارس ۲۰۲۸ ادامه دارد. اگر هنوز با ساختار یک پروژهٔ لاراول آشنا نیستید، اول مقالهٔ <a href="../Blogs/laravel-website-design">طراحی سایت با لاراول؛ مزیت‌ها، مراحل و نکته‌های امنیتی</a> را ببینید.</p>
+
+<figure class="post-figure">
+<img src="assets/images/news/laravel-queue-email-sms-without-slowdown-fig1.jpg" alt="نمودار جریان: کارت درخواست کاربر با خط طلایی به لولهٔ صف می‌رسد؛ از صف یک مسیر طلایی به کارت کارگر موفق و یک مسیر خط‌چین کورال با علامت ضربدر به کارت کار ناموفق می‌رود و یک خط‌چین خاکستری آن را دوباره به صف برمی‌گرداند" width="1200" height="700" loading="lazy" decoding="async" />
+<figcaption>درخواست کاربر فقط کار را در صف می‌گذارد و جواب می‌دهد؛ worker آن را جدا اجرا می‌کند. کار ناموفق (مسیر کورال) ثبت می‌شود و می‌تواند دوباره به صف برگردد.</figcaption>
+</figure>
+
+<p>یک نکته دربارهٔ کدها: نمونه‌های این مقاله را از مستندات رسمی لاراول ۱۳ و کد منبع همان نسخه گرفته و با آن‌ها مقایسه کرده‌ام، اما روی یک پروژهٔ لاراول ۱۳ اجرا نکرده‌ام. قبل از استفاده در سایت واقعی، اول روی نسخهٔ آزمایشی امتحان‌شان کنید.</p>
+
+<h2 class="title title--h2">ساخت یک Job ساده با نمونه کد</h2>
+<p>هدف این بخش ساده است: ارسال ایمیل در لاراول بعد از ثبت‌نام، بدون معطل کردن کاربر.</p>
+
+<h3 class="title title--h3">آماده‌سازی جدول‌ها</h3>
+<p>در پروژهٔ تازهٔ لاراول ۱۳، فایل .env.example مقدار QUEUE_CONNECTION=database دارد و config/queue.php هم اگر این متغیر تنظیم نشده باشد، همین مقدار را پیش‌فرض می‌گیرد. مستندات می‌گوید جدول jobs معمولاً در migration پیش‌فرض پروژه هست. اگر پروژهٔ قدیمی‌تری دارید و این جدول را ندارید، این سه دستور جدول صف و جدول کارهای ناموفق را می‌سازند:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">make:queue-table</span>
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">make:queue-failed-table</span>
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">migrate</span>
+</code></pre>
+<p>اگر QUEUE_CONNECTION روی sync باشد، کار همان لحظه و در همان درخواست اجرا می‌شود و تفاوتی حس نمی‌کنید. برای دیدن اثر صف، مقدار را database یا redis بگذارید.</p>
+
+<h3 class="title title--h3">ساخت کلاس Job</h3>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">make:job</span> SendWelcomeEmail
+</code></pre>
+<p>طبق مستندات، کلاسی که این دستور می‌سازد رابط ShouldQueue را دارد؛ یعنی لاراول آن را در صف می‌گذارد و مستقیم اجرا نمی‌کند. کلاس را این‌طور تکمیل کنید:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">&lt;?</span><span style="color:#ffdb6e;">php</span>
+
+<span style="color:#ffdb6e;">namespace</span> App\Jobs<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">use</span> App\Models\User<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Contracts\Queue\ShouldQueue<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Foundation\Queue\Queueable<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Support\Facades\Mail<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">class</span> SendWelcomeEmail <span style="color:#ffdb6e;">implements</span> ShouldQueue
+<span style="color:#a7a7ad;">{</span>
+    <span style="color:#ffdb6e;">use</span> Queueable<span style="color:#a7a7ad;">;</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">__construct</span><span style="color:#a7a7ad;">(</span>
+        <span style="color:#ffdb6e;">public</span> User $user<span style="color:#a7a7ad;">,</span>
+    <span style="color:#a7a7ad;">)</span> <span style="color:#a7a7ad;">{}</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">handle</span><span style="color:#a7a7ad;">():</span> <span style="color:#ffdb6e;">void</span>
+    <span style="color:#a7a7ad;">{</span>
+        $email <span style="color:#a7a7ad;">=</span> $this<span style="color:#a7a7ad;">-&gt;</span>user<span style="color:#a7a7ad;">-&gt;</span>email<span style="color:#a7a7ad;">;</span>
+
+        Mail<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">raw</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'ثبت‌نام شما با موفقیت انجام شد.'</span><span style="color:#a7a7ad;">,</span> <span style="color:#ffdb6e;">function</span> <span style="color:#a7a7ad;">(</span>$message<span style="color:#a7a7ad;">)</span> <span style="color:#ffdb6e;">use</span> <span style="color:#a7a7ad;">(</span>$email<span style="color:#a7a7ad;">)</span> <span style="color:#a7a7ad;">{</span>
+            $message<span style="color:#a7a7ad;">-&gt;</span><span style="color:#ffdb6e;">to</span><span style="color:#a7a7ad;">(</span>$email<span style="color:#a7a7ad;">)-&gt;</span><span style="color:#ffdb6e;">subject</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'خوش آمدید'</span><span style="color:#a7a7ad;">);</span>
+        <span style="color:#a7a7ad;">});</span>
+    <span style="color:#a7a7ad;">}</span>
+<span style="color:#a7a7ad;">}</span>
+</code></pre>
+<ul>
+<li><strong>ShouldQueue و Queueable:</strong> اولی به لاراول می‌گوید این کلاس باید در صف برود و دومی ابزارهای کار با صف را به آن اضافه می‌کند.</li>
+<li><strong>مدل User در سازنده:</strong> طبق مستندات، فقط شناسهٔ مدل در صف ذخیره می‌شود و هنگام اجرا مدل دوباره از پایگاه داده خوانده می‌شود. پس Job سبک می‌ماند و با داده‌های تازه کار می‌کند.</li>
+<li><strong>handle:</strong> کار اصلی اینجا انجام می‌شود. برای کوتاه ماندن مثال از Mail::raw استفاده کرده‌ام؛ در پروژهٔ واقعی معمولاً یک Mailable می‌سازید.</li>
+</ul>
+
+<h3 class="title title--h3">فرستادن Job به صف</h3>
+<p>در کنترلر، به‌جای ارسال مستقیم ایمیل، Job را dispatch کنید:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">&lt;?</span><span style="color:#ffdb6e;">php</span>
+
+<span style="color:#ffdb6e;">namespace</span> App\Http\Controllers<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">use</span> App\Jobs\SendWelcomeEmail<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> App\Models\User<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Http\RedirectResponse<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Http\Request<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Support\Facades\Hash<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">class</span> RegisterController <span style="color:#ffdb6e;">extends</span> Controller
+<span style="color:#a7a7ad;">{</span>
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">store</span><span style="color:#a7a7ad;">(</span>Request $request<span style="color:#a7a7ad;">):</span> RedirectResponse
+    <span style="color:#a7a7ad;">{</span>
+        $data <span style="color:#a7a7ad;">=</span> $request<span style="color:#a7a7ad;">-&gt;</span><span style="color:#ffdb6e;">validate</span><span style="color:#a7a7ad;">([</span>
+            <span style="color:#f2e3c6;">'name'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#a7a7ad;">[</span><span style="color:#f2e3c6;">'required'</span><span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'string'</span><span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'max:255'</span><span style="color:#a7a7ad;">],</span>
+            <span style="color:#f2e3c6;">'email'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#a7a7ad;">[</span><span style="color:#f2e3c6;">'required'</span><span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'email'</span><span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'unique:users'</span><span style="color:#a7a7ad;">],</span>
+            <span style="color:#f2e3c6;">'password'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#a7a7ad;">[</span><span style="color:#f2e3c6;">'required'</span><span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'min:8'</span><span style="color:#a7a7ad;">],</span>
+        <span style="color:#a7a7ad;">]);</span>
+
+        $user <span style="color:#a7a7ad;">=</span> User<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">create</span><span style="color:#a7a7ad;">([</span>
+            <span style="color:#f2e3c6;">'name'</span> <span style="color:#a7a7ad;">=&gt;</span> $data<span style="color:#a7a7ad;">[</span><span style="color:#f2e3c6;">'name'</span><span style="color:#a7a7ad;">],</span>
+            <span style="color:#f2e3c6;">'email'</span> <span style="color:#a7a7ad;">=&gt;</span> $data<span style="color:#a7a7ad;">[</span><span style="color:#f2e3c6;">'email'</span><span style="color:#a7a7ad;">],</span>
+            <span style="color:#f2e3c6;">'password'</span> <span style="color:#a7a7ad;">=&gt;</span> Hash<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">make</span><span style="color:#a7a7ad;">(</span>$data<span style="color:#a7a7ad;">[</span><span style="color:#f2e3c6;">'password'</span><span style="color:#a7a7ad;">]),</span>
+        <span style="color:#a7a7ad;">]);</span>
+
+        SendWelcomeEmail<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">dispatch</span><span style="color:#a7a7ad;">(</span>$user<span style="color:#a7a7ad;">)-&gt;</span><span style="color:#ffdb6e;">afterCommit</span><span style="color:#a7a7ad;">();</span>
+
+        <span style="color:#ffdb6e;">return</span> <span style="color:#ffdb6e;">redirect</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'/welcome'</span><span style="color:#a7a7ad;">);</span>
+    <span style="color:#a7a7ad;">}</span>
+<span style="color:#a7a7ad;">}</span>
+</code></pre>
+<p>dispatch فقط یک ردیف در جدول jobs می‌نویسد و برمی‌گردد؛ کاربر بلافاصله به صفحهٔ بعد می‌رود. متد afterCommit یعنی اگر dispatch داخل یک تراکنش پایگاه داده باشد، Job بعد از ثبت نهایی تراکنش در صف می‌رود. بدون آن ممکن است worker سراغ کاربری برود که هنوز ذخیره نشده است. در این کنترلر تراکنش صریحی نیست و بی‌ضرر است، اما عادت خوبی است.</p>
+<p>اگر فقط می‌خواهید یک Mailable را در صف بگذارید، لازم نیست Job جدا بنویسید: مستندات Mail::to(...)->queue(...) را برای این کار معرفی می‌کند و برای ارسال با تأخیر، متد later را دارد.</p>
+
+<h3 class="title title--h3">صف‌های جدا برای کارهای مختلف</h3>
+<p>می‌شود ایمیل‌ها را در صفی به نام emails و پیامک‌ها را در صفی دیگر گذاشت تا یکی جلوی دیگری را نگیرد. لاراول ۱۳ برای این کار متد Queue::route را اضافه کرده است. آن را معمولاً در متد boot یک service provider صدا می‌زنند. مستندات می‌گوید هر Job خودش هم می‌تواند این مسیر را بازنویسی کند:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">// داخل متد boot یکی از service providerها</span>
+<span style="color:#ffdb6e;">use</span> App\Jobs\SendWelcomeEmail<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Support\Facades\Queue<span style="color:#a7a7ad;">;</span>
+
+Queue<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">route</span><span style="color:#a7a7ad;">(</span>SendWelcomeEmail<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">class</span><span style="color:#a7a7ad;">,</span> queue<span style="color:#a7a7ad;">:</span> <span style="color:#f2e3c6;">'emails'</span><span style="color:#a7a7ad;">);</span>
+</code></pre>
+<p>این تنظیم فقط برای لاراول ۱۳ به بعد است. در نسخه‌های قدیمی‌تر، صف را هنگام dispatch با onQueue('emails') مشخص می‌کردند.</p>
+
+<h2 class="title title--h2">اجرای worker با php artisan queue:work</h2>
+<p>Job در جدول می‌نشیند، اما تا worker روشن نباشد اجرا نمی‌شود. «صف کار نمی‌کند» اغلب یعنی worker روشن نیست. برای روشن کردن:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:work</span>
+</code></pre>
+<p>این فرایند تا وقتی که خودتان متوقفش نکنید یا ترمینال را نبندید ادامه می‌دهد. با فلگ -v شناسهٔ Job، نام اتصال و نام صف هم در خروجی چاپ می‌شود. حالا یک ثبت‌نام آزمایشی انجام دهید: صفحه باید فوراً جواب بدهد و چند لحظه بعد، در خروجی worker اجرای Job را ببینید.</p>
+
+<figure class="post-figure">
+<img src="assets/images/news/laravel-queue-email-sms-without-slowdown-fig2.jpg" alt="کارت ترمینال تیره با یک خط فرمان طلایی، چند خط خاکستری کم‌رنگ، سه خط با نقطهٔ طلایی و یک مکان‌نمای طلایی چشمک‌زن در خط آخر" width="1200" height="700" loading="lazy" decoding="async" />
+<figcaption>worker یک فرایند طولانی‌مدت است؛ تا وقتی در ترمینال (یا زیر Supervisor) روشن باشد، Jobها را یکی‌یکی برمی‌دارد و اجرا می‌کند.</figcaption>
+</figure>
+
+<h3 class="title title--h3">گزینه‌های مهم worker</h3>
+<div style="overflow-x:auto">
+<table class="compare-table">
+<thead>
+<tr><th>گزینه</th><th>کار آن</th><th>نکته</th></tr>
+</thead>
+<tbody>
+<tr><td>--queue=emails,default</td><td>فقط این صف‌ها را به همین ترتیب پردازش می‌کند.</td><td>صف اولِ فهرست اولویت دارد.</td></tr>
+<tr><td>--tries=3</td><td>حداکثر تعداد تلاش برای هر Job.</td><td>پیش‌فرض یک تلاش است؛ مقدار تعریف‌شده روی خود Job مقدم است.</td></tr>
+<tr><td>--backoff=10</td><td>ثانیه‌های انتظار قبل از تلاش بعدی.</td><td>بدون آن، Job فوراً دوباره به صف برمی‌گردد.</td></tr>
+<tr><td>--timeout=60</td><td>حداکثر زمان اجرای هر Job.</td><td>پیش‌فرض ۶۰ ثانیه است و به افزونهٔ PCNTL نیاز دارد.</td></tr>
+<tr><td>--max-time=3600</td><td>worker بعد از این تعداد ثانیه خارج می‌شود.</td><td>با Supervisor ترکیب کنید تا دوباره روشن شود و حافظهٔ انباشته آزاد شود.</td></tr>
+<tr><td>--max-jobs=1000</td><td>worker بعد از این تعداد Job خارج می‌شود.</td><td>کاربردش مثل max-time است.</td></tr>
+<tr><td>--memory=128</td><td>سقف حافظه به مگابایت؛ پس از رسیدن به آن worker خارج می‌شود.</td><td>پیش‌فرض ۱۲۸ مگابایت است.</td></tr>
+<tr><td>--stop-when-empty</td><td>بعد از خالی شدن صف خارج می‌شود.</td><td>برای اجرای دوره‌ای مفید است.</td></tr>
+<tr><td>--force</td><td>در حالت نگهداری (maintenance mode) هم Job اجرا می‌کند.</td><td>بدون آن، در این حالت هیچ Jobی اجرا نمی‌شود.</td></tr>
+</tbody>
+</table>
+</div>
+<p>چند نمونه از ترکیب این گزینه‌ها:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:work</span> <span style="color:#f2e3c6;">--queue=emails,default</span>
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:work</span> <span style="color:#f2e3c6;">--tries=3</span> <span style="color:#f2e3c6;">--timeout=60</span>
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:work</span> <span style="color:#f2e3c6;">-v</span>
+</code></pre>
+<p>اتصال‌های database و redis در config/queue.php یک گزینهٔ retry_after دارند. در فایل پیش‌فرض لاراول ۱۳ برای database برابر ۹۰ ثانیه است:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#f2e3c6;">'database'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#a7a7ad;">[</span>
+    <span style="color:#f2e3c6;">'driver'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#f2e3c6;">'database'</span><span style="color:#a7a7ad;">,</span>
+    <span style="color:#f2e3c6;">'connection'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ffdb6e;">env</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'DB_QUEUE_CONNECTION'</span><span style="color:#a7a7ad;">),</span>
+    <span style="color:#f2e3c6;">'table'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ffdb6e;">env</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'DB_QUEUE_TABLE'</span><span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'jobs'</span><span style="color:#a7a7ad;">),</span>
+    <span style="color:#f2e3c6;">'queue'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ffdb6e;">env</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'DB_QUEUE'</span><span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'default'</span><span style="color:#a7a7ad;">),</span>
+    <span style="color:#f2e3c6;">'retry_after'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#a7a7ad;">(</span><span style="color:#ffdb6e;">int</span><span style="color:#a7a7ad;">)</span> <span style="color:#ffdb6e;">env</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'DB_QUEUE_RETRY_AFTER'</span><span style="color:#a7a7ad;">,</span> <span style="color:#ff8064;">90</span><span style="color:#a7a7ad;">),</span>
+    <span style="color:#f2e3c6;">'after_commit'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ff8064;">false</span><span style="color:#a7a7ad;">,</span>
+<span style="color:#a7a7ad;">],</span>
+</code></pre>
+<p>مستندات هشدار می‌دهد که مقدار --timeout باید همیشه چند ثانیه کمتر از retry_after باشد؛ وگرنه ممکن است Job پیش از تمام شدن دوباره به صف برود و دو بار اجرا شود. مقدار پیش‌فرض ۶۰ ثانیه با ۹۰ ثانیه سازگار است؛ اگر یکی را عوض کردید، دیگری را هم بازبینی کنید.</p>
+
+<h3 class="title title--h3">نگه داشتن worker در سرور واقعی</h3>
+<p>اگر worker را در ترمینال اجرا کنید، با بسته شدن ترمینال می‌میرد. worker ممکن است به دلایل دیگری هم خارج شود، مثل رسیدن به timeout یا دستور queue:restart. مستندات لاراول برای این کار یک ابزار مدیریت فرایند مثل Supervisor را پیشنهاد می‌کند. این نمونهٔ مستندات است؛ مسیر پروژه و نام کاربر را با سرور خودتان عوض کنید:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">[program:laravel-worker]</span>
+<span style="color:#ffdb6e;">process_name</span><span style="color:#a7a7ad;">=</span><span style="color:#f2e3c6;">%(program_name)s_%(process_num)02d</span>
+<span style="color:#ffdb6e;">command</span><span style="color:#a7a7ad;">=</span><span style="color:#f2e3c6;">php /home/forge/app.com/artisan queue:work --sleep=3 --tries=3 --max-time=3600</span>
+<span style="color:#ffdb6e;">autostart</span><span style="color:#a7a7ad;">=</span><span style="color:#ff8064;">true</span>
+<span style="color:#ffdb6e;">autorestart</span><span style="color:#a7a7ad;">=</span><span style="color:#ff8064;">true</span>
+<span style="color:#ffdb6e;">stopasgroup</span><span style="color:#a7a7ad;">=</span><span style="color:#ff8064;">true</span>
+<span style="color:#ffdb6e;">killasgroup</span><span style="color:#a7a7ad;">=</span><span style="color:#ff8064;">true</span>
+<span style="color:#ffdb6e;">user</span><span style="color:#a7a7ad;">=</span><span style="color:#f2e3c6;">forge</span>
+<span style="color:#ffdb6e;">numprocs</span><span style="color:#a7a7ad;">=</span><span style="color:#ff8064;">8</span>
+<span style="color:#ffdb6e;">redirect_stderr</span><span style="color:#a7a7ad;">=</span><span style="color:#ff8064;">true</span>
+<span style="color:#ffdb6e;">stdout_logfile</span><span style="color:#a7a7ad;">=</span><span style="color:#f2e3c6;">/home/forge/app.com/worker.log</span>
+<span style="color:#ffdb6e;">stopwaitsecs</span><span style="color:#a7a7ad;">=</span><span style="color:#ff8064;">3600</span>
+</code></pre>
+<p>numprocs=8 یعنی Supervisor هشت worker را هم‌زمان اجرا و در صورت توقف دوباره روشن می‌کند. برای سایت کوچک عدد کمتری کافی است. مقدار stopwaitsecs باید از طولانی‌ترین Job شما بیشتر باشد، وگرنه Supervisor ممکن است Job را وسط کار بکشد. بعد از ساختن فایل تنظیمات:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">sudo</span> <span style="color:#ffdb6e;">supervisorctl</span> <span style="color:#ffdb6e;">reread</span>
+<span style="color:#ffdb6e;">sudo</span> <span style="color:#ffdb6e;">supervisorctl</span> <span style="color:#ffdb6e;">update</span>
+<span style="color:#ffdb6e;">sudo</span> <span style="color:#ffdb6e;">supervisorctl</span> <span style="color:#ffdb6e;">start</span> "laravel-worker:*"
+</code></pre>
+
+<h3 class="title title--h3">بعد از هر انتشار، worker را دوباره راه‌اندازی کنید</h3>
+<p>worker کد برنامه را یک بار در حافظه می‌خواند و تغییرهای بعدی را نمی‌بیند. بعد از هر انتشار (deploy) این دستور را بزنید:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:restart</span>
+</code></pre>
+<p>این دستور به workerها می‌گوید بعد از تمام شدن Job فعلی مرتب خارج شوند؛ Supervisor آن‌ها را با کد تازه دوباره روشن می‌کند. مستندات یادآوری می‌کند که این سیگنال از cache استفاده می‌کند، پس درایور cache باید درست تنظیم شده باشد.</p>
+
+<h3 class="title title--h3">اگر Supervisor ندارید</h3>
+<p>روی هاست اشتراکی معمولاً نمی‌توان Supervisor نصب کرد. یک راه کوچک این است که با cron هر دقیقه یک worker کوتاه‌عمر اجرا کنید (در دستور cron مسیر کامل php و پروژه را بنویسید):</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:work</span> <span style="color:#f2e3c6;">--stop-when-empty</span> <span style="color:#f2e3c6;">--max-time=55</span>
+</code></pre>
+<p>این ترکیب از گزینه‌های رسمی worker ساخته شده (خروج بعد از خالی شدن صف و سقف زمان ۵۵ ثانیه)، اما من آن را روی هاست اشتراکی آزمایش نکرده‌ام. اگر Job طولانی داشته باشید، ممکن است workerهای هم‌پوشان بسازد. برای پروژهٔ جدی‌تر، یک VPS با Supervisor انتخاب بهتری است.</p>
+
+<h2 class="title title--h2">تلاش مجدد و شکست کار</h2>
+<p>Job می‌تواند شکست بخورد: سرویس ایمیل قطع است یا API پیامک جواب نمی‌دهد. لاراول می‌تواند Job را چند بار دوباره امتحان کند و اگر باز هم نشد، آن را در جدول failed_jobs نگه دارد.</p>
+
+<h3 class="title title--h3">تعداد تلاش (tries)</h3>
+<p>طبق مستندات، لاراول به‌طور پیش‌فرض هر Job را فقط یک بار اجرا می‌کند. تعداد تلاش را می‌شود به سه روش تعیین کرد: گزینهٔ --tries برای همهٔ Jobهای worker، صفت (attribute) Tries روی کلاس Job در لاراول ۱۳، یا متد tries روی کلاس. مقداری که روی خود Job تعریف شود بر --tries مقدم است. اگر مقدار --tries=0 بدهید، Job بی‌نهایت دوباره امتحان می‌شود؛ برای ایمیل و پیامک معمولاً این را نمی‌خواهید.</p>
+
+<h3 class="title title--h3">فاصلهٔ بین تلاش‌ها (backoff)</h3>
+<p>بدون backoff، Job ناموفق فوراً دوباره به صف برمی‌گردد و ممکن است چند بار پشت‌سرهم به همان سرویس خراب بخورد. با صفت Backoff می‌توانید فاصله را بر حسب ثانیه مشخص کنید؛ یک آرایه یعنی فاصلهٔ هر تلاش جدا. این نمونه در لاراول ۱۳ نوشته شده:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">&lt;?</span><span style="color:#ffdb6e;">php</span>
+
+<span style="color:#ffdb6e;">namespace</span> App\Jobs<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">use</span> Illuminate\Contracts\Queue\ShouldQueue<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Foundation\Queue\Queueable<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Queue\Attributes\Backoff<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Queue\Attributes\Tries<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#a7a7ad;">#[</span><span style="color:#ffdb6e;">Tries</span><span style="color:#a7a7ad;">(</span><span style="color:#ff8064;">4</span><span style="color:#a7a7ad;">)]</span>
+<span style="color:#a7a7ad;">#[</span><span style="color:#ffdb6e;">Backoff</span><span style="color:#a7a7ad;">([</span><span style="color:#ff8064;">10</span><span style="color:#a7a7ad;">,</span> <span style="color:#ff8064;">60</span><span style="color:#a7a7ad;">,</span> <span style="color:#ff8064;">300</span><span style="color:#a7a7ad;">])]</span>
+<span style="color:#ffdb6e;">class</span> SendOrderSms <span style="color:#ffdb6e;">implements</span> ShouldQueue
+<span style="color:#a7a7ad;">{</span>
+    <span style="color:#ffdb6e;">use</span> Queueable<span style="color:#a7a7ad;">;</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">handle</span><span style="color:#a7a7ad;">():</span> <span style="color:#ffdb6e;">void</span>
+    <span style="color:#a7a7ad;">{</span>
+        <span style="color:#a7a7ad;">// ارسال پیامک</span>
+    <span style="color:#a7a7ad;">}</span>
+<span style="color:#a7a7ad;">}</span>
+</code></pre>
+<p>اگر سبک قدیمی‌تر را ترجیح می‌دهید، مستندات می‌گوید همین‌ها را با متدهای tries و backoff هم می‌شود نوشت:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">&lt;?</span><span style="color:#ffdb6e;">php</span>
+
+<span style="color:#ffdb6e;">namespace</span> App\Jobs<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">use</span> Illuminate\Contracts\Queue\ShouldQueue<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Foundation\Queue\Queueable<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">class</span> SendOrderSms <span style="color:#ffdb6e;">implements</span> ShouldQueue
+<span style="color:#a7a7ad;">{</span>
+    <span style="color:#ffdb6e;">use</span> Queueable<span style="color:#a7a7ad;">;</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">tries</span><span style="color:#a7a7ad;">():</span> <span style="color:#ffdb6e;">int</span>
+    <span style="color:#a7a7ad;">{</span>
+        <span style="color:#ffdb6e;">return</span> <span style="color:#ff8064;">4</span><span style="color:#a7a7ad;">;</span>
+    <span style="color:#a7a7ad;">}</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">backoff</span><span style="color:#a7a7ad;">():</span> <span style="color:#ffdb6e;">array</span>
+    <span style="color:#a7a7ad;">{</span>
+        <span style="color:#ffdb6e;">return</span> <span style="color:#a7a7ad;">[</span><span style="color:#ff8064;">10</span><span style="color:#a7a7ad;">,</span> <span style="color:#ff8064;">60</span><span style="color:#a7a7ad;">,</span> <span style="color:#ff8064;">300</span><span style="color:#a7a7ad;">];</span>
+    <span style="color:#a7a7ad;">}</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">handle</span><span style="color:#a7a7ad;">():</span> <span style="color:#ffdb6e;">void</span>
+    <span style="color:#a7a7ad;">{</span>
+        <span style="color:#a7a7ad;">// ارسال پیامک</span>
+    <span style="color:#a7a7ad;">}</span>
+<span style="color:#a7a7ad;">}</span>
+</code></pre>
+<p>با چهار تلاش و آرایهٔ <span dir="ltr">[10, 60, 300]</span>، بعد از شکست اول ۱۰ ثانیه، بعد از دوم ۶۰ ثانیه و بعد از سوم ۳۰۰ ثانیه صبر می‌شود. اگر تلاش چهارم هم شکست بخورد، Job «ناموفق» حساب می‌شود. (این اعداد فقط مثال‌اند؛ مقدار مناسب به سرویس شما بستگی دارد.) نسخهٔ ساده‌تر همین تنظیم، بدون دست زدن به کلاس Job، با گزینه‌های worker است و برای همهٔ Jobها سه تلاش با فاصلهٔ ثابت ۱۰ ثانیه می‌گذارد:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:work</span> <span style="color:#f2e3c6;">--tries=3</span> <span style="color:#f2e3c6;">--backoff=10</span>
+</code></pre>
+
+<h3 class="title title--h3">کارهای ناموفق و جدول failed_jobs</h3>
+<p>Job وقتی از حداکثر تلاش‌هایش بگذرد، در جدول failed_jobs ثبت می‌شود. این دستورها برای دیدن و مدیریت آن‌ها هستند (شناسه‌ها نمونهٔ مستندات‌اند):</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:failed</span>
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:retry</span> ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:retry</span> <span style="color:#ffdb6e;">all</span>
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:forget</span> 91401d2c-0784-4f43-824c-34f94a33c24d
+<span style="color:#ffdb6e;">php</span> <span style="color:#ffdb6e;">artisan</span> <span style="color:#ffdb6e;">queue:prune-failed</span> <span style="color:#f2e3c6;">--hours=48</span>
+</code></pre>
+<ul>
+<li><strong>queue:failed:</strong> فهرست کارهای ناموفق را با شناسه، صف و زمان شکست نشان می‌دهد.</li>
+<li><strong>queue:retry شناسه:</strong> یک کار را دوباره به صف می‌فرستد. با all همهٔ آن‌ها را دوباره می‌فرستد.</li>
+<li><strong>queue:forget شناسه:</strong> یک کار ناموفق را حذف می‌کند.</li>
+<li><strong>queue:prune-failed --hours=48:</strong> رکوردهای ناموفق قدیمی‌تر از ۴۸ ساعت را پاک می‌کند.</li>
+</ul>
+<p>برای اینکه هنگام شکست نهایی چیزی ثبت یا اطلاع‌رسانی شود، متد failed را به کلاس Job اضافه کنید:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">&lt;?</span><span style="color:#ffdb6e;">php</span>
+
+<span style="color:#ffdb6e;">namespace</span> App\Jobs<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">use</span> Illuminate\Contracts\Queue\ShouldQueue<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Foundation\Queue\Queueable<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Throwable<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">class</span> SendOrderSms <span style="color:#ffdb6e;">implements</span> ShouldQueue
+<span style="color:#a7a7ad;">{</span>
+    <span style="color:#ffdb6e;">use</span> Queueable<span style="color:#a7a7ad;">;</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">failed</span><span style="color:#a7a7ad;">(?</span>Throwable $exception<span style="color:#a7a7ad;">):</span> <span style="color:#ffdb6e;">void</span>
+    <span style="color:#a7a7ad;">{</span>
+        <span style="color:#ffdb6e;">if</span> <span style="color:#a7a7ad;">(</span>$exception <span style="color:#a7a7ad;">!==</span> <span style="color:#ff8064;">null</span><span style="color:#a7a7ad;">)</span> <span style="color:#a7a7ad;">{</span>
+            <span style="color:#ffdb6e;">report</span><span style="color:#a7a7ad;">(</span>$exception<span style="color:#a7a7ad;">);</span>
+        <span style="color:#a7a7ad;">}</span>
+    <span style="color:#a7a7ad;">}</span>
+<span style="color:#a7a7ad;">}</span>
+</code></pre>
+<p>لاراول این متد را وقتی صدا می‌زند که Job تمام تلاش‌هایش را مصرف کرده باشد. طبق مستندات، برای اجرای آن یک نمونهٔ تازه از کلاس ساخته می‌شود؛ پس تغییری که در handle روی ویژگی‌های کلاس داده‌اید در failed دیده نمی‌شود.</p>
+
+<h2 class="title title--h2">ارسال پیامک با صف و نکته‌های امنیتی</h2>
+<p>پیامک هم همان الگو را دارد: یک Job که در پس‌زمینه به API سرویس‌دهندهٔ پیامک درخواست می‌زند. لاراول برای درخواست‌های HTTP یک کلاینت داخلی دارد. اول تنظیم‌ها را در config/services.php بگذارید و مقدارهای واقعی را در فایل .env:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">// داخل آرایهٔ config/services.php</span>
+<span style="color:#f2e3c6;">'sms'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#a7a7ad;">[</span>
+    <span style="color:#f2e3c6;">'url'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ffdb6e;">env</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'SMS_API_URL'</span><span style="color:#a7a7ad;">),</span>
+    <span style="color:#f2e3c6;">'key'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ffdb6e;">env</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'SMS_API_KEY'</span><span style="color:#a7a7ad;">),</span>
+    <span style="color:#f2e3c6;">'sender'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ffdb6e;">env</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'SMS_SENDER'</span><span style="color:#a7a7ad;">),</span>
+<span style="color:#a7a7ad;">],</span>
+</code></pre>
+<p>بعد Job را بنویسید:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#a7a7ad;">&lt;?</span><span style="color:#ffdb6e;">php</span>
+
+<span style="color:#ffdb6e;">namespace</span> App\Jobs<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">use</span> Illuminate\Contracts\Queue\ShouldBeEncrypted<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Contracts\Queue\ShouldQueue<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Foundation\Queue\Queueable<span style="color:#a7a7ad;">;</span>
+<span style="color:#ffdb6e;">use</span> Illuminate\Support\Facades\Http<span style="color:#a7a7ad;">;</span>
+
+<span style="color:#ffdb6e;">class</span> SendOrderSms <span style="color:#ffdb6e;">implements</span> ShouldQueue<span style="color:#a7a7ad;">,</span> ShouldBeEncrypted
+<span style="color:#a7a7ad;">{</span>
+    <span style="color:#ffdb6e;">use</span> Queueable<span style="color:#a7a7ad;">;</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">__construct</span><span style="color:#a7a7ad;">(</span>
+        <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">string</span> $phone<span style="color:#a7a7ad;">,</span>
+        <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">string</span> $text<span style="color:#a7a7ad;">,</span>
+    <span style="color:#a7a7ad;">)</span> <span style="color:#a7a7ad;">{}</span>
+
+    <span style="color:#ffdb6e;">public</span> <span style="color:#ffdb6e;">function</span> <span style="color:#ffdb6e;">handle</span><span style="color:#a7a7ad;">():</span> <span style="color:#ffdb6e;">void</span>
+    <span style="color:#a7a7ad;">{</span>
+        Http<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">withHeaders</span><span style="color:#a7a7ad;">([</span>
+            <span style="color:#f2e3c6;">'Authorization'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#f2e3c6;">'Bearer '</span> <span style="color:#a7a7ad;">.</span> <span style="color:#ffdb6e;">config</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'services.sms.key'</span><span style="color:#a7a7ad;">),</span>
+        <span style="color:#a7a7ad;">])</span>
+            <span style="color:#a7a7ad;">-&gt;</span><span style="color:#ffdb6e;">timeout</span><span style="color:#a7a7ad;">(</span><span style="color:#ff8064;">10</span><span style="color:#a7a7ad;">)</span>
+            <span style="color:#a7a7ad;">-&gt;</span><span style="color:#ffdb6e;">post</span><span style="color:#a7a7ad;">(</span><span style="color:#ffdb6e;">config</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'services.sms.url'</span><span style="color:#a7a7ad;">),</span> <span style="color:#a7a7ad;">[</span>
+                <span style="color:#f2e3c6;">'sender'</span> <span style="color:#a7a7ad;">=&gt;</span> <span style="color:#ffdb6e;">config</span><span style="color:#a7a7ad;">(</span><span style="color:#f2e3c6;">'services.sms.sender'</span><span style="color:#a7a7ad;">),</span>
+                <span style="color:#f2e3c6;">'receptor'</span> <span style="color:#a7a7ad;">=&gt;</span> $this<span style="color:#a7a7ad;">-&gt;</span>phone<span style="color:#a7a7ad;">,</span>
+                <span style="color:#f2e3c6;">'message'</span> <span style="color:#a7a7ad;">=&gt;</span> $this<span style="color:#a7a7ad;">-&gt;</span>text<span style="color:#a7a7ad;">,</span>
+            <span style="color:#a7a7ad;">])</span>
+            <span style="color:#a7a7ad;">-&gt;</span><span style="color:#ffdb6e;">throw</span><span style="color:#a7a7ad;">();</span>
+    <span style="color:#a7a7ad;">}</span>
+<span style="color:#a7a7ad;">}</span>
+</code></pre>
+<ul>
+<li><strong>withHeaders و config:</strong> کلید API از config خوانده می‌شود و در کد نیست.</li>
+<li><strong>timeout(10):</strong> پیش‌فرض کلاینت HTTP طبق مستندات ۳۰ ثانیه است. ده ثانیه تا جواب نیامده، worker را معطل نمی‌کند.</li>
+<li><strong>throw():</strong> اگر سرویس‌دهنده خطای ۴xx یا ۵xx برگرداند، یک Exception پرتاب می‌شود و صف می‌تواند دوباره امتحان کند. بدون آن، پاسخ خطا بی‌صدا نادیده گرفته می‌شود و Job موفق به نظر می‌رسد.</li>
+</ul>
+<p>و در جایی که سفارش ثبت می‌شود:</p>
+<pre style="color:#f5f5f5;background:#1e1d22;direction:ltr;text-align:left;"><code style="color:#f5f5f5;background:none;"><span style="color:#ffdb6e;">use</span> App\Jobs\SendOrderSms<span style="color:#a7a7ad;">;</span>
+
+SendOrderSms<span style="color:#a7a7ad;">::</span><span style="color:#ffdb6e;">dispatch</span><span style="color:#a7a7ad;">(</span>$order<span style="color:#a7a7ad;">-&gt;</span>phone<span style="color:#a7a7ad;">,</span> <span style="color:#f2e3c6;">'سفارش شما ثبت شد.'</span><span style="color:#a7a7ad;">)-&gt;</span><span style="color:#ffdb6e;">afterCommit</span><span style="color:#a7a7ad;">();</span>
+</code></pre>
+<p>آدرس، روش احراز هویت و نام فیلدها (sender، receptor، message) در این نمونه فرضی‌اند و قالب کلی را نشان می‌دهند. هر سرویس‌دهندهٔ پیامک مستندات خودش را دارد؛ قبل از استفاده، آن را بخوانید و نمونه را با آن تطبیق دهید.</p>
+
+<p>چند نکتهٔ امنیتی و عملی برای کارهای صف‌شده:</p>
+<ul class="checklist">
+<li><strong>کلید را در کد نگذارید.</strong> کلید API فقط در .env باشد و از config خوانده شود؛ .env را در Git نگذارید و کلید را در لاگ یا پیام خطا چاپ نکنید.</li>
+<li><strong>داده‌های حساس را رمزگذاری کنید.</strong> محتوای Job در جدول jobs ذخیره می‌شود. برای Jobهایی که شمارهٔ تلفن یا متن حساس دارند، رابط ShouldBeEncrypted را اضافه کنید؛ مستندات می‌گوید لاراول Job را پیش از قرار دادن در صف رمزگذاری می‌کند.</li>
+<li><strong>لاگ را تمیز نگه دارید.</strong> شمارهٔ تلفن و متن پیامک را، مگر لازم باشد، در لاگ ننویسید.</li>
+<li><strong>درخواست ارسال را محدود کنید.</strong> اگر فرم شما کد تأیید می‌فرستد، تعداد درخواست را محدود (rate limit) کنید تا کسی با ارسال انبوه برای شما هزینه نسازد.</li>
+<li><strong>به ارسال تکراری فکر کنید.</strong> اگر درخواست به سرویس‌دهنده رسیده اما پاسخ به شما نرسیده، تلاش دوباره ممکن است یک پیامک را دو بار بفرستد. برای پیامک‌های حساس، تعداد تلاش را کم نگه دارید.</li>
+<li><strong>فقط آنچه لازم است به Job بدهید.</strong> به‌جای یک آرایهٔ بزرگ، شناسه یا چند مقدار کوچک بفرستید.</li>
+</ul>
+
+<h2 class="title title--h2">پرسش‌های متداول</h2>
+<h3 class="title title--h3">آیا برای صف حتماً Redis لازم است؟</h3>
+<p>نه. در پروژهٔ تازهٔ لاراول ۱۳ درایور پیش‌فرض database است و برای شروع و سایت‌های کوچک معمولاً کافی است. Redis و درایورهای دیگر هم پشتیبانی می‌شوند و اگر حجم کار بالا رفت می‌توانید با تغییر QUEUE_CONNECTION به آن‌ها بروید.</p>
+<h3 class="title title--h3">Job را dispatch کردم ولی ایمیل نرفت؛ چه چیزهایی را بررسی کنم؟</h3>
+<ul>
+<li>worker روشن است؟ بدون آن، Job در جدول می‌ماند.</li>
+<li>QUEUE_CONNECTION روی چیست؟ اگر sync است، کار همان لحظه اجرا می‌شود و خطا در همان درخواست دیده می‌شود.</li>
+<li>جدول failed_jobs را با queue:failed ببینید؛ شاید Job شکست خورده باشد.</li>
+<li>worker را با فلگ -v اجرا کنید تا نام صفی را که می‌خواند ببینید؛ شاید Job در صفی است که worker آن را نمی‌خواند.</li>
+<li>سایت در حالت نگهداری (maintenance mode) است؟ در این حالت worker بدون --force Job اجرا نمی‌کند.</li>
+</ul>
+<h3 class="title title--h3">کد Job را عوض کردم ولی رفتار قبلی ادامه دارد؛ چرا؟</h3>
+<p>worker کد را فقط یک بار می‌خواند. بعد از هر تغییر در کد، queue:restart را اجرا کنید تا workerها با کد تازه روشن شوند.</p>
+<h3 class="title title--h3">فرق queue:work و queue:listen چیست؟</h3>
+<p>queue:listen برای هر Job برنامه را از نو بارگذاری می‌کند و نیازی به restart ندارد، اما طبق مستندات خیلی کم‌بازده‌تر از queue:work است. در سرور واقعی از queue:work استفاده کنید.</p>
+<h3 class="title title--h3">اگر سایت من وردپرسی است، همین روش جواب می‌دهد؟</h3>
+<p>نه؛ کد این مقاله برای لاراول است و در وردپرس اجرا نمی‌شود. اگر هنوز مطمئن نیستید پروژهٔ شما لاراول می‌خواهد یا وردپرس، مقالهٔ <a href="../Blogs/wordpress-vs-laravel-which-to-choose">وردپرس یا لاراول؟ برای چه پروژه‌هایی کدام را انتخاب کنیم</a> کمک می‌کند.</p>
+
+<p>اگر پروژهٔ لاراولی دارید که ارسال ایمیل و پیامک آن کند است و نمی‌دانید worker را کجا و چطور روشن نگه دارید، از راه‌های تماس در سایت برای من پیام بدهید تا با هم بررسی کنیم.</p>
+
+<h2 class="title title--h2">منابع</h2>
+<ul>
+<li><a href="https://laravel.com/docs/13.x/queues" target="_blank" rel="noopener">مستندات رسمی صف‌ها (Queues) در لاراول ۱۳</a></li>
+<li><a href="https://laravel.com/docs/13.x/mail#queueing-mail" target="_blank" rel="noopener">ارسال ایمیل در صف (Queueing Mail) در مستندات لاراول ۱۳</a></li>
+<li><a href="https://laravel.com/docs/13.x/http-client" target="_blank" rel="noopener">HTTP Client در مستندات لاراول ۱۳</a></li>
+<li><a href="https://laravel.com/docs/13.x/releases" target="_blank" rel="noopener">یادداشت‌های انتشار و سیاست پشتیبانی لاراول ۱۳</a></li>
+</ul>
+</div>
